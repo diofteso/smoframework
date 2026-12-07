@@ -1,0 +1,19 @@
+DiOfTeSo — Bộ thiết kế badge
+
+v1.1.0/    Bộ hiện tại: Protected by, Verified by, Collab with.
+            Mở v1.1.0/preview.html để xem SVG động ở kích thước gốc và 175 × 45 px.
+            Dùng SVG/PNG và component React đi kèm để nhúng trên nhiều website.
+
+v1.0.0/    Bản Protected by đã chốt, giữ riêng để tái sử dụng.
+design/    Thư mục làm việc gốc, gồm logo SVG, outline chữ, các bản thử và công cụ tạo ảnh.
+
+Chạy lại bộ hiện tại:
+  npm ci
+  npm run build
+
+Generator đọc bản chốt v1.0.0, chỉ thay dòng nhãn cho hai biến thể mới.
+Chữ đã chuyển thành vector, nên dựng lại SVG/PNG không phụ thuộc font hệ thống.
+Muốn chỉnh chữ mới: create-labels.ps1 dùng Segoe UI trên Windows để tạo labels.json.
+Các công cụ outline và dựng bản thử cũ nằm trong design/.
+
+Mẫu nhúng và hướng dẫn chi tiết: v1.1.0/README.txt.

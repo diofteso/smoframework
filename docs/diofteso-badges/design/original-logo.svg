@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 12 232 108" width="800" height="372" fill="none">
+  <defs>
+    <linearGradient id="nodeAnchorGrad" x1="28" y1="0" x2="240" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4f46e5" />
+      <stop offset="50%" stop-color="#6366f1" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+  </defs>
+
+  <g stroke="url(#nodeAnchorGrad)" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+
+    
+    <g id="anchor-icon">
+      <circle cx="64" cy="28" r="8" fill="none" />
+      <path d="M64 36V108" fill="none" />
+      <path d="M44 52H84" fill="none" />
+      <path d="M30 74 
+               C30 94 46 108 64 108
+               C82 108 98 94 98 74
+               C98 92 86 100 74 96
+               L64 108
+               L54 96
+               C42 100 30 92 30 74 Z" fill="url(#nodeAnchorGrad)" />
+    </g>
+
+    
+    <g id="dot-wordmark" transform="translate(100, 0)">
+      
+      <g transform="translate(-23, -17) rotate(-90 64 91)">
+        <path d="M30 74 
+                 C30 94 46 108 64 108
+                 C82 108 98 94 98 74
+                 C98 92 86 100 74 96
+                 L64 108
+                 L54 96
+                 C42 100 30 92 30 74 Z" fill="url(#nodeAnchorGrad)" />
+      </g>
+
+      
+      <circle cx="78" cy="100" r="8" fill="none" />
+
+      
+      <path d="M118 36V108" fill="none" />
+      <path d="M98 52H138" fill="none" />
+    </g>
+
+  </g>
+</svg>
