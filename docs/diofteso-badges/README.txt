@@ -1,5 +1,9 @@
 DiOfTeSo — Bộ thiết kế badge
 
+Quy chuẩn nhận diện và hướng dẫn làm website DiOfTeSo:
+  BRAND-GUIDELINES.md
+  brand-tokens.css — bộ biến màu, chữ, kích thước và chuyển động khởi đầu cho web.
+
 v1.1.0/    Bộ hiện tại: Protected by, Verified by, Collab with.
             Mở v1.1.0/preview.html để xem SVG động ở kích thước gốc và 175 × 45 px.
             Dùng SVG/PNG và component React đi kèm để nhúng trên nhiều website.
