@@ -43,7 +43,16 @@ Chương trình dự kiến sử dụng ba nhãn ngắn, tương ứng với ba 
 | **Protected** | Đang có hoạt động hỗ trợ bảo mật theo phạm vi đã thống nhất |
 | **Collab** | Có hoạt động hợp tác hoặc tham gia dự án được ghi nhận |
 
-Tài nguyên đồ họa và hiệu ứng lật đã có trong [bộ khiên v1.0.0](./shield-v1.0.0/README.txt). Quy trình cấp và cổng tra cứu là phần dịch vụ cần triển khai tiếp.
+Chương trình cấp song song **badge vuông (bản ngang hiện tại)** và **badge khiên**, với mức ưu tiên và hỗ trợ ngang nhau. Người dùng chọn theo vị trí nhúng hoặc sử dụng đồng thời cả hai định dạng cho một huy hiệu được cấp.
+
+| Định dạng | Tài nguyên hiện tại | Cách sử dụng |
+| --- | --- | --- |
+| Badge vuông, bản ngang | [Bộ v1.1.0](./v1.1.0/README.txt), thường hiển thị 175 × 45 px | Hợp với footer, thanh thông tin và các vị trí thấp theo chiều dọc |
+| Badge khiên | [Bộ shield v1.0.0](./shield-v1.0.0/README.txt), khuyến nghị 128 × 128 px | Hợp với khu vực nhận diện riêng; có mặt sau chung và hiệu ứng lật |
+
+Nhãn dịch vụ và định dạng hiển thị là hai lựa chọn riêng: Verified, Protected hoặc Collab đều có cả hai định dạng. Với cùng một lần cấp, hai định dạng dẫn về cùng mã và bản ghi xác minh; thay đổi định dạng giữ nguyên phạm vi và trạng thái hiệu lực.
+
+Quy trình cấp và cổng tra cứu là phần dịch vụ cần triển khai tiếp.
 
 Luồng dịch vụ: tiếp nhận yêu cầu, xác minh quyền quản lý đối tượng liên quan, duyệt phạm vi và hồ sơ, cấp mã huy hiệu, rồi cập nhật tình trạng khi phạm vi thay đổi.
 
@@ -57,7 +66,7 @@ Trang xác minh công khai của mỗi huy hiệu cần thể hiện tên miền
 | --- | --- |
 | Home | Giới thiệu DiOfTeSo ở cấp đội ngũ; dẫn tới sản phẩm SMO và các dịch vụ |
 | Products | SMO là sản phẩm hiện tại; thông tin phát triển và liên kết repository, tài liệu |
-| Services | Các công việc bảo mật và kỹ thuật; chương trình badge nằm trong khu vực này |
+| Services | Các công việc bảo mật và kỹ thuật; chương trình badge nằm trong khu vực này, trình bày song song bản vuông và bản khiên |
 | About | Đội ngũ, hướng nghiên cứu, cách làm việc và đóng góp thực tế |
 | Contact | Kênh liên hệ công khai và cách gửi yêu cầu công việc |
 | Trang xác minh | Tra cứu bản ghi huy hiệu, truy cập từ badge hoặc mục dịch vụ |

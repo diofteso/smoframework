@@ -4,6 +4,8 @@ DiOfTeSo sử dụng nền sáng, gradient pastel mờ, nét kim loại bạc v�
 
 Định vị và cấu trúc website theo [Mô hình hoạt động DiOfTeSo](./OPERATING-MODEL.md): DiOfTeSo là nhóm nghiên cứu và phát triển công nghệ bảo mật độc lập; **SMO là sản phẩm, chương trình badge là một nhánh dịch vụ**.
 
+Cấp và hỗ trợ song song **badge vuông (bản ngang v1.1.0)** và **badge khiên (shield-v1.0.0)**, ưu tiên ngang nhau. Cả hai định dạng có cùng ba nhãn dịch vụ Verified, Protected, Collab và dùng chung bản ghi xác minh cho mỗi lần cấp.
+
 Bản chuẩn ngày **07/12/2026** là bộ badge **v1.1.0**. Các thông số badge dưới đây lấy từ bản đã chốt. Phần giao diện website là cấu hình khởi đầu khi triển khai web mới; giữ các đặc điểm nhận diện khi điều chỉnh theo nội dung và thiết bị.
 
 ![Ba mẫu badge DiOfTeSo ở kích thước gốc và kích thước footer](./v1.1.0/comparison.png)

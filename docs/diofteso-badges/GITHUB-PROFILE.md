@@ -28,7 +28,7 @@ As one branch of our services, we are developing a badge programme for documente
 - **Protected** - active security support under an agreed scope.
 - **Collab** - a documented project collaboration.
 
-Issued badges will link to a public record showing the domain or project, scope, dates, and current status.
+The programme will support both rectangular and shield badge formats equally. For each issued badge, both formats will link to the same public record showing the domain or project, scope, dates, and current status.
 
 ## Contact
 
