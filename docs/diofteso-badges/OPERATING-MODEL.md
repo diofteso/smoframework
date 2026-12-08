@@ -1,81 +1,73 @@
-# Mô hình hoạt động và định vị DiOfTeSo
+# DiOfTeSo operating model and positioning
 
-Định vị thống nhất ngày 08/12/2026: **DiOfTeSo là nhóm nghiên cứu và phát triển công nghệ bảo mật độc lập, hoạt động dưới một thương hiệu chung. SMO là sản phẩm đang phát triển; chương trình badge là một nhánh dịch vụ.**
+Agreed on 8 December 2026: **DiOfTeSo is an independent security research and engineering collective operating under a shared brand. SMO is a product in development. The badge programme is one branch of its services.**
 
-## Định vị thương hiệu
+## Brand positioning
 
-Tên công khai là **DiOfTeSo**, viết đầy đủ **Distributed Offensive Technology Solutions**. Dùng tên này thống nhất trên website, GitHub, sản phẩm, dịch vụ và tài nguyên nhận diện. D.O.T Solutions là tên cũ, chỉ dùng khi cần giải thích lịch sử tên gọi.
-
-Mô tả tiếng Anh:
+The public brand is **DiOfTeSo**, expanded as **Distributed Offensive Technology Solutions**. Use this name consistently across the website, GitHub, products, services, and visual assets. D.O.T Solutions is the former name and belongs in historical context when relevant.
 
 > DiOfTeSo is an independent security research and engineering collective.
 
-Mô tả tiếng Việt:
+The shared brand covers the research, products, and service work of participating members. Team descriptions should identify the people involved and their actual contributions.
 
-> DiOfTeSo là nhóm nghiên cứu, phát triển công nghệ và cung cấp dịch vụ bảo mật độc lập.
+## Product and service model
 
-Thương hiệu chung bao quát công việc nghiên cứu, sản phẩm và dịch vụ của các thành viên. Giới thiệu đội ngũ theo những người thực sự tham gia và công việc họ đảm nhận.
-
-## Sản phẩm và dịch vụ
-
-| Phạm vi | Vai trò trong DiOfTeSo | Cách thể hiện trên website |
+| Area | Role within DiOfTeSo | Website presentation |
 | --- | --- | --- |
-| Nghiên cứu và phát triển | Xây dựng công nghệ, phần mềm nguồn mở và công cụ kỹ thuật | Giới thiệu hướng nghiên cứu, repository, tài liệu và kết quả có thể xem được |
-| Sản phẩm | **SMO - Secure Mesh Operation** là sản phẩm đang phát triển của DiOfTeSo | Có trang sản phẩm riêng với mô tả, trạng thái phát triển, tài liệu và liên kết mã nguồn |
-| Dịch vụ bảo mật | Đánh giá bảo mật, pentest, hardening, tư vấn và hỗ trợ kỹ thuật theo phạm vi từng công việc | Trình bày công việc nhận thực hiện, đầu ra và cách liên hệ |
-| Chương trình badge | **Một nhánh thuộc dịch vụ**, ghi nhận việc kiểm tra, hỗ trợ hoặc hợp tác có hồ sơ | Có trang giới thiệu chương trình và trang tra cứu từng huy hiệu khi hệ thống cấp được triển khai |
+| Research and engineering | Develop technology, open-source software, and technical tools | Show research interests, repositories, documentation, and demonstrable work |
+| Products | **SMO - Secure Mesh Operation** is a product in development | Give SMO its own product page with its purpose, development status, documentation, and source code |
+| Security services | Assessments, penetration testing, hardening, consulting, and technical support within an agreed scope | Describe available work, deliverables, and contact channels |
+| Badge programme | **A branch of services** recording documented checks, support, or collaboration | Provide programme information and individual verification records when issuance is implemented |
 
-SMO thể hiện năng lực phát triển sản phẩm và kỹ thuật hệ thống của DiOfTeSo. Dịch vụ giải quyết nhu cầu của khách hàng theo từng phạm vi công việc. Chương trình badge cung cấp cách công khai và tra cứu những phạm vi đã được ghi nhận.
+SMO represents DiOfTeSo's product development and systems engineering work. Services address client needs within a defined engagement. The badge programme provides a public way to identify and look up the scope of recorded work and relationships.
 
-## Vị trí của SMO
+## SMO as a product
 
-SMO là sản phẩm phần mềm của DiOfTeSo, tập trung vào các hoạt động mesh và thực thi phân tán theo phạm vi capability. Codebase C++20 hiện có ứng dụng CLI, các thành phần runtime, mạng, danh tính, nhà cung cấp mật mã và lưu trữ.
+SMO is DiOfTeSo's software product for exploring capability-scoped distributed execution and mesh operations. Its C++20 codebase contains CLI applications and runtime, networking, identity, cryptographic provider, and storage components.
 
-SMO đang được phát triển. Nội dung công khai về khả năng, nền tảng hỗ trợ và bản phát hành phải theo [README của sản phẩm](../../README.md), [trạng thái dự án](../project/status.md) và các mốc đã được xác nhận. Phần giới thiệu DiOfTeSo cần đặt SMO trong mục sản phẩm, với liên kết dẫn về các nguồn này.
+SMO is under active development. Public descriptions of capabilities, supported platforms, and releases should follow the [product README](../../README.md), [project status](../project/status.md), and verified milestones. The DiOfTeSo website should place SMO under Products and link to these sources.
 
-## Nhánh dịch vụ huy hiệu
+## Badge services
 
-Chương trình dự kiến sử dụng ba nhãn ngắn, tương ứng với ba phạm vi:
+The planned programme uses three short labels:
 
-| Nhãn | Nội dung được ghi nhận |
+| Label | Recorded scope |
 | --- | --- |
-| **Verified** | Đã thực hiện kiểm tra hoặc xác minh theo tiêu chí và phạm vi được công bố |
-| **Protected** | Đang có hoạt động hỗ trợ bảo mật theo phạm vi đã thống nhất |
-| **Collab** | Có hoạt động hợp tác hoặc tham gia dự án được ghi nhận |
+| **Verified** | Checks or verification performed against published criteria and scope |
+| **Protected** | Active security support under an agreed scope |
+| **Collab** | A documented collaboration or contribution to a project |
 
-Chương trình cấp song song **badge vuông (bản ngang hiện tại)** và **badge khiên**, với mức ưu tiên và hỗ trợ ngang nhau. Người dùng chọn theo vị trí nhúng hoặc sử dụng đồng thời cả hai định dạng cho một huy hiệu được cấp.
+**Rectangular badges and shield badges are supported in parallel, with equal priority.** Recipients can choose the format that suits their layout or use both formats for the same issued badge.
 
-| Định dạng | Tài nguyên hiện tại | Cách sử dụng |
+| Format | Available assets | Typical placement |
 | --- | --- | --- |
-| Badge vuông, bản ngang | [Bộ v1.1.0](./v1.1.0/README.txt), thường hiển thị 175 × 45 px | Hợp với footer, thanh thông tin và các vị trí thấp theo chiều dọc |
-| Badge khiên | [Bộ shield v1.0.0](./shield-v1.0.0/README.txt), khuyến nghị 128 × 128 px | Hợp với khu vực nhận diện riêng; có mặt sau chung và hiệu ứng lật |
+| Rectangular badge | [v1.1.0 kit](./v1.1.0/README.txt), typically displayed at 175 x 45 px | Footers, information bars, and compact horizontal spaces |
+| Shield badge | [shield v1.0.0 kit](./shield-v1.0.0/README.txt), recommended at 128 x 128 px | Dedicated identity areas, with a shared reverse and flip effect |
 
-Nhãn dịch vụ và định dạng hiển thị là hai lựa chọn riêng: Verified, Protected hoặc Collab đều có cả hai định dạng. Với cùng một lần cấp, hai định dạng dẫn về cùng mã và bản ghi xác minh; thay đổi định dạng giữ nguyên phạm vi và trạng thái hiệu lực.
+Service labels and visual formats are separate choices. Verified, Protected, and Collab are each available in both formats. For a given issuance, both formats refer to the same ID and public record. Changing the visual format preserves its scope and status.
 
-Quy trình cấp và cổng tra cứu là phần dịch vụ cần triển khai tiếp.
+The issuance workflow and public registry remain to be implemented. The workflow covers request intake, verification of control over the relevant domain or project, review of scope and evidence, issuance of a badge ID, and status updates when the engagement changes.
 
-Luồng dịch vụ: tiếp nhận yêu cầu, xác minh quyền quản lý đối tượng liên quan, duyệt phạm vi và hồ sơ, cấp mã huy hiệu, rồi cập nhật tình trạng khi phạm vi thay đổi.
+Each public verification record should identify the domain or project, badge label, scope of checks or support, update dates, and current validity status. Badges link to that record. Any future certificate should also identify the subject and the scope of work it records.
 
-Trang xác minh công khai của mỗi huy hiệu cần thể hiện tên miền hoặc dự án được cấp, loại huy hiệu, nội dung đã kiểm tra hoặc hỗ trợ, ngày cập nhật và trạng thái hiệu lực. Badge dẫn về bản ghi này. Nếu bổ sung certificate, nội dung của certificate cũng gắn với đối tượng và phạm vi công việc tương ứng.
+## DiOfTeSo website structure
 
-## Cấu trúc website DiOfTeSo
+Main navigation: **Home, Products, Services, About, Contact**.
 
-Điều hướng chính: **Home, Products, Services, About, Contact**.
-
-| Khu vực | Nội dung ưu tiên |
+| Area | Priority content |
 | --- | --- |
-| Home | Giới thiệu DiOfTeSo ở cấp đội ngũ; dẫn tới sản phẩm SMO và các dịch vụ |
-| Products | SMO là sản phẩm hiện tại; thông tin phát triển và liên kết repository, tài liệu |
-| Services | Các công việc bảo mật và kỹ thuật; chương trình badge nằm trong khu vực này, trình bày song song bản vuông và bản khiên |
-| About | Đội ngũ, hướng nghiên cứu, cách làm việc và đóng góp thực tế |
-| Contact | Kênh liên hệ công khai và cách gửi yêu cầu công việc |
-| Trang xác minh | Tra cứu bản ghi huy hiệu, truy cập từ badge hoặc mục dịch vụ |
+| Home | Introduce DiOfTeSo as a collective and lead visitors to SMO and its services |
+| Products | Present SMO with development information and links to its repository and documentation |
+| Services | Describe security and engineering engagements; present both badge formats with equal visibility within the badge programme |
+| About | Introduce participating members, research interests, working practices, and actual contributions |
+| Contact | Provide public contact channels and a way to request an engagement |
+| Verification records | Let visitors look up issued records through a badge or the services section |
 
-Trang chủ cần thể hiện được cả phát triển sản phẩm và dịch vụ của đội. Các nội dung chứng chỉ ghi đúng người sở hữu và có liên kết xác minh khi công bố. Các ví dụ dự án và hợp tác ghi rõ vai trò thực tế của DiOfTeSo.
+The home page should represent both product development and service work. Certifications should be attributed to their actual holders and linked to verification when published. Project examples and collaborations should describe DiOfTeSo's actual role.
 
-## Nội dung và nhận diện khi triển khai
+## Public communication and visual identity
 
-- Dùng [quy chuẩn nhận diện](./BRAND-GUIDELINES.md) và [CSS tokens](./brand-tokens.css) cho màu, chất liệu và bố cục.
-- Dùng [bản giới thiệu GitHub](./GITHUB-PROFILE.md) và [bio ngắn](./GITHUB-BIO.txt) làm cơ sở cho thông điệp công khai.
-- Giữ thông điệp cốt lõi: **DiOfTeSo là thương hiệu chung; SMO là sản phẩm; badge là một nhánh dịch vụ.**
-- Mô tả chương trình badge là đang xây dựng cho đến khi quy trình cấp và tra cứu thực sự vận hành.
+- Follow the [brand guidelines](./BRAND-GUIDELINES.md) and [CSS tokens](./brand-tokens.css) for colours, materials, and layout.
+- Use the [GitHub profile copy](./GITHUB-PROFILE.md) and [short bio](./GITHUB-BIO.txt) as the basis for public introductions.
+- Keep the hierarchy explicit: **DiOfTeSo is the shared brand, SMO is a product, and badges are one branch of services.**
+- Describe the badge programme as being developed until issuance and public verification are operational.
