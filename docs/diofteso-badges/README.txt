@@ -1,10 +1,13 @@
-DiOfTeSo — Bộ thiết kế badge
+DiOfTeSo - Bộ thiết kế badge
 
 Quy chuẩn nhận diện và hướng dẫn làm website DiOfTeSo:
+  OPERATING-MODEL.md - định vị, sản phẩm SMO, nhánh dịch vụ badge và cấu trúc website.
+  GITHUB-PROFILE.md - bản README giới thiệu tổ chức để copy sang .github/profile/README.md.
+  GITHUB-BIO.txt - mô tả ngắn cho trang tổ chức GitHub.
   BRAND-GUIDELINES.md
-  brand-tokens.css — bộ biến màu, chữ, kích thước và chuyển động khởi đầu cho web.
+  brand-tokens.css - bộ biến màu, chữ, kích thước và chuyển động khởi đầu cho web.
 
-shield-v1.0.0/ Bộ khiên đã chốt: Verified, Protected, Collab — 128 × 128 px.
+shield-v1.0.0/ Bộ khiên đã chốt: Verified, Protected, Collab - 128 × 128 px.
                Một mặt sau chung, hiệu ứng lật khi hover/chạm.
                Mở shield-v1.0.0/preview.html; dùng từng mẫu embed-*.html để copy sang website khác.
                Gói ZIP độc lập: releases/diofteso-shield-v1.0.0.zip.

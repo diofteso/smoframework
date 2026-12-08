@@ -2,6 +2,8 @@
 
 DiOfTeSo sử dụng nền sáng, gradient pastel mờ, nét kim loại bạc và đường mạch điện mảnh. Website DiOfTeSo, trang xác minh và các badge dùng chung ngôn ngữ thiết kế này.
 
+Định vị và cấu trúc website theo [Mô hình hoạt động DiOfTeSo](./OPERATING-MODEL.md): DiOfTeSo là nhóm nghiên cứu và phát triển công nghệ bảo mật độc lập; **SMO là sản phẩm, chương trình badge là một nhánh dịch vụ**.
+
 Bản chuẩn ngày **07/12/2026** là bộ badge **v1.1.0**. Các thông số badge dưới đây lấy từ bản đã chốt. Phần giao diện website là cấu hình khởi đầu khi triển khai web mới; giữ các đặc điểm nhận diện khi điều chỉnh theo nội dung và thiết bị.
 
 ![Ba mẫu badge DiOfTeSo ở kích thước gốc và kích thước footer](./v1.1.0/comparison.png)
@@ -62,7 +64,7 @@ Viền bạc có điểm sáng trắng và sắc xám xanh. Các màu chính c�
 
 Trong badge gốc, chữ DiOfTeSo dùng **Segoe UI Bold 28 px**. Nhãn dùng **Segoe UI Semibold 8.3 px**, giãn chữ **1.05 px**; chiều cao nhìn thấy của các nhãn được chuẩn hóa bằng nhau. Các file SVG xuất sẵn đã chuyển chữ thành đường vector nên không phụ thuộc font trên máy người xem.
 
-Website dùng font sans serif hỗ trợ tiếng Việt. Font stack khởi đầu: `"Segoe UI", ui-sans-serif, system-ui, sans-serif`. Nội dung mặc định 16 px, line-height 1.6; tiêu đề dùng độ đậm 600–700. Giữ đúng chính tả DiOfTeSo khi dùng chữ thường trong nội dung giao diện.
+Website dùng font sans serif hỗ trợ tiếng Việt. Font stack khởi đầu: `"Segoe UI", ui-sans-serif, system-ui, sans-serif`. Nội dung mặc định 16 px, line-height 1.6; tiêu đề dùng độ đậm 600-700. Giữ đúng chính tả DiOfTeSo khi dùng chữ thường trong nội dung giao diện.
 
 | Thông số badge | Giá trị chuẩn |
 | --- | --- |
@@ -109,7 +111,7 @@ Cấu hình khởi đầu cho website mới:
 | Khoảng cách | Theo bước 4 px; khoảng cách giữa các nhóm nội dung rõ hơn khoảng cách trong cùng nhóm |
 | Hero | Logo và tiêu đề rõ, nền pastel nhẹ, một lời kêu gọi hành động chính |
 | Nút chính | Nền graphite `#222B3C`, chữ trắng; viền focus rõ khi dùng bàn phím |
-| Thẻ và biểu mẫu | Nền trắng, viền `#E2E8F0`, bo góc 4–8 px, nhãn ngắn và trực tiếp |
+| Thẻ và biểu mẫu | Nền trắng, viền `#E2E8F0`, bo góc 4-8 px, nhãn ngắn và trực tiếp |
 | Trang xác minh | Ưu tiên domain, trạng thái và phạm vi xác minh; dùng chữ kèm màu trạng thái |
 | Footer | Badge nhỏ ở phía phải trên desktop; xuống hàng và căn giữa trên mobile |
 | Màn hình nhỏ | Các cột xếp dọc, chữ và logo giữ tỷ lệ, không tràn ngang |
@@ -133,7 +135,7 @@ Thay đổi nhận diện được lưu thành phiên bản mới kèm ảnh so 
 
 Bộ `shield-v1.0.0` dùng kích thước khuyến nghị **128 × 128 px**. Ba mặt trước ghi ngắn gọn **Verified**, **Protected**, **Collab**, không thêm “by” hoặc “with”. Cả ba dùng chung mặt sau chỉ có mỏ neo lớn. Mặc định hiển thị mặt sau; hover, bàn phím hoặc chạm để lật ra mặt trước.
 
-Viền hai mặt giữ cùng màu kim loại của mẫu khiên. Nền dùng các gradient tím–xanh–đào từ badge chữ nhật, trên nền trắng đặc; chỉ vùng ngoài khiên trong suốt. Mỏ neo ở mặt trên dùng hai trục phối cảnh suy từ cạnh khiên, với góc `atan(74/108)`. Hai dải chữ giữ phép chiếu theo từng mặt nghiêng.
+Viền hai mặt giữ cùng màu kim loại của mẫu khiên. Nền dùng các gradient tím-xanh-đào từ badge chữ nhật, trên nền trắng đặc; chỉ vùng ngoài khiên trong suốt. Mỏ neo ở mặt trên dùng hai trục phối cảnh suy từ cạnh khiên, với góc `atan(74/108)`. Hai dải chữ giữ phép chiếu theo từng mặt nghiêng.
 
 Dùng bốn SVG cùng `shield.css` và `shield.js`; cấu trúc nhúng riêng nằm trong `shield-v1.0.0/embed-verified.html`, `embed-protected.html` và `embed-collab.html`. Trang mẫu là `shield-v1.0.0/preview.html`. Chữ SVG được chuyển thành vector và lớp hiệu ứng tôn trọng `prefers-reduced-motion`.
 
