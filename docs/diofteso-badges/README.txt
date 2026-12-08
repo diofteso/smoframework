@@ -4,6 +4,11 @@ Quy chuẩn nhận diện và hướng dẫn làm website DiOfTeSo:
   BRAND-GUIDELINES.md
   brand-tokens.css — bộ biến màu, chữ, kích thước và chuyển động khởi đầu cho web.
 
+shield-v1.0.0/ Bộ khiên đã chốt: Verified, Protected, Collab — 128 × 128 px.
+               Một mặt sau chung, hiệu ứng lật khi hover/chạm.
+               Mở shield-v1.0.0/preview.html; dùng từng mẫu embed-*.html để copy sang website khác.
+               Gói ZIP độc lập: releases/diofteso-shield-v1.0.0.zip.
+
 v1.1.0/    Bộ hiện tại: Protected by, Verified by, Collab with.
             Mở v1.1.0/preview.html để xem SVG động ở kích thước gốc và 175 × 45 px.
             Dùng SVG/PNG và component React đi kèm để nhúng trên nhiều website.

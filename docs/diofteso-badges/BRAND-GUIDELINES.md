@@ -128,3 +128,13 @@ Giữ hiệu ứng nền nhẹ để chữ dễ đọc. Kiểm tra độ tương
 Khi bắt đầu website DiOfTeSo, đọc quy chuẩn này, dùng tài nguyên từ `v1.1.0/` và lấy `brand-tokens.css` làm bộ biến giao diện khởi đầu. CSS nền web là cách diễn giải cùng phong cách; SVG xuất sẵn vẫn là bản chuẩn cho badge.
 
 Thay đổi nhận diện được lưu thành phiên bản mới kèm ảnh so sánh. Giữ bản chốt cũ để những website đã nhúng vẫn có tài nguyên sử dụng ổn định.
+
+## Bộ khiên lật
+
+Bộ `shield-v1.0.0` dùng kích thước khuyến nghị **128 × 128 px**. Ba mặt trước ghi ngắn gọn **Verified**, **Protected**, **Collab**, không thêm “by” hoặc “with”. Cả ba dùng chung mặt sau chỉ có mỏ neo lớn. Mặc định hiển thị mặt sau; hover, bàn phím hoặc chạm để lật ra mặt trước.
+
+Viền hai mặt giữ cùng màu kim loại của mẫu khiên. Nền dùng các gradient tím–xanh–đào từ badge chữ nhật, trên nền trắng đặc; chỉ vùng ngoài khiên trong suốt. Mỏ neo ở mặt trên dùng hai trục phối cảnh suy từ cạnh khiên, với góc `atan(74/108)`. Hai dải chữ giữ phép chiếu theo từng mặt nghiêng.
+
+Dùng bốn SVG cùng `shield.css` và `shield.js`; cấu trúc nhúng riêng nằm trong `shield-v1.0.0/embed-verified.html`, `embed-protected.html` và `embed-collab.html`. Trang mẫu là `shield-v1.0.0/preview.html`. Chữ SVG được chuyển thành vector và lớp hiệu ứng tôn trọng `prefers-reduced-motion`.
+
+Bộ khiên v1.0.0 đã chốt ngày **08/12/2026**. Các SVG/PNG là tài nguyên chuẩn độc lập. `build.cjs` chỉ tạo ví dụ HTML và bảng SHA-256; giữ nguyên hình ảnh đã chốt.
