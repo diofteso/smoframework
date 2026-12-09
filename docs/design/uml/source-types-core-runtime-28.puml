@@ -1,0 +1,61 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/runtime / C++ type declarations 163-168
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::runtime::StorageService\ncore/runtime/services/storage_service.hpp:12" as c5e91b328caf0af24 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/services/storage_service.hpp#L12]] {
+  + virtual ~StorageService() = default;
+  + virtual Result<void> put(const std::string& key, const Bytes& value) = 0;
+  + virtual Result<Bytes> get(const std::string& key) = 0;
+  + virtual Result<void> erase(const std::string& key) = 0;
+  + virtual Result<bool> exists(const std::string& key) = 0;
+  + virtual Result<std::vector<std::string>> list(const std::string& prefix) = 0;
+}
+class "smo::runtime::TransportService\ncore/runtime/services/transport_service.hpp:13" as cd9672bc820119017 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/services/transport_service.hpp#L13]] {
+  + virtual ~TransportService() = default;
+  + virtual Result<void> send_message(const std::string& target, const std::string& opcode, const std::vector<uint8_t>& data) = 0;
+  + virtual Result<std::vector<uint8_t>> send_request(const std::string& target, const std::string& opcode, const std::vector<uint8_t>& data, uint64_t timeout_ns) = 0;
+  + virtual Result<void> broadcast(const std::string& opcode, const std::vector<uint8_t>& data) = 0;
+}
+class "smo::runtime::VaultService\ncore/runtime/services/vault_service.hpp:11" as cf9cc5f98ebf29ff9 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/services/vault_service.hpp#L11]] {
+  + virtual ~VaultService() = default;
+  + virtual Result<void> store(const std::string& key, const Bytes& secret) = 0;
+  + virtual Result<Bytes> retrieve(const std::string& key) = 0;
+  + virtual Result<void> delete_key(const std::string& key) = 0;
+  + virtual Result<bool> exists(const std::string& key) = 0;
+}
+class "smo::runtime::SessionManagerService\ncore/runtime/session_manager_service.hpp:10" as c0a7efd557fee58f5 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/session_manager_service.hpp#L10]] {
+  + SessionManagerService(SessionManager& session_mgr, const std::string& data_dir);
+  + Result<void> initialize();
+  + void tick(int64_t now_ns);
+  + void shutdown();
+  - SessionManager& session_mgr_;
+  - std::string data_dir_;
+  - std::string session_store_path_;
+}
+class "smo::runtime::Span\ncore/runtime/span.hpp:8" as c961fe6df86a15ce0 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/span.hpp#L8]] {
+  + std::string span_id;
+  + std::string trace_id;
+  + std::string parent_span_id;
+  + std::string operation_name;
+  + int64_t start_ns = 0;
+  + int64_t end_ns = 0;
+  + std::string status;
+}
+class "smo::runtime::StructuredLogger::Impl\ncore/runtime/structured_logger.cpp:128" as cf86da9f471c8e767 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/structured_logger.cpp#L128]] {
+  + Format format = Format::Plaintext;
+  + std::string node_id;
+  + std::string mesh_id;
+  + std::string component;
+  + bool trace_id_enabled = true;
+}
+@enduml

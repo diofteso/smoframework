@@ -1,0 +1,79 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/authority / C++ type declarations 7-12
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::authority::AuthorityInfo\ncore/authority/authority_store.hpp:13" as c625eac06422a9d2c <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/authority/authority_store.hpp#L13]] {
+  + std::string node_id_hex;
+  + std::string role;
+  + std::string status;
+  + std::string cert_fingerprint;
+  + std::string issuer_pubkey_hex;
+  + std::string subject_pubkey_hex;
+  + uint64_t epoch = 0;
+  + int64_t issued_at = 0;
+  + int64_t expires_at = 0;
+}
+class "smo::authority::AuthorityStore\ncore/authority/authority_store.hpp:26" as ccf78c6ea42ac601a <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/authority/authority_store.hpp#L26]] {
+  + explicit AuthorityStore(const NodeRegistry& registry) : registry_(registry)
+  + AuthorityStore(AuthorityStore&&) = default;
+  + AuthorityStore& operator=(AuthorityStore&&) = delete;
+  + ~AuthorityStore() = default;
+  + AuthorityStore(const AuthorityStore&) = delete;
+  + AuthorityStore& operator=(const AuthorityStore&) = delete;
+  + Result<std::vector<AuthorityInfo>> list_authorities(const std::string& mesh_id = "") const;
+  + Result<std::vector<AuthorityInfo>> list_roots(const std::string& mesh_id = "") const;
+  + Result<bool> is_trusted(const std::string& node_id_hex, const std::string& mesh_id = "") const;
+  + Result<size_t> count(const std::string& mesh_id = "") const;
+  - const NodeRegistry& registry_;
+  - Result<std::vector<AuthorityInfo>> list_by_role(const std::string& role, const std::string& mesh_id) const;
+}
+class "smo::authority::(anonymous@22)::HttpRequest\ncore/authority/enroll_server.cpp:24" as c799f68b6b24e74f6 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/authority/enroll_server.cpp#L24]] {
+  + std::string method;
+  + std::string path;
+  + std::string body;
+}
+class "smo::authority::(anonymous@22)::HttpResponse\ncore/authority/enroll_server.cpp:31" as c23a1eab008594a44 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/authority/enroll_server.cpp#L31]] {
+  + int status_code = 200;
+  + std::string status_text = "OK";
+  + std::string content_type = "application/json";
+  + std::string body;
+  + std::string to_string() const
+}
+class "smo::authority::EnrollServer::Impl\ncore/authority/enroll_server.cpp:194" as c9b6274018fe74cfe <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/authority/enroll_server.cpp#L194]] {
+  + uint16_t port_ = 0;
+  + int server_fd_ = -1;
+  + std::atomic<bool> running_
+  + std::thread thread_;
+  + MeshAuthority* authority_ = nullptr;
+  + Bytes hmac_secret_;
+  + const HashImpl* hash_ = nullptr;
+  + Result<void> start(uint16_t port, MeshAuthority& authority, const std::string& hmac_secret_hex, const HashImpl& hash)
+  + void stop()
+  - void run()
+  - void handle_client(int client_fd)
+  - void handle_enroll(const HttpRequest& req, HttpResponse& resp)
+}
+class "smo::authority::EnrollServer\ncore/authority/enroll_server.hpp:11" as ceff6b4b0f37cc8e0 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/authority/enroll_server.hpp#L11]] {
+  + EnrollServer();
+  + ~EnrollServer();
+  + EnrollServer(EnrollServer&&) = default;
+  + EnrollServer& operator=(EnrollServer&&) = default;
+  + EnrollServer(const EnrollServer&) = delete;
+  + EnrollServer& operator=(const EnrollServer&) = delete;
+  + Result<void> start(uint16_t port, MeshAuthority& authority, const std::string& hmac_secret_hex, const HashImpl& hash);
+  + void stop();
+  + bool is_running() const;
+  - class Impl;
+  - std::unique_ptr<Impl> impl_;
+}
+@enduml

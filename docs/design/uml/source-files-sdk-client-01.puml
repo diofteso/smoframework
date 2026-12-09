@@ -1,0 +1,20 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title sdk/client / source paths 1-1
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "sdk/client/client.h\nproject" as n5886e75ee5287 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/sdk/client/client.h]]
+package "core/intent / other files" as ndbae13f45eae7 #F1F3F7
+package "transport / other files" as nef7af2c7921af #F1F3F7
+n5886e75ee5287 ..> ndbae13f45eae7 : include
+n5886e75ee5287 ..> nef7af2c7921af : include
+@enduml

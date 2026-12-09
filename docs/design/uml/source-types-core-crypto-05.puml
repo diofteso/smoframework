@@ -1,0 +1,64 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/crypto / C++ type declarations 25-29
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::signer::MLDSAProvider\ncore/crypto/signer/mldsa_provider.hpp:8" as c5822f48ac8abafaf <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/signer/mldsa_provider.hpp#L8]] {
+  + static constexpr const char* kAlgorithm = "ML-DSA-65";
+  + static KeypairResult generate_keypair(RngRef& rng);
+  + static Bytes sign(BytesView msg, BytesView secret_key, RngRef& rng);
+  + static bool verify(BytesView msg, BytesView signature, BytesView public_key);
+}
+class "smo::crypto::SignerMetadata\ncore/crypto/signer_context.hpp:14" as c4704c1c4d51521f2 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/signer_context.hpp#L14]] {
+  + std::string backend;
+  + std::string algorithm;
+  + std::string provider;
+  + std::string key_id;
+  + bool persistent = false;
+  + bool hardware = false;
+  + std::string origin;
+  + uint64_t created_at = 0;
+}
+class "smo::crypto::SignerContext\ncore/crypto/signer_context.hpp:27" as cb1ef8c067f086a06 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/signer_context.hpp#L27]] {
+  + virtual ~SignerContext() = default;
+  + virtual Result<Bytes> sign(BytesView msg, RngRef& rng) = 0;
+  + virtual const SignerMetadata& metadata() const = 0;
+  + virtual bool valid() const = 0;
+  + virtual void destroy() = 0;
+}
+class "smo::crypto::SoftwareSignerContext\ncore/crypto/signer_context.hpp:38" as cbf7c091d6380d9fe <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/signer_context.hpp#L38]] {
+  + SoftwareSignerContext(BytesView secret_key, SignerImpl signer, SignerMetadata meta =
+  + ~SoftwareSignerContext() override
+  + SoftwareSignerContext(SoftwareSignerContext&& other) noexcept : secret_key_(std::move(other.secret_key_)), signer_(other.signer_), meta_(std::move(other.meta_)), valid_(other.valid_)
+  + SoftwareSignerContext& operator=(SoftwareSignerContext&& other) noexcept
+  + SoftwareSignerContext(const SoftwareSignerContext&) = delete;
+  + SoftwareSignerContext& operator=(const SoftwareSignerContext&) = delete;
+  + Result<Bytes> sign(BytesView msg, RngRef& rng) override
+  + const SignerMetadata& metadata() const override
+  + bool valid() const override
+  + void destroy() override
+  - Bytes secret_key_;
+  - SignerImpl signer_
+  - SignerMetadata meta_;
+  - bool valid_ = true;
+}
+class "base: SignerContext" as cbf7c091d6380d9feb0 <<unresolved expression>> #F1F3F7
+cbf7c091d6380d9fe --|> cbf7c091d6380d9feb0
+class "smo::SuiteInfo\ncore/crypto/suite.hpp:27" as cfc75684eb40a899d <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/suite.hpp#L27]] {
+  + CryptoSuiteID id;
+  + const char* name;
+  + const char* signing;
+  + const char* kem;
+  + const char* aead;
+  + HashSuiteID hash_suite;
+}
+@enduml

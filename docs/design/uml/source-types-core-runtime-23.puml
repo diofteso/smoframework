@@ -1,0 +1,68 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/runtime / C++ type declarations 133-138
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::runtime::MiddlewareContext\ncore/runtime/runtime_types.hpp:728" as c3bc7a72ddf379cf4 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_types.hpp#L728]] {
+  + RuntimeRequest* request;
+  + RuntimeContext* plan_context;
+  + std::string current_stage;
+  + std::string current_step_id;
+  + bool cancelled = false;
+  + std::string cancel_reason;
+}
+class "smo::runtime::ExecutionMiddleware\ncore/runtime/runtime_types.hpp:738" as c984932bf162e7031 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_types.hpp#L738]] {
+  + virtual ~ExecutionMiddleware() = default;
+  + virtual Result<void> on_stage(MiddlewareStage stage, MiddlewareContext& ctx) = 0;
+  + virtual int priority() const = 0;
+  + virtual std::string name() const = 0;
+  + virtual bool applies_to(const std::string& contract_id) const = 0;
+}
+class "smo::runtime::PlanResolver\ncore/runtime/runtime_types.hpp:751" as cec16351113961c13 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_types.hpp#L751]] {
+  + using PlanProvider = std::function<ExecutionPlan(const std::string&)>;
+  + void register_provider(const std::string& prefix, PlanProvider provider)
+  + Result<ExecutionPlan> resolve(const std::string& plan_id) const
+  - std::unordered_map<std::string, PlanProvider> providers_;
+}
+class "smo::runtime::overloaded\ncore/runtime/runtime_types.hpp:785" as cc9283b2116a06c94 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_types.hpp#L785]] {
+}
+class "base: Ts" as cc9283b2116a06c94b0 <<unresolved expression>> #F1F3F7
+cc9283b2116a06c94 --|> cc9283b2116a06c94b0
+class "smo::runtime::Scheduler::Impl\ncore/runtime/scheduler.cpp:63" as cdb954ccf3a81a0d3 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/scheduler.cpp#L63]] {
+  + Config config;
+  + mutable std::mutex mutex_;
+  + struct QueuedTask
+  + std::priority_queue<QueuedTask> pending_queue_;
+  + std::unordered_map<std::string, ScheduledTask> tasks_;
+  + std::unordered_map<std::string, NodeCapacity> nodes_;
+  + std::atomic<uint64_t> task_counter_
+  + std::atomic<uint64_t> total_queue_time_ns_
+  + std::atomic<uint64_t> total_execution_time_ns_
+  + std::atomic<uint64_t> completed_count_
+  + std::atomic<bool> running_
+  + std::thread scheduler_thread_;
+  + std::condition_variable cv_;
+  + Impl(const Config& cfg) : config(cfg)
+  + ~Impl()
+  + void start_scheduler_thread()
+  + void schedule_pending_tasks()
+  + NodeCapacity* find_best_node(const Task& task)
+  + int64_t now_ns()
+  + std::string generate_task_id()
+}
+class "smo::runtime::Scheduler::Impl::QueuedTask\ncore/runtime/scheduler.cpp:69" as c585a635d5f028bfc <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/scheduler.cpp#L69]] {
+  + Task task;
+  + int64_t queued_time_ns;
+  + int priority;
+  + bool operator<(const QueuedTask& other) const
+}
+@enduml

@@ -1,0 +1,45 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/runtime / C++ type declarations 109-114
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::runtime::ActionDispatchMessage\ncore/runtime/runtime_types.hpp:337" as c3c0b0e5807449aa4 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_types.hpp#L337]] {
+  + std::string opcode;
+  + std::vector<uint8_t> data;
+  + std::string target_node;
+  + uint64_t timeout_ns = 5'000'000'000;
+}
+class "smo::runtime::ActionScheduleRetry\ncore/runtime/runtime_types.hpp:345" as c0e87b7c8342cf7cd <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_types.hpp#L345]] {
+  + uint64_t delay_ns;
+  + uint64_t max_retries = 3;
+  + double backoff_multiplier = 2.0;
+}
+class "smo::runtime::ActionEmitEvent\ncore/runtime/runtime_types.hpp:352" as c969e3b4ab31b96f9 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_types.hpp#L352]] {
+  + std::string event_type;
+  + std::string payload;
+  + EventPriority priority = EventPriority::Normal;
+}
+class "smo::runtime::ActionStoreContext\ncore/runtime/runtime_types.hpp:359" as c954aa4bf9bcf26df <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_types.hpp#L359]] {
+  + std::string key;
+  + ContextValue value;
+}
+class "smo::runtime::ActionSpawnPlan\ncore/runtime/runtime_types.hpp:365" as ca401e38e4d020f8e <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_types.hpp#L365]] {
+  + std::string plan_id;
+  + std::unordered_map<std::string, std::string> plan_params;
+  + ExecutionMode mode = ExecutionMode::Sequential;
+}
+class "smo::runtime::ActionNotify\ncore/runtime/runtime_types.hpp:372" as cdf95c7ae73e48c46 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_types.hpp#L372]] {
+  + std::string target;
+  + std::string message;
+  + std::unordered_map<std::string, std::string> metadata;
+}
+@enduml

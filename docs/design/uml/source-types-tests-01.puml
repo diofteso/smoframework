@@ -1,0 +1,45 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title tests / C++ type declarations 1-6
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "TestCase\ntests/unit/core/crypto/test_shamir.cpp:54" as c322a1f708d245704 <<struct / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/crypto/test_shamir.cpp#L54]] {
+  + uint8_t N, M;
+}
+class "DummyTransport\ntests/unit/core/discovery/test_discovery.cpp:79" as cf4e2288ad892fbbd <<class / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/discovery/test_discovery.cpp#L79]] {
+  + std::string_view name() const override
+  + Result<ListenerPtr> listen(const Endpoint&) override
+  + Result<SessionPtr> connect(const Endpoint&) override
+}
+class "base: Transport" as cf4e2288ad892fbbdb0 <<unresolved expression>> #F1F3F7
+cf4e2288ad892fbbd --|> cf4e2288ad892fbbdb0
+class "GroupedNumbers\ntests/unit/core/errors/test_error.cpp:227" as c37c1ebfcc0efd974 <<class / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/errors/test_error.cpp#L227]] {
+  # char do_thousands_sep() const override
+  # std::string do_grouping() const override
+}
+class "base: std::numpunct<char>" as c37c1ebfcc0efd974b0 <<unresolved expression>> #F1F3F7
+c37c1ebfcc0efd974 --|> c37c1ebfcc0efd974b0
+class "RestoreLocale\ntests/unit/core/errors/test_error.cpp:233" as c49fd19c6da98880c <<struct / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/errors/test_error.cpp#L233]] {
+  + std::locale previous;
+  + ~RestoreLocale()
+}
+class "FsmState\ntests/unit/core/fsm/test_fsm.cpp:57" as c460691bf476e346e <<enum / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/fsm/test_fsm.cpp#L57]] {
+  + S_IDLE = 0
+  + S_RUNNING = 1
+  + S_STOPPED = 2
+}
+class "FsmEvent\ntests/unit/core/fsm/test_fsm.cpp:63" as c83c31df314f44078 <<enum / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/fsm/test_fsm.cpp#L63]] {
+  + E_START = 10
+  + E_STOP = 11
+  + E_RESET = 12
+}
+@enduml

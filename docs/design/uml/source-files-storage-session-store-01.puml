@@ -1,0 +1,26 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title storage/session_store / source paths 1-2
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "storage/session_store/session_store.cpp\nproject" as nbd12204cf97a2 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/storage/session_store/session_store.cpp]]
+component "storage/session_store/session_store.h\nproject" as nfd1b50fe09de5 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/storage/session_store/session_store.h]]
+package "core/storage / other files" as n890311443cb25 #F1F3F7
+package "core / other files" as n829a60803dc88 #F1F3F7
+package "storage / other files" as n9fc4c0e29bc7a #F1F3F7
+package "core/session / other files" as ne5a02060d2423 #F1F3F7
+nbd12204cf97a2 ..> n829a60803dc88 : include
+nbd12204cf97a2 ..> n890311443cb25 : include
+nbd12204cf97a2 ..> nfd1b50fe09de5 : include
+nfd1b50fe09de5 ..> n9fc4c0e29bc7a : include
+nfd1b50fe09de5 ..> ne5a02060d2423 : include
+@enduml

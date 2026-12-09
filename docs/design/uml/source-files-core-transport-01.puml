@@ -1,0 +1,50 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/transport / source paths 1-10
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "core/transport/framing.cpp\nproject" as n06d5a1719c12d [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/transport/framing.cpp]]
+component "core/transport/framing.hpp\nproject" as n2ab45907ef061 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/transport/framing.hpp]]
+component "core/transport/secure_session.cpp\nproject" as n414fcd98a996c [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/transport/secure_session.cpp]]
+component "core/transport/secure_session.hpp\nproject" as n35612a0778b75 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/transport/secure_session.hpp]]
+component "core/transport/socket_platform.cpp\nproject" as nc01f6a5f378ef [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/transport/socket_platform.cpp]]
+component "core/transport/socket_platform.hpp\nproject" as nafda8fd5fd0e9 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/transport/socket_platform.hpp]]
+component "core/transport/tcp_transport.cpp\nproject" as n0e40e08e3a5e8 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/transport/tcp_transport.cpp]]
+component "core/transport/tcp_transport.hpp\nproject" as n405e568033a60 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/transport/tcp_transport.hpp]]
+component "core/transport/transport.cpp\nproject" as n1209fe640fb08 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/transport/transport.cpp]]
+component "core/transport/transport.hpp\nproject" as nee1343e4172a1 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/transport/transport.hpp]]
+package "core/errors / other files" as n843876b1829a9 #F1F3F7
+package "core / other files" as n829a60803dc88 #F1F3F7
+package "core/crypto / other files" as n7bdbec3df43cd #F1F3F7
+package "core/certificate / other files" as n566fb779d3c5f #F1F3F7
+package "core/session / other files" as ne5a02060d2423 #F1F3F7
+n06d5a1719c12d ..> n2ab45907ef061 : include
+n0e40e08e3a5e8 ..> n405e568033a60 : include
+n1209fe640fb08 ..> nee1343e4172a1 : include
+n2ab45907ef061 ..> n829a60803dc88 : include
+n2ab45907ef061 ..> n843876b1829a9 : include
+n2ab45907ef061 ..> nafda8fd5fd0e9 : include
+n35612a0778b75 ..> n7bdbec3df43cd : include
+n35612a0778b75 ..> n829a60803dc88 : include
+n35612a0778b75 ..> n843876b1829a9 : include
+n35612a0778b75 ..> ne5a02060d2423 : include
+n405e568033a60 ..> n2ab45907ef061 : include
+n405e568033a60 ..> nee1343e4172a1 : include
+n414fcd98a996c ..> n35612a0778b75 : include
+n414fcd98a996c ..> n566fb779d3c5f : include
+n414fcd98a996c ..> n7bdbec3df43cd : include
+n414fcd98a996c ..> n829a60803dc88 : include
+nc01f6a5f378ef ..> nafda8fd5fd0e9 : include
+nee1343e4172a1 ..> n2ab45907ef061 : include
+nee1343e4172a1 ..> n829a60803dc88 : include
+nee1343e4172a1 ..> n843876b1829a9 : include
+@enduml

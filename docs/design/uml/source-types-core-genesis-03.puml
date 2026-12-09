@@ -1,0 +1,79 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/genesis / C++ type declarations 13-18
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::genesis::GenesisManifest\ncore/genesis/genesis_manifest.hpp:86" as cdc269b73ba2475e4 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/genesis/genesis_manifest.hpp#L86]] {
+  + uint32_t schema_version = 1;
+  + std::string mesh_id;
+  + std::string root_public_key;
+  + uint32_t manifest_schema = 1;
+  + uint32_t manifest_revision = 1;
+  + std::string state = "genesis";
+  + std::string mesh_state = "Draft";
+  + DeploymentProfile profile = DeploymentProfile::Enterprise;
+  + AuthorityRange authorities;
+  + QuorumConfig quorum;
+  + FaultTolerance fault_tolerance;
+  + uint64_t created_at = 0;
+  + uint32_t wizard_version = 1;
+  + uint32_t cipher_suite_id = smo::kSuiteClassical;
+  + Result<Bytes> serialize() const;
+  + static Result<GenesisManifest> deserialize(BytesView data);
+}
+class "smo::recovery::RecoveryMode\ncore/genesis/recovery_engine.hpp:15" as cae64434efa46957e <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/genesis/recovery_engine.hpp#L15]] {
+  + None = 0
+  + Soft = 1
+  + Hard = 2
+}
+class "smo::recovery::RecoveryState\ncore/genesis/recovery_engine.hpp:22" as c82b86cf05d21ac2a <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/genesis/recovery_engine.hpp#L22]] {
+  + Inactive = 0
+  + AwaitingRoot = 1
+  + Signing = 2
+  + InProgress = 3
+  + Complete = 4
+  + Failed = 5
+}
+class "smo::recovery::RecoverySession\ncore/genesis/recovery_engine.hpp:32" as c9f992ce60b20ab29 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/genesis/recovery_engine.hpp#L32]] {
+  + RecoveryMode mode = RecoveryMode::None;
+  + RecoveryState state = RecoveryState::Inactive;
+  + std::string session_id;
+  + std::string mesh_id;
+  + std::string root_node_id;
+  + uint64_t new_epoch = 0;
+  + uint32_t manifest_revision = 0;
+  + int64_t created_at = 0;
+  + int64_t expires_at = 0;
+  + std::vector<GovernanceSignature> signatures;
+  + Bytes recovery_token;
+  + bool is_valid(int64_t now_ns) const
+  + Result<Bytes> serialize() const;
+  + static Result<RecoverySession> deserialize(BytesView data);
+}
+class "smo::recovery::RecoveryConfig\ncore/genesis/recovery_engine.hpp:58" as cb99f937f35b247d5 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/genesis/recovery_engine.hpp#L58]] {
+  + uint64_t session_ttl_ns = 3600ULL * 1'000'000'000;
+  + std::string recovery_pkg_path;
+  + std::string manifest_path;
+  + std::string registry_path;
+}
+class "smo::recovery::RecoveryEngine\ncore/genesis/recovery_engine.hpp:66" as c5e0565fbf8c7cb42 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/genesis/recovery_engine.hpp#L66]] {
+  + explicit RecoveryEngine(RecoveryConfig config);
+  + RecoveryMode assess_mode(uint32_t total_authorities, uint32_t online_authorities, int quorum_threshold) const;
+  + Result<RecoverySession> start_soft(const std::string& mesh_id, const std::string& root_node_id, uint64_t current_epoch, const std::string& recovery_passphrase, int64_t now_ns);
+  + Result<RecoverySession> start_hard(const std::string& mesh_id, const std::string& root_node_id, uint64_t current_epoch, const std::string& recovery_passphrase, int64_t now_ns);
+  + Result<void> add_signature(RecoverySession& session, const GovernanceSignature& sig, int64_t now_ns);
+  + Result<void> execute(RecoverySession& session, int64_t now_ns);
+  + Result<void> cancel(RecoverySession& session);
+  - RecoveryConfig config_;
+  - Result<bool> verify_recovery_package(const std::string& passphrase);
+}
+@enduml

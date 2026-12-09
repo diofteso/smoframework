@@ -1,0 +1,57 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/contract / C++ type declarations 55-60
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::contract::native::ProcKillResponse\ncore/contract/native/transfer_contracts.hpp:141" as c83168d0fb71fb456 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/transfer_contracts.hpp#L141]] {
+  + bool killed = false;
+  + int signal = 0;
+}
+class "smo::contract::native::ProcPSRequest\ncore/contract/native/transfer_contracts.hpp:147" as c42491ed9cad9e9f6 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/transfer_contracts.hpp#L147]] {
+  + bool all = false;
+  + std::string user;
+  + std::string command;
+  + std::string pid;
+  + bool tree = false;
+  + std::string sort = "cpu";
+  + bool reverse = true;
+  + int limit = 100;
+}
+class "smo::contract::native::ProcPSResponse\ncore/contract/native/transfer_contracts.hpp:159" as c311510914a23b23d <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/transfer_contracts.hpp#L159]] {
+  + struct Process
+  + std::vector<Process> processes;
+}
+class "smo::contract::native::ProcPSResponse::Process\ncore/contract/native/transfer_contracts.hpp:161" as c12e57866fedf0a64 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/transfer_contracts.hpp#L161]] {
+  + pid_t pid;
+  + pid_t ppid;
+  + std::string user;
+  + double cpu_percent = 0;
+  + double mem_percent = 0;
+  + uint64_t vsz = 0;
+  + uint64_t rss = 0;
+  + std::string tty;
+  + std::string stat;
+  + int64_t start_time_ns = 0;
+  + int64_t cpu_time_ns = 0;
+  + std::string command;
+  + std::vector<uint32_t> threads;
+}
+class "smo::contract::native::ProcTopRequest\ncore/contract/native/transfer_contracts.hpp:180" as c6c33bb14f86de37b <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/transfer_contracts.hpp#L180]] {
+  + int iterations = 1;
+  + int delay_ms = 1000;
+  + std::string sort = "cpu";
+}
+class "smo::contract::native::ProcTopResponse\ncore/contract/native/transfer_contracts.hpp:187" as c450659433650ec52 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/transfer_contracts.hpp#L187]] {
+  + struct Snapshot
+  + std::vector<Snapshot> snapshots;
+}
+@enduml

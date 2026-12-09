@@ -1,0 +1,62 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title tests / C++ type declarations 19-24
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "Test\ntests/unit/core/runtime/test_node_runtime_lifecycle.cpp:278" as c625015ea0f4b8d14 <<struct / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/runtime/test_node_runtime_lifecycle.cpp#L278]] {
+  + const char* name;
+  + Outcome (*run)();
+}
+class "smo::runtime::MockCryptoService\ntests/unit/core/runtime/test_runtime_context.cpp:29" as c52c36096ac1659a0 <<class / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/runtime/test_runtime_context.cpp#L29]] {
+  + Result<Signature> sign(const std::vector<uint8_t>&, const KeyID&) override
+  + Result<bool> verify(const std::vector<uint8_t>&, const Signature&, const PublicKey&) override
+  + Result<std::vector<uint8_t>> encrypt(const std::vector<uint8_t>&, const PublicKey&) override
+  + Result<std::vector<uint8_t>> decrypt(const std::vector<uint8_t>&, const KeyID&) override
+  + Result<KeyID> generate_key(KeyType) override
+}
+class "base: CryptoService" as c52c36096ac1659a0b0 <<unresolved expression>> #F1F3F7
+c52c36096ac1659a0 --|> c52c36096ac1659a0b0
+class "smo::runtime::MockIdentityService\ntests/unit/core/runtime/test_runtime_context.cpp:45" as cf1ba4ef2779ff5f2 <<class / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/runtime/test_runtime_context.cpp#L45]] {
+  + Result<std::string> node_id() const override
+  + Result<std::string> mesh_id() const override
+  + Result<PublicKey> public_key() const override
+  + Result<std::string> fingerprint() const override
+}
+class "base: IdentityService" as cf1ba4ef2779ff5f2b0 <<unresolved expression>> #F1F3F7
+cf1ba4ef2779ff5f2 --|> cf1ba4ef2779ff5f2b0
+class "smo::runtime::MockStorageService\ntests/unit/core/runtime/test_runtime_context.cpp:54" as c76109acc11b0977d <<class / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/runtime/test_runtime_context.cpp#L54]] {
+  + Result<void> put(const std::string&, const Bytes&) override
+  + Result<Bytes> get(const std::string&) override
+  + Result<void> erase(const std::string&) override
+  + Result<bool> exists(const std::string&) override
+  + Result<std::vector<std::string>> list(const std::string&) override
+}
+class "base: StorageService" as c76109acc11b0977db0 <<unresolved expression>> #F1F3F7
+c76109acc11b0977d --|> c76109acc11b0977db0
+class "smo::runtime::MockVaultService\ntests/unit/core/runtime/test_runtime_context.cpp:64" as c3a3fa3c4002a90fc <<class / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/runtime/test_runtime_context.cpp#L64]] {
+  + Result<void> store(const std::string&, const Bytes&) override
+  + Result<Bytes> retrieve(const std::string&) override
+  + Result<void> delete_key(const std::string&) override
+  + Result<bool> exists(const std::string&) override
+}
+class "base: VaultService" as c3a3fa3c4002a90fcb0 <<unresolved expression>> #F1F3F7
+c3a3fa3c4002a90fc --|> c3a3fa3c4002a90fcb0
+class "smo::runtime::MockFileService\ntests/unit/core/runtime/test_runtime_context.cpp:73" as cc91940ffaf7e3d63 <<class / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/runtime/test_runtime_context.cpp#L73]] {
+  + Result<std::string> read_text(const std::string&) override
+  + Result<Bytes> read_binary(const std::string&) override
+  + Result<void> write_text(const std::string&, const std::string&) override
+  + Result<void> write_binary(const std::string&, const Bytes&) override
+  + Result<bool> exists(const std::string&) override
+}
+class "base: FileService" as cc91940ffaf7e3d63b0 <<unresolved expression>> #F1F3F7
+cc91940ffaf7e3d63 --|> cc91940ffaf7e3d63b0
+@enduml

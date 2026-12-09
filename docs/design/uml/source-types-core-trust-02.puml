@@ -1,0 +1,70 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/trust / C++ type declarations 7-10
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::TrustDigest\ncore/trust/trust.hpp:129" as c4a8437fced1dd889 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/trust/trust.hpp#L129]] {
+  + NodeID origin;
+  + int64_t sequence
+  + int64_t timestamp
+  + std::vector<TrustScore> scores;
+  + Bytes signature;
+  + Bytes serialize() const;
+  + static Result<TrustDigest> deserialize(BytesView data);
+}
+class "smo::TrustManager\ncore/trust/trust.hpp:144" as c4dc02974a9bc537f <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/trust/trust.hpp#L144]] {
+  + TrustManager() = default;
+  + explicit TrustManager(TrustConfig cfg) : config_(cfg)
+  + void record_success(NodeID node, double weight = 1.0, int64_t now = 0);
+  + void record_failure(NodeID node, double weight = 1.0, int64_t now = 0);
+  + void record_offline(NodeID node, int64_t now = 0);
+  + Result<double> get_score(NodeID node) const;
+  + Result<TrustScore> get_record(NodeID node) const;
+  + std::vector<TrustScore> all_scores() const;
+  + void add_trust_anchor(TrustAnchor anchor);
+  + bool remove_trust_anchor(NodeID node);
+  + bool is_trust_anchor(NodeID node) const;
+  + std::vector<TrustAnchor> trust_anchors() const;
+  + Result<void> verify_attestation(const Attestation& att, int64_t now, int64_t max_age = 3600000000000LL, const CryptoProvider* crypto = nullptr) const;
+  + void apply_attestation(const Attestation& att);
+  + TrustDigest produce_digest(NodeID origin, int64_t now);
+  + int64_t digest_sequence() const noexcept
+  + Result<void> apply_digest(const TrustDigest& digest, const CryptoProvider* crypto = nullptr);
+  + const TrustConfig& config() const noexcept
+  + void set_config(const TrustConfig& cfg)
+  + static TrustLevel compute_trust_level(double score) noexcept;
+  + Bytes serialize() const;
+  + static Result<TrustManager> deserialize(BytesView data);
+  + void tick(int64_t now);
+  + size_t count() const noexcept
+  - static uint64_t node_id_key(NodeID id) noexcept;
+  - TrustConfig config_;
+  - std::unordered_map<uint64_t, TrustScore> scores_;
+  - std::vector<TrustAnchor> anchors_;
+  - int64_t digest_seq_ = 0;
+}
+class "smo::trust::WitnessSelector\ncore/trust/witness.hpp:29" as c92ace53abe2bb457 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/trust/witness.hpp#L29]] {
+  + struct Candidate
+  + std::optional<NodeID> select(NodeID requester, NodeID responder, const std::vector<Candidate>& candidates) const noexcept;
+  + static std::vector<Candidate> candidates_from(const TrustManager& tm, const std::vector<NodeID>& online, const std::vector<NodeID>& all) noexcept;
+  + std::string describe(std::optional<NodeID> witness) const noexcept;
+  + void set_prefer_online(bool v) noexcept
+  + bool prefer_online() const noexcept
+  - bool prefer_online_ = true;
+}
+class "smo::trust::WitnessSelector::Candidate\ncore/trust/witness.hpp:32" as c7aa3eda31ddae528 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/trust/witness.hpp#L32]] {
+  + NodeID node_id;
+  + bool online
+  + double trust
+  + bool anchor
+}
+@enduml

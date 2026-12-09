@@ -1,0 +1,88 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/runtime / C++ type declarations 73-78
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::runtime::NodeRuntime\ncore/runtime/node_runtime.hpp:31" as c15339be5126aa5d4 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/node_runtime.hpp#L31]] {
+  + explicit NodeRuntime(const NodeRuntimeConfig& config);
+  + ~NodeRuntime();
+  + NodeRuntime(const NodeRuntime&) = delete;
+  + NodeRuntime& operator=(const NodeRuntime&) = delete;
+  + NodeRuntime(NodeRuntime&&) = delete;
+  + NodeRuntime& operator=(NodeRuntime&&) = delete;
+  + Result<void> initialize();
+  + Result<void> start();
+  + void shutdown();
+  + int run();
+  + static NodeRuntime* current() noexcept
+  + static int cmd_init(const std::string& name, const std::string& data_dir);
+  + static int cmd_export(const std::string& output_path, const std::string& data_dir, bool copy_to_clipboard);
+  + static int cmd_import(const std::string& cert_path_or_empty, const std::string& data_dir);
+  + static int cmd_pubkey(const std::string& data_dir, bool copy_to_clipboard, bool show_fingerprint);
+  + static int cmd_join(const std::string& join_token, const std::string& data_dir, const std::string& node_name, int port);
+  - class Impl;
+  - std::unique_ptr<Impl> impl_;
+  - static NodeRuntime* current_;
+}
+class "smo::runtime::OutputManager\ncore/runtime/output_manager.hpp:22" as c64ce9da5b1a4624e <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/output_manager.hpp#L22]] {
+  + struct NodeResult
+  + struct AggregatedOutput
+  + struct DetailedOutput
+  + struct DrillFilter
+  + OutputManager() = default;
+  + ~OutputManager() = default;
+  + void add_result(const std::string& node_id, const std::string& contract_id, const std::string& execution_id, const std::string& status, const std::string& error_message = "");
+  + AggregatedOutput get_summary() const;
+  + DetailedOutput drill_down(const DrillFilter& filter) const;
+  + void clear();
+  + size_t result_count() const;
+  + void set_max_results(size_t max)
+  - struct StoredResult
+  - mutable std::mutex mutex_;
+  - std::vector<StoredResult> results_;
+  - size_t max_results_ = 10000;
+}
+class "smo::runtime::OutputManager::NodeResult\ncore/runtime/output_manager.hpp:25" as c80d745f7cc8493ce <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/output_manager.hpp#L25]] {
+  + std::string node_id;
+  + std::string contract_id;
+  + std::string execution_id;
+  + std::string status;
+  + std::string error_message;
+  + int64_t elapsed_ns = 0;
+  + uint64_t timestamp_ns = 0;
+}
+class "smo::runtime::OutputManager::AggregatedOutput\ncore/runtime/output_manager.hpp:36" as c132126ca3069abdc <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/output_manager.hpp#L36]] {
+  + uint64_t total = 0;
+  + uint64_t success = 0;
+  + uint64_t denied = 0;
+  + uint64_t timeout = 0;
+  + uint64_t offline = 0;
+  + uint64_t error = 0;
+  + std::unordered_map<std::string, uint64_t> by_contract;
+  + std::unordered_map<std::string, uint64_t> by_node;
+  + std::vector<std::string> error_samples;
+  + std::string summary() const
+}
+class "smo::runtime::OutputManager::DetailedOutput\ncore/runtime/output_manager.hpp:57" as cd30cda816ffe0eb2 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/output_manager.hpp#L57]] {
+  + std::vector<NodeResult> results;
+  + std::vector<std::string> traces;
+  + std::vector<std::string> logs;
+  + std::vector<std::string> metrics;
+  + std::vector<std::string> timeline;
+}
+class "smo::runtime::OutputManager::DrillFilter\ncore/runtime/output_manager.hpp:66" as c878d87f523b20914 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/output_manager.hpp#L66]] {
+  + std::string contract_id;
+  + std::string node_id;
+  + std::string execution_id;
+  + std::string status_filter;
+}
+@enduml

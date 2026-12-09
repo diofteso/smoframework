@@ -1,0 +1,475 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "baseline": "667c5c0d98ad5788d226b951abf61a0b30102562",
+  "kind": "source-grounded sequence reconstruction",
+  "executionEvidence": "No runtime test, SSH, install or conformance verification performed",
+  "diagramCount": 9,
+  "diagrams": [
+    {
+      "sources": [
+        {
+          "ranges": [
+            "16-28"
+          ],
+          "path": "cmd/smo-cli/main.cpp"
+        },
+        {
+          "ranges": [
+            "88-197",
+            "201-272",
+            "3259-3273"
+          ],
+          "path": "cmd/smo-cli/cli_application.cpp"
+        },
+        {
+          "ranges": [
+            "766-909"
+          ],
+          "path": "cmd/smo-cli/cli_context.cpp"
+        }
+      ],
+      "file": "sequence-cli.puml",
+      "entry": "smo-cli main / CLIApplication::run / network_execute"
+    },
+    {
+      "sources": [
+        {
+          "ranges": [
+            "290-372"
+          ],
+          "path": "core/network/packet_dispatcher.cpp"
+        },
+        {
+          "ranges": [
+            "185-365"
+          ],
+          "path": "core/runtime/contract_registry_service.cpp"
+        },
+        {
+          "ranges": [
+            "106-130"
+          ],
+          "path": "core/runtime/runtime_bridge.cpp"
+        },
+        {
+          "ranges": [
+            "39-68"
+          ],
+          "path": "core/runtime/action_executor.cpp"
+        }
+      ],
+      "file": "sequence-network-runtime.puml",
+      "entry": "ContractRegistryService::make_runtime_handler"
+    },
+    {
+      "sources": [
+        {
+          "ranges": [
+            "131-147"
+          ],
+          "path": "examples/runtime_embedding.cpp"
+        },
+        {
+          "ranges": [
+            "33-84",
+            "295-453"
+          ],
+          "path": "core/runtime/runtime_kernel.cpp"
+        },
+        {
+          "ranges": [
+            "41-292"
+          ],
+          "path": "core/runtime/plan_executor.hpp"
+        },
+        {
+          "ranges": [
+            "689-718",
+            "751-784"
+          ],
+          "path": "core/runtime/runtime_types.hpp"
+        },
+        {
+          "ranges": [
+            "9-101"
+          ],
+          "path": "core/runtime/dispatcher.cpp"
+        }
+      ],
+      "file": "sequence-runtime-plan.puml",
+      "entry": "RuntimeKernel::execute + inline PlanExecutor"
+    },
+    {
+      "sources": [
+        {
+          "ranges": [
+            "66-256"
+          ],
+          "path": "cmd/smo-node/main.cpp"
+        },
+        {
+          "ranges": [
+            "333-347",
+            "528-919",
+            "1037-1195",
+            "1354-1418",
+            "1583-1667"
+          ],
+          "path": "core/runtime/node_runtime.cpp"
+        },
+        {
+          "ranges": [
+            "188-196"
+          ],
+          "path": "core/runtime/event_registry_service.cpp"
+        }
+      ],
+      "file": "sequence-daemon-lifecycle.puml",
+      "entry": "NodeRuntime initialize/start/run/shutdown"
+    },
+    {
+      "sources": [
+        {
+          "ranges": [
+            "1444-1577"
+          ],
+          "path": "core/runtime/node_runtime.cpp"
+        },
+        {
+          "ranges": [
+            "34-68"
+          ],
+          "path": "core/network/udp_server.cpp"
+        },
+        {
+          "ranges": [
+            "35-72"
+          ],
+          "path": "core/network/connection_manager.cpp"
+        }
+      ],
+      "file": "sequence-daemon-io.puml",
+      "entry": "NodeRuntime::run injected UDP/TCP hooks"
+    },
+    {
+      "sources": [
+        {
+          "ranges": [
+            "695-704",
+            "1037-1082",
+            "1515-1519"
+          ],
+          "path": "core/runtime/node_runtime.cpp"
+        },
+        {
+          "ranges": [
+            "887-922"
+          ],
+          "path": "core/discovery/discovery.cpp"
+        },
+        {
+          "ranges": [
+            "308-329"
+          ],
+          "path": "core/discovery/discovery.hpp"
+        },
+        {
+          "ranges": [
+            "40-69",
+            "81-224",
+            "253-380"
+          ],
+          "path": "core/discovery/gossip.cpp"
+        },
+        {
+          "ranges": [
+            "28-47",
+            "265-367"
+          ],
+          "path": "core/network/sync/membership_sync.cpp"
+        },
+        {
+          "ranges": [
+            "447-469"
+          ],
+          "path": "core/discovery/peer_store.cpp"
+        }
+      ],
+      "file": "sequence-membership-gossip.puml",
+      "entry": "DiscoveryEngine HELLO/WELCOME; GossipEngine::tick/apply_gossip"
+    },
+    {
+      "sources": [
+        {
+          "ranges": [
+            "26-77"
+          ],
+          "path": "core/network/sync/sync_service.cpp"
+        },
+        {
+          "ranges": [
+            "26-169"
+          ],
+          "path": "core/runtime/sync_delta_service.cpp"
+        },
+        {
+          "ranges": [
+            "29-129"
+          ],
+          "path": "core/network/sync/anti_entropy.cpp"
+        },
+        {
+          "ranges": [
+            "255-295"
+          ],
+          "path": "core/runtime/node_runtime.cpp"
+        }
+      ],
+      "file": "sequence-sync-anti-entropy.puml",
+      "entry": "SyncService::tick; AntiEntropyService::tick"
+    },
+    {
+      "sources": [
+        {
+          "ranges": [
+            "1751-1887"
+          ],
+          "path": "cmd/smo-cli/cli_application.cpp"
+        },
+        {
+          "ranges": [
+            "49-205"
+          ],
+          "path": "core/runtime/contracts/governance_contract.cpp"
+        },
+        {
+          "ranges": [
+            "302-435",
+            "482-524"
+          ],
+          "path": "core/governance/governance.cpp"
+        }
+      ],
+      "file": "sequence-governance.puml",
+      "entry": "local CLI handle_governance; GovernanceContract execute"
+    },
+    {
+      "sources": [
+        {
+          "ranges": [
+            "5-29"
+          ],
+          "path": "core/runtime/event_bus.cpp"
+        },
+        {
+          "ranges": [
+            "11-174"
+          ],
+          "path": "core/runtime/event_registry_service.cpp"
+        },
+        {
+          "ranges": [
+            "194-240"
+          ],
+          "path": "core/runtime/action_executor.cpp"
+        },
+        {
+          "ranges": [
+            "257-270"
+          ],
+          "path": "core/runtime/plan_executor.hpp"
+        },
+        {
+          "ranges": [
+            "253-625"
+          ],
+          "path": "core/runtime/history.cpp"
+        },
+        {
+          "ranges": [
+            "102-120"
+          ],
+          "path": "core/runtime/middleware.cpp"
+        },
+        {
+          "ranges": [
+            "20-45"
+          ],
+          "path": "core/runtime/telemetry_service.cpp"
+        },
+        {
+          "ranges": [
+            "9-34"
+          ],
+          "path": "core/observability/metrics_server.cpp"
+        },
+        {
+          "ranges": [
+            "119-158"
+          ],
+          "path": "core/observability/otlp_exporter.cpp"
+        },
+        {
+          "ranges": [
+            "2581-2635"
+          ],
+          "path": "cmd/smo-cli/cli_application.cpp"
+        },
+        {
+          "ranges": [
+            "281-312"
+          ],
+          "path": "core/runtime/contracts/deployment_contract.cpp"
+        }
+      ],
+      "file": "sequence-observation.puml",
+      "entry": "inner/host ActionEmitEvent; telemetry HTTP; CLI history/trace"
+    }
+  ],
+  "baselineSources": [
+    {
+      "path": "cmd/smo-cli/cli_application.cpp",
+      "gitBlob": "2867a04fc5ccf576877fb182e9c350c8edb13541"
+    },
+    {
+      "path": "cmd/smo-cli/cli_context.cpp",
+      "gitBlob": "087584fae424e5f9ffca3ac601f8125994f71a1e"
+    },
+    {
+      "path": "cmd/smo-cli/main.cpp",
+      "gitBlob": "0e3f3305978a37835ad2c7c61cfa2a2a8f590fba"
+    },
+    {
+      "path": "cmd/smo-node/main.cpp",
+      "gitBlob": "a63d6b1520972d80d1fc6d45983aa57e21b714f9"
+    },
+    {
+      "path": "core/discovery/discovery.cpp",
+      "gitBlob": "39926aea37a1a1d33ded97c8ba6f7bedc55cc36f"
+    },
+    {
+      "path": "core/discovery/discovery.hpp",
+      "gitBlob": "db9d06d19e693fef43f14a343ccdcce8e6f5d3a2"
+    },
+    {
+      "path": "core/discovery/gossip.cpp",
+      "gitBlob": "daddb0fbcaaf962c9c85ea853f80438b2aa54045"
+    },
+    {
+      "path": "core/discovery/peer_store.cpp",
+      "gitBlob": "c445d79f6b3702896753e0222231efff1c4764ca"
+    },
+    {
+      "path": "core/governance/governance.cpp",
+      "gitBlob": "d768234f565934cf8fceb4dbb394468bb8aa795c"
+    },
+    {
+      "path": "core/network/connection_manager.cpp",
+      "gitBlob": "af28b5f75082789ec0e14983fa565674cf2b85a1"
+    },
+    {
+      "path": "core/network/packet_dispatcher.cpp",
+      "gitBlob": "1ebe452c87b27c0c6bbe4346425198e0dc29f5dc"
+    },
+    {
+      "path": "core/network/sync/anti_entropy.cpp",
+      "gitBlob": "01a7e754afcad9fbbdb2d113816c85ca138e2609"
+    },
+    {
+      "path": "core/network/sync/membership_sync.cpp",
+      "gitBlob": "fdcc505b8d96c4ad4459593d1e6dcd20c8b78f9c"
+    },
+    {
+      "path": "core/network/sync/sync_service.cpp",
+      "gitBlob": "9804be074a0006b785b8f0f10e28cd103e095de8"
+    },
+    {
+      "path": "core/network/udp_server.cpp",
+      "gitBlob": "a99c4bdc40b53763b2e9f092682e20260247b964"
+    },
+    {
+      "path": "core/observability/metrics_server.cpp",
+      "gitBlob": "5aaccf30db243cb4ead5ac92d6c6df3cec27f7cb"
+    },
+    {
+      "path": "core/observability/otlp_exporter.cpp",
+      "gitBlob": "6c4a66f0e0b6b7f54d884b5845f1b4e9917b724d"
+    },
+    {
+      "path": "core/runtime/action_executor.cpp",
+      "gitBlob": "2914e91f1413e92bee35e2722a54070534944a0b"
+    },
+    {
+      "path": "core/runtime/contract_registry_service.cpp",
+      "gitBlob": "ac875ec1d9b39d123a52ccf1d2e873bc3fcb5680"
+    },
+    {
+      "path": "core/runtime/contracts/deployment_contract.cpp",
+      "gitBlob": "b2b7ad0f7dba5259860da9eff8f69095c7efa129"
+    },
+    {
+      "path": "core/runtime/contracts/governance_contract.cpp",
+      "gitBlob": "bd04315e90cc45b905b1989b171026414e19092c"
+    },
+    {
+      "path": "core/runtime/dispatcher.cpp",
+      "gitBlob": "4805417270d756f1f927e3d135b4c3e4b563b6d1"
+    },
+    {
+      "path": "core/runtime/event_bus.cpp",
+      "gitBlob": "b95ffb823eee8d4fb30b0ee6f959cb94ff63b0f3"
+    },
+    {
+      "path": "core/runtime/event_registry_service.cpp",
+      "gitBlob": "2bc755d1a9fe74f43065d1dea18ca03f3a2dbbb1"
+    },
+    {
+      "path": "core/runtime/history.cpp",
+      "gitBlob": "38eb4d6c889198e82d550ce3db37a7b8f1844f22"
+    },
+    {
+      "path": "core/runtime/middleware.cpp",
+      "gitBlob": "a74bab2bbef9ac7ef60b949025e703ec9428ec03"
+    },
+    {
+      "path": "core/runtime/node_runtime.cpp",
+      "gitBlob": "baa5d4bb3abe194c94061c389cb39eaef72c40d0"
+    },
+    {
+      "path": "core/runtime/plan_executor.hpp",
+      "gitBlob": "459fbe9861ca3a17269b5a1ca72cd72a66324d41"
+    },
+    {
+      "path": "core/runtime/runtime_bridge.cpp",
+      "gitBlob": "f8fe9e07066ecaade315ff7ffc606c0cfeab1d07"
+    },
+    {
+      "path": "core/runtime/runtime_kernel.cpp",
+      "gitBlob": "9a0d9b81544b45cc329874ed38944dd0a7d6554c"
+    },
+    {
+      "path": "core/runtime/runtime_types.hpp",
+      "gitBlob": "a4437b4161cfb157699a7cac29270109235cb7d8"
+    },
+    {
+      "path": "core/runtime/sync_delta_service.cpp",
+      "gitBlob": "cd92511dd8cdfa695fd8b6b0fb36d2acc222e7f5"
+    },
+    {
+      "path": "core/runtime/telemetry_service.cpp",
+      "gitBlob": "d3a4199915e2b0e5dd9db56a095f48e7e7a02c07"
+    },
+    {
+      "path": "examples/runtime_embedding.cpp",
+      "gitBlob": "a27777e05004cd804c203b8fb86c542ed2ec5d0e"
+    }
+  ],
+  "limits": [
+    "Selected main entry and cross-component paths; not all statements or all possible paths",
+    "Separate callback groups do not prove end-to-end transport delivery",
+    "No compiler graph-to-plan adapter or Job manager introduced",
+    "Async/concurrency, policy/crypto correctness, full enrollment/channel/WASM internals not expanded",
+    "Unconnected/dormant surfaces have no invented production callers"
+  ]
+}

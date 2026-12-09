@@ -1,0 +1,78 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/governance / C++ type declarations 7-12
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::GovernanceProposal\ncore/governance/governance.hpp:196" as cb3a639f09771bafd <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/governance/governance.hpp#L196]] {
+  + ProposalID id;
+  + GovernanceTier tier = GovernanceTier::Membership;
+  + GovernanceLevel level = GovernanceLevel::Authority;
+  + GovernanceAction action = GovernanceAction::AddAuthority;
+  + Bytes payload;
+  + int64_t created_at = 0;
+  + int64_t expires_at = 0;
+  + ProposalState state = ProposalState::Draft;
+  + int threshold = 1;
+  + std::vector<GovernanceSignature> signatures;
+  + bool threshold_met() const noexcept
+  + bool is_expired(int64_t now) const noexcept
+  + Bytes serialize() const;
+  + static Result<GovernanceProposal> deserialize(BytesView data);
+}
+class "smo::HealthLevel\ncore/governance/governance.hpp:220" as c94622f256566eba7 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/governance/governance.hpp#L220]] {
+  + Healthy = 0
+  + Warning = 1
+  + Critical = 2
+  + Recovery = 3
+}
+class "smo::MeshHealth\ncore/governance/governance.hpp:228" as c415a6f7d2f56b73d <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/governance/governance.hpp#L228]] {
+  + uint32_t total_authorities = 0;
+  + uint32_t online_authorities = 0;
+  + uint32_t offline_authorities = 0;
+  + uint32_t min_required = 1;
+  + uint32_t preferred = 3;
+  + uint32_t maximum = 7;
+  + int current_quorum = 0;
+  + int required_quorum = 0;
+  + bool operational = false;
+  + HealthLevel level = HealthLevel::Recovery;
+  + std::string to_display() const;
+}
+class "smo::GovernanceEngine\ncore/governance/governance.hpp:282" as c93bd377a9e282fbc <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/governance/governance.hpp#L282]] {
+  + using AuthorityResolver = std::function<Result<BytesView>(NodeID)>;
+  + explicit GovernanceEngine(AuthorityResolver resolver =
+  + Result<ProposalID> submit(GovernanceProposal proposal);
+  + Result<void> sign(ProposalID id, NodeID authority, Bytes signature, int64_t now);
+  + Result<void> commit(ProposalID id, int64_t now);
+  + Result<void> reject(ProposalID id);
+  + Result<GovernanceProposal> get(ProposalID id) const;
+  + std::vector<GovernanceProposal> pending() const;
+  + void tick(int64_t now);
+  + size_t count() const noexcept
+  + Bytes serialize_all() const;
+  + Result<void> load_all(BytesView data);
+  - std::unordered_map<uint64_t, GovernanceProposal> proposals_;
+  - uint64_t next_id_ = 1;
+  - AuthorityResolver resolver_;
+}
+class "smo::GovernanceProposalMsg\ncore/governance/governance.hpp:329" as c050d5b06e3131eae <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/governance/governance.hpp#L329]] {
+  + GovernanceProposal proposal;
+  + Bytes serialize() const;
+  + static Result<GovernanceProposalMsg> deserialize(BytesView data);
+}
+class "smo::GovernanceSignatureMsg\ncore/governance/governance.hpp:337" as cfcd4ce04e0be3468 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/governance/governance.hpp#L337]] {
+  + ProposalID proposal_id;
+  + GovernanceSignature signature;
+  + Bytes serialize() const;
+  + static Result<GovernanceSignatureMsg> deserialize(BytesView data);
+}
+@enduml

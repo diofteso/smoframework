@@ -1,0 +1,114 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/runtime / C++ type declarations 25-30
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::runtime::EventType\ncore/runtime/event_bus.hpp:18" as cf61d02adf5b0ab5b <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/event_bus.hpp#L18]] {
+  + RuntimeStarted
+  + RuntimeStopped
+  + ContractRegistered
+  + ContractUnregistered
+  + ExecutionStarted
+  + ExecutionCompleted
+  + ExecutionFailed
+  + ExecutionTimeout
+  + ExecutionCancelled
+  + PolicyEvaluated
+  + PolicyDenied
+  + ContractInvoked
+  + ContractReturned
+  + ContractError
+  + JoinStarted
+  + JoinCompleted
+  + JoinFailed
+  + BootstrapRequested
+  + BootstrapCompleted
+  + BootstrapFailed
+  + ProposalCreated
+  + ProposalVoted
+  + ProposalCommitted
+  + ProposalRejected
+  + ProposalConflicted
+  + RecoveryStarted
+  + RecoveryCompleted
+  + RecoveryFailed
+  + RecoveryProposalCreated
+  + RecoveryApproved
+  + FileOperation
+  + ProcessExecution
+  + VaultOperation
+  + NodeConnected
+  + NodeDisconnected
+  + GossipReceived
+  + GossipSent
+  + AuditLogged
+  + SecurityAlert
+}
+class "smo::runtime::Event\ncore/runtime/event_bus.hpp:81" as cb84c7a23f40b1987 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/event_bus.hpp#L81]] {
+  + EventType type = EventType::ExecutionStarted;
+  + uint64_t timestamp_ns = 0;
+  + std::string source_id;
+  + std::string correlation_id;
+  + std::string execution_id;
+  + std::string contract_id;
+  + std::string details;
+  + std::map<std::string, std::string> tags;
+}
+class "smo::runtime::Subscription\ncore/runtime/event_bus.hpp:97" as c2b900a91f434e8b5 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/event_bus.hpp#L97]] {
+  + SubscriptionId id;
+  + EventHandler handler;
+}
+class "smo::runtime::EventBus\ncore/runtime/event_bus.hpp:104" as c4aec8dc40c54bd22 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/event_bus.hpp#L104]] {
+  + EventBus() = default;
+  + ~EventBus() = default;
+  + void publish(const Event& event);
+  + SubscriptionId subscribe(EventType type, EventHandler handler);
+  + void unsubscribe(SubscriptionId id);
+  + void unsubscribe(EventType type, SubscriptionId id);
+  + size_t subscriber_count(EventType type) const;
+  # mutable std::mutex mutex_;
+  # std::map<EventType, std::vector<Subscription>> subscribers_;
+  # std::atomic<SubscriptionId> next_sub_id_
+}
+class "smo::runtime::EventRegistryService\ncore/runtime/event_registry_service.hpp:25" as c4350a9de2173b52d <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/event_registry_service.hpp#L25]] {
+  + struct Dependencies
+  + explicit EventRegistryService(const Dependencies& deps);
+  + ~EventRegistryService() = default;
+  + EventRegistryService(const EventRegistryService&) = delete;
+  + EventRegistryService& operator=(const EventRegistryService&) = delete;
+  + EventRegistryService(EventRegistryService&&) = delete;
+  + EventRegistryService& operator=(EventRegistryService&&) = delete;
+  + void register_all();
+  + void start_anti_entropy(sync::SyncBackend& backend);
+  + std::unique_ptr<smo::sync::AntiEntropyService>& anti_entropy()
+  - Dependencies deps_;
+  - sync::SyncBackend* sync_backend_ = nullptr;
+  - std::unique_ptr<smo::sync::AntiEntropyService> anti_entropy_;
+}
+class "smo::runtime::EventRegistryService::Dependencies\ncore/runtime/event_registry_service.hpp:28" as cac765552030e500f <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/event_registry_service.hpp#L28]] {
+  + EventBus& event_bus;
+  + SessionManager& session_mgr;
+  + PeerStore& peer_store;
+  + MeshManager& mesh_manager;
+  + authority::MeshAuthority& authority;
+  + recovery::CRL& crl;
+  + DiscoveryEngine& discovery;
+  + GossipEngine& gossip;
+  + Telemetry& telemetry;
+  + OutputManager& output_mgr;
+  + TrustManager& trust_mgr;
+  + GovernanceEngine& governance_engine;
+  + network::transport::AddressResolver& address_resolver;
+  + network::udp::HeartbeatService& heartbeat;
+  + MembershipTable& membership;
+}
+@enduml

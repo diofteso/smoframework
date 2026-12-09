@@ -1,0 +1,72 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/contract / source paths 1-17
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "core/contract/contract.hpp\nproject" as nccacf7ca9e668 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/contract.hpp]]
+component "core/contract/contract_abi.cpp\nproject" as n7418b0fa9fc67 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/contract_abi.cpp]]
+component "core/contract/contract_abi.hpp\nproject" as n1589dc9dfdd3f [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/contract_abi.hpp]]
+component "core/contract/contract_definition.cpp\nproject" as n5cc16a03633eb [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/contract_definition.cpp]]
+component "core/contract/contract_definition.hpp\nproject" as nf8bc783f7c747 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/contract_definition.hpp]]
+component "core/contract/contract_id.cpp\nproject" as nfd7248efab39b [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/contract_id.cpp]]
+component "core/contract/contract_id.hpp\nproject" as n934638bdb0610 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/contract_id.hpp]]
+component "core/contract/contract_interface.hpp\nproject" as n9d572b1669a4d [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/contract_interface.hpp]]
+component "core/contract/native/fs_contracts.cpp\nproject" as n529b2f88d87c7 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/fs_contracts.cpp]]
+component "core/contract/native/fs_contracts.hpp\nproject" as n80273bb28a6a8 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/fs_contracts.hpp]]
+component "core/contract/native/process_contracts.cpp\nproject" as nb303002cb2343 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/process_contracts.cpp]]
+component "core/contract/native/transfer_contracts.cpp\nproject" as n2d07d135bad9c [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/transfer_contracts.cpp]]
+component "core/contract/native/transfer_contracts.hpp\nproject" as n7b09e90d73cd8 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/transfer_contracts.hpp]]
+component "core/contract/native/workflow_contracts.cpp\nproject" as n38d9964333916 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/workflow_contracts.cpp]]
+component "core/contract/native/workflow_contracts.hpp\nproject" as n496949056aa4e [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/workflow_contracts.hpp]]
+component "core/contract/registry.cpp\nproject" as naa5c31df21870 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/registry.cpp]]
+component "core/contract/registry.hpp\nproject" as n2c1728b75450e [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/registry.hpp]]
+package "core/crypto / other files" as n7bdbec3df43cd #F1F3F7
+package "core/errors / other files" as n843876b1829a9 #F1F3F7
+package "core / other files" as n829a60803dc88 #F1F3F7
+n1589dc9dfdd3f ..> n829a60803dc88 : include
+n1589dc9dfdd3f ..> n843876b1829a9 : include
+n1589dc9dfdd3f ..> n934638bdb0610 : include
+n2c1728b75450e ..> n7bdbec3df43cd : include
+n2c1728b75450e ..> n829a60803dc88 : include
+n2c1728b75450e ..> n843876b1829a9 : include
+n2c1728b75450e ..> n934638bdb0610 : include
+n2d07d135bad9c ..> n7b09e90d73cd8 : include
+n38d9964333916 ..> n496949056aa4e : include
+n496949056aa4e ..> n829a60803dc88 : include
+n496949056aa4e ..> n843876b1829a9 : include
+n496949056aa4e ..> nccacf7ca9e668 : include
+n529b2f88d87c7 ..> n80273bb28a6a8 : include
+n5cc16a03633eb ..> n7bdbec3df43cd : include
+n5cc16a03633eb ..> n934638bdb0610 : include
+n5cc16a03633eb ..> nf8bc783f7c747 : include
+n7418b0fa9fc67 ..> n1589dc9dfdd3f : include
+n7418b0fa9fc67 ..> n7bdbec3df43cd : include
+n7b09e90d73cd8 ..> n829a60803dc88 : include
+n7b09e90d73cd8 ..> n843876b1829a9 : include
+n80273bb28a6a8 ..> n843876b1829a9 : include
+n80273bb28a6a8 ..> nccacf7ca9e668 : include
+n934638bdb0610 ..> n7bdbec3df43cd : include
+n934638bdb0610 ..> n829a60803dc88 : include
+n934638bdb0610 ..> n843876b1829a9 : include
+n9d572b1669a4d ..> n1589dc9dfdd3f : include
+n9d572b1669a4d ..> n829a60803dc88 : include
+n9d572b1669a4d ..> n843876b1829a9 : include
+n9d572b1669a4d ..> n934638bdb0610 : include
+naa5c31df21870 ..> n2c1728b75450e : include
+nb303002cb2343 ..> n7b09e90d73cd8 : include
+nccacf7ca9e668 ..> n1589dc9dfdd3f : include
+nccacf7ca9e668 ..> n934638bdb0610 : include
+nccacf7ca9e668 ..> nf8bc783f7c747 : include
+nf8bc783f7c747 ..> n843876b1829a9 : include
+nf8bc783f7c747 ..> n934638bdb0610 : include
+nfd7248efab39b ..> n934638bdb0610 : include
+@enduml

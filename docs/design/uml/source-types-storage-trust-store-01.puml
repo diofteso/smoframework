@@ -1,0 +1,38 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title storage/trust_store / C++ type declarations 1-2
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::TrustStore\nstorage/trust_store/trust_store.h:14" as ce31522bb38784053 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/storage/trust_store/trust_store.h#L14]] {
+  + struct Record
+  + explicit TrustStore(std::string base_path) : base_path_(std::move(base_path))
+  + std::error_code open() noexcept override;
+  + void close() noexcept override;
+  + std::error_code flush() noexcept override;
+  + std::error_code put(const Record& rec);
+  + std::optional<Record> get(const std::string& node_id);
+  + std::error_code remove(const std::string& node_id);
+  - std::string base_path_;
+  - std::unique_ptr<SqliteStore> store_;
+}
+class "base: Store" as ce31522bb38784053b0 <<unresolved expression>> #F1F3F7
+ce31522bb38784053 --|> ce31522bb38784053b0
+class "smo::TrustStore::Record\nstorage/trust_store/trust_store.h:16" as c7ec265786f825cc8 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/storage/trust_store/trust_store.h#L16]] {
+  + std::string node_id;
+  + double citizen_score
+  + double execution_score
+  + double witness_score
+  + double consistency_score
+  + double composite
+  + int64_t updated_at
+}
+@enduml

@@ -1,0 +1,76 @@
+@startuml sequence-cli
+title SMO current CLI entry and wire client (667c5c0)
+autonumber
+hide footbox
+actor "CLI caller" as User
+participant "smo-cli main" as Main
+participant "CLIApplication / Impl" as App
+participant "IntentParser" as Parser
+participant "CLIContextManager" as Context
+participant "SecureSession (client)" as Secure
+participant "packet codec / route" as Codec
+participant "remote daemon" as Server
+Main -> App : initialize("~/.smo")
+App -> Context : initialize(data_dir)
+alt initialization fails
+  Main --> User : exit 1
+else initialized
+  Main -> App : run(argc, argv)
+  alt argc <= 1
+    App -> App : run_repl()
+    loop while running_; input not EOF/termination
+      User -> App : line from LineEditor
+      App -> Parser : parse(input)
+      alt parse error
+        App --> User : diagnostic; continue
+      else parsed
+        App -> App : execute_intent(intent)
+      end
+    end
+  else command arguments
+    App -> App : run_command(args)
+    App -> Parser : parse(joined command line)
+    App -> App : execute_intent(parsed.intent)
+  end
+end
+note over App
+execute_intent switches to handle_* methods.
+Local help/context/mesh/genesis/governance branches and
+remote operation branches are NOT a Compiler frontend.
+Each handler decides its own local/connected/selection behavior.
+Source: cli_application.cpp:176-272,3259-3273.
+end note
+group branch: handler calls a remote operation
+  App -> Context : network_execute(node_address, opcode, method, args)
+  Context -> Context : ensure_crypto_registered(); parse host:port
+  Context -> Context : get_suite(kSuitePurePQC); tcp_connect(...,15000)
+  Context -> Context : version_handshake_client(fd)
+  alt provider/connect/version/certificate/identity failure
+    Context --> App : Error (early return)
+  else inputs available
+    Context -> Secure : construct(fd, client cert/signing-key config)
+    Context -> Secure : handshake()
+    alt handshake failure
+      Context --> App : Error
+    else handshake succeeds
+      Context -> Context : serialize method + string args as JSON
+      Context -> Codec : to_packet_route(opcode); packet_seal_data(...)
+      Context -> Codec : packet_to_buffer(pkt, buf)
+      Context -> Secure : send_framed(buf)
+      Secure -> Server : framed packet over socket
+      Server --> Secure : framed response (see network-runtime sequence)
+      Context -> Secure : recv_framed()
+      Context -> Codec : packet_from_buffer(); packet_open_data(...)
+      Context --> App : response payload as std::string
+      App --> User : handler formats/displays result
+    end
+  end
+end
+note over Context,Server
+Source: cmd/smo-cli/cli_context.cpp:766-909.
+Codec/send/receive failures return Error individually; arrows do not certify
+mutual authentication or the native Windows full-session product path.
+Client payload response is not a distributed-work/result envelope.
+No ExecutionGraph -> ExecutionPlan adapter is inserted here.
+end note
+@enduml

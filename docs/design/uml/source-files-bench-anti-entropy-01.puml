@@ -1,0 +1,26 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title bench/anti_entropy / source paths 1-1
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "bench/anti_entropy/anti_entropy.cpp\nbenchmarks" as nc85d076789702 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/bench/anti_entropy/anti_entropy.cpp]]
+package "core / other files" as n829a60803dc88 #F1F3F7
+package "core/network / other files" as n3b842c0fb8b57 #F1F3F7
+package "core/discovery / other files" as n2dcabe3ab938f #F1F3F7
+package "core/identity / other files" as nfeadd9843227d #F1F3F7
+package "core/runtime / other files" as n21736609ff6de #F1F3F7
+nc85d076789702 ..> n21736609ff6de : include
+nc85d076789702 ..> n2dcabe3ab938f : include
+nc85d076789702 ..> n3b842c0fb8b57 : include
+nc85d076789702 ..> n829a60803dc88 : include
+nc85d076789702 ..> nfeadd9843227d : include
+@enduml

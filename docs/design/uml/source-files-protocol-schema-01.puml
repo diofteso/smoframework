@@ -1,0 +1,18 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title protocol/schema / source paths 1-2
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "protocol/schema/schema.cpp\nproject" as nd31b39ab8354f [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/protocol/schema/schema.cpp]]
+component "protocol/schema/schema.h\nproject" as nfbc0efdf46393 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/protocol/schema/schema.h]]
+nd31b39ab8354f ..> nfbc0efdf46393 : include
+@enduml

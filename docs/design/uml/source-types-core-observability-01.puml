@@ -1,0 +1,88 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/observability / C++ type declarations 1-6
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::observability::HttpServer::Impl\ncore/observability/http_server.cpp:132" as c4f3fe0c3fa91d299 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/observability/http_server.cpp#L132]] {
+  + uint16_t port_ = 0;
+  + int server_fd_ = -1;
+  + std::atomic<bool> running_
+  + std::thread thread_;
+  + std::unordered_map<std::string, RequestHandler> handlers_;
+  + Result<void> start(uint16_t port)
+  + void stop()
+  + void register_handler(const std::string& path, RequestHandler handler)
+  - void run()
+  - void handle_client(int client_fd)
+}
+class "smo::observability::HttpServer\ncore/observability/http_server.hpp:15" as cc1929817079beb53 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/observability/http_server.hpp#L15]] {
+  + struct HttpRequest
+  + struct HttpResponse
+  + using RequestHandler = std::function<void(const HttpRequest&, HttpResponse&)>;
+  + HttpServer();
+  + ~HttpServer();
+  + HttpServer(HttpServer&&) = default;
+  + HttpServer& operator=(HttpServer&&) = default;
+  + HttpServer(const HttpServer&) = delete;
+  + HttpServer& operator=(const HttpServer&) = delete;
+  + Result<void> start(uint16_t port);
+  + void stop();
+  + bool is_running() const;
+  + void register_handler(const std::string& path, RequestHandler handler);
+  - class Impl;
+  - std::unique_ptr<Impl> impl_;
+}
+class "smo::observability::HttpServer::HttpRequest\ncore/observability/http_server.hpp:18" as cfbfcf40cba16c1a0 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/observability/http_server.hpp#L18]] {
+  + std::string method;
+  + std::string path;
+  + std::string body;
+  + std::unordered_map<std::string, std::string> headers;
+}
+class "smo::observability::HttpServer::HttpResponse\ncore/observability/http_server.hpp:26" as cffb06a8c0d10a355 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/observability/http_server.hpp#L26]] {
+  + int status_code = 200;
+  + std::string status_text = "OK";
+  + std::string content_type = "text/plain";
+  + std::string body;
+  + std::unordered_map<std::string, std::string> headers;
+  + std::string to_string() const;
+}
+class "smo::observability::MetricsServer\ncore/observability/metrics_server.hpp:8" as cf85281694d64f0d8 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/observability/metrics_server.hpp#L8]] {
+  + explicit MetricsServer(runtime::Telemetry& telemetry);
+  + Result<void> start(uint16_t port);
+  + void stop();
+  + bool is_running() const;
+  - runtime::Telemetry& telemetry_;
+  - HttpServer http_server_;
+}
+class "smo::observability::OtlpExporter\ncore/observability/otlp_exporter.hpp:19" as c5a05ba84f8e8b4b4 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/observability/otlp_exporter.hpp#L19]] {
+  + struct Config
+  + explicit OtlpExporter(const Config& config);
+  + ~OtlpExporter();
+  + Result<void> start();
+  + void stop();
+  + void export_spans(const std::vector<runtime::Span>& spans);
+  + bool is_running() const;
+  + struct Stats
+  + Stats get_stats() const;
+  - void run();
+  - void flush();
+  - std::string serialize_otlp_json(const std::vector<runtime::Span>& spans) const;
+  - Config config_;
+  - std::atomic<bool> running_
+  - std::thread worker_;
+  - std::mutex queue_mutex_;
+  - std::condition_variable queue_cv_;
+  - std::queue<std::vector<runtime::Span>> span_queue_;
+  - mutable std::mutex stats_mutex_;
+  - Stats stats_;
+}
+@enduml

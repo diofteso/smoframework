@@ -1,0 +1,34 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title protocol/replay / C++ type declarations 1-3
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::ReplayProtector::Impl\nprotocol/replay/replay.cpp:30" as c6a080520f99f7aad <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/protocol/replay/replay.cpp#L30]] {
+  + ReplayConfig cfg;
+  + std::unordered_set<uint64_t> seen;
+  + std::deque<uint64_t> fifo;
+}
+class "smo::ReplayConfig\nprotocol/replay/replay.h:16" as c7981fd1aa58c808c <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/protocol/replay/replay.h#L16]] {
+  + int64_t max_time_delta_ms
+  + size_t max_nonce_cache
+}
+class "smo::ReplayProtector\nprotocol/replay/replay.h:21" as c074dd73891104cab <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/protocol/replay/replay.h#L21]] {
+  + explicit ReplayProtector(ReplayConfig cfg) noexcept;
+  + ~ReplayProtector();
+  + bool accept(std::array<uint8_t, 8> nonce, int64_t timestamp) noexcept;
+  + bool accept(std::array<uint8_t, 8> nonce, int64_t timestamp, int64_t now) noexcept;
+  + void clear() noexcept;
+  + size_t size() const noexcept;
+  - struct Impl;
+  - std::unique_ptr<Impl> impl_;
+}
+@enduml

@@ -1,0 +1,48 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title tooling/platform / C++ type declarations 7-12
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::ClipboardCaps\ntooling/platform/clipboard.hpp:23" as cd2ecaeac9369cc3c <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tooling/platform/clipboard.hpp#L23]] {
+  + bool copy = false;
+  + bool paste = false;
+}
+class "smo::ClipboardInfo\ntooling/platform/clipboard.hpp:28" as c92d86d0eb87eaf7b <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tooling/platform/clipboard.hpp#L28]] {
+  + ClipboardBackend backend = ClipboardBackend::None;
+  + ClipboardCaps caps
+  + const char* name = "unavailable";
+}
+class "smo::ClipboardData\ntooling/platform/clipboard.hpp:34" as cb4acabf974f7aa2f <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tooling/platform/clipboard.hpp#L34]] {
+  + std::string text;
+}
+class "smo::console::(anonymous@32)::View\ntooling/platform/line_editor.cpp:96" as ce1c0c48dbc015d53 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tooling/platform/line_editor.cpp#L96]] {
+  + std::string text;
+  + std::size_t cursor;
+}
+class "smo::console::(anonymous@32)::ConsoleMode\ntooling/platform/line_editor.cpp:201" as c794e0791d3973d08 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tooling/platform/line_editor.cpp#L201]] {
+  + ConsoleMode(HANDLE input, DWORD original) : input_(input), original_(original)
+  + bool enable()
+  + ~ConsoleMode()
+  - HANDLE input_;
+  - DWORD original_;
+}
+class "smo::console::(anonymous@32)::TerminalMode\ntooling/platform/line_editor.cpp:349" as c61a80f353db94712 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tooling/platform/line_editor.cpp#L349]] {
+  + bool enable()
+  + void restore()
+  + ~TerminalMode()
+  - termios original_
+  - const std::array<int, 4> signals_
+  - std::array<struct sigaction, 4> previous_
+  - std::size_t installed_ = 0;
+  - bool active_ = false;
+}
+@enduml

@@ -1,0 +1,100 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/cbor / C++ type declarations 1-6
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::cbor::ContextValue\ncore/cbor/context_value.hpp:26" as cc8926da8b0f83089 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/cbor/context_value.hpp#L26]] {
+  + enum class Type : uint8_t
+  + std::variant<std::monostate, // Nil bool, // Bool int64_t, // Int double, // Float std::string, // String Bytes, // Bytes ContextArray, // Array ContextMap // Map > value;
+  + ContextValue() = default;
+  + ContextValue(std::monostate) : value(std::monostate
+  + ContextValue(bool v) : value(v)
+  + ContextValue(int64_t v) : value(v)
+  + ContextValue(double v) : value(v)
+  + ContextValue(const std::string& v) : value(v)
+  + ContextValue(std::string&& v) : value(std::move(v))
+  + ContextValue(const char* v) : value(std::string(v))
+  + ContextValue(const Bytes& v) : value(v)
+  + ContextValue(Bytes&& v) : value(std::move(v))
+  + ContextValue(const ContextArray& v) : value(v)
+  + ContextValue(ContextArray&& v) : value(std::move(v))
+  + ContextValue(const ContextMap& v) : value(v)
+  + ContextValue(ContextMap&& v) : value(std::move(v))
+  + Type type() const noexcept
+  + bool is_nil() const noexcept
+  + bool is_bool() const noexcept
+  + bool is_int() const noexcept
+  + bool is_float() const noexcept
+  + bool is_string() const noexcept
+  + bool is_bytes() const noexcept
+  + bool is_array() const noexcept
+  + bool is_map() const noexcept
+  + bool as_bool() const noexcept
+  + int64_t as_int() const noexcept
+  + double as_float() const noexcept
+  + const std::string& as_string() const noexcept
+  + const Bytes& as_bytes() const noexcept
+  + const ContextArray& as_array() const noexcept
+  + const ContextMap& as_map() const noexcept
+  + ContextArray& as_array_mut() noexcept
+  + ContextMap& as_map_mut() noexcept
+  + bool operator==(const ContextValue& other) const noexcept
+  + bool operator!=(const ContextValue& other) const noexcept
+}
+class "smo::cbor::ContextValue::Type\ncore/cbor/context_value.hpp:28" as c9f74a1c0cb659ad0 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/cbor/context_value.hpp#L28]] {
+  + Nil = 0
+  + Bool = 1
+  + Int = 2
+  + Float = 3
+  + String = 4
+  + Bytes = 5
+  + Array = 6
+  + Map = 7
+}
+class "smo::cbor::ContractInput\ncore/cbor/context_value.hpp:115" as cc00b78062090ea98 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/cbor/context_value.hpp#L115]] {
+  + std::string contract_id;
+  + std::string method;
+  + ContextValue params;
+  + std::string caller_id;
+  + int64_t timestamp
+  + uint64_t nonce
+  + Bytes to_cbor() const;
+  + static Result<ContractInput> from_cbor(BytesView data);
+}
+class "smo::cbor::ContractResult\ncore/cbor/context_value.hpp:132" as cfa05c2b08bdc0e26 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/cbor/context_value.hpp#L132]] {
+  + enum class Status : uint8_t
+  + Status status
+  + ContextValue result;
+  + std::string error_code;
+  + std::string error_message;
+  + int64_t gas_used
+  + int64_t timestamp
+  + Bytes to_cbor() const;
+  + static Result<ContractResult> from_cbor(BytesView data);
+}
+class "smo::cbor::ContractResult::Status\ncore/cbor/context_value.hpp:134" as ccfeab143ee528f45 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/cbor/context_value.hpp#L134]] {
+  + Success = 0
+  + Error = 1
+  + Rejected = 2
+}
+class "smo::cbor::SchemaRegistry\ncore/cbor/context_value.hpp:156" as c9033b080d7c6038c <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/cbor/context_value.hpp#L156]] {
+  + struct FieldSchema
+  + struct Schema
+  + SchemaRegistry() = default;
+  + Result<void> register_schema(const Schema& schema);
+  + Result<void> validate(const ContextValue& value, std::string_view schema_name) const;
+  + bool has_schema(std::string_view name) const;
+  + std::optional<Schema> get_schema(std::string_view name) const;
+  + std::vector<std::string> list_schemas() const;
+  - std::map<std::string, Schema> schemas_;
+}
+@enduml

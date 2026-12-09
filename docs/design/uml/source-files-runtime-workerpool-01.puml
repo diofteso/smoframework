@@ -1,0 +1,20 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title runtime/workerpool / source paths 1-2
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "runtime/workerpool/workerpool.cpp\nproject" as n8cea079dae9bf [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/runtime/workerpool/workerpool.cpp]]
+component "runtime/workerpool/workerpool.hpp\nproject" as nbe0f8002764ad [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/runtime/workerpool/workerpool.hpp]]
+package "core/errors / other files" as n843876b1829a9 #F1F3F7
+n8cea079dae9bf ..> nbe0f8002764ad : include
+nbe0f8002764ad ..> n843876b1829a9 : include
+@enduml

@@ -1,0 +1,74 @@
+@startuml sequence-daemon-io
+title SMO daemon UDP/TCP hooks in each main-loop iteration (667c5c0)
+autonumber
+hide footbox
+actor "remote node" as Peer
+participant "NodeRuntime::Impl::run" as Run
+participant "UdpServer" as UDP
+participant "ListenerBindings / listener" as Listener
+participant "datagram hook (NodeRuntime)" as Datagram
+participant "HeartbeatService / DiscoveryEngine / GossipEngine" as Discovery
+participant "PeerStore" as Store
+participant "ConnectionManager" as Connections
+participant "secure hook (NodeRuntime)" as Hook
+participant "SecureSession" as Secure
+participant "PacketDispatcher" as Dispatcher
+loop while running flag
+  Run -> UDP : construct(config, recv_fn, on_datagram); recv_once()
+  UDP -> Listener : injected recv_fn -> udp()->accept() if UDP listener exists
+  alt no datagram / failed accept / null session
+    UDP --> Run : false
+  else datagram session
+    UDP -> UDP : parse remote endpoint
+    UDP -> Datagram : on_datagram_(session, remote_ep)
+    Datagram -> Listener : session->recv(8192)
+    alt discovery Ping / Pong
+      Datagram -> Discovery : deserialize; heartbeat.handle_ping / handle_pong
+      Datagram -> Listener : session->close()
+    else discovery type 0x08 (gossip)
+      Datagram -> Discovery : GossipEngine::handle_gossip_message(payload, gossip_)
+      Datagram -> Listener : session->close()
+    else all remaining bytes
+      Datagram -> Discovery : dispatch_discovery_datagram(data, discovery_, remote_ep, now)
+      Datagram -> Listener : session->close()
+    end
+    Datagram --> UDP : Result<void>
+    UDP --> Run : true (hook error logged, not rethrown)
+  end
+  opt 30-second PeerStore interval due
+    Run -> Store : sync_from_membership(membership_)
+  end
+  Run -> Connections : construct(config, accept_fn, secure_hook); accept_once()
+  Connections -> Listener : injected accept_fn -> tcp()->accept()
+  alt no usable session
+    Connections --> Run : false
+  else accepted
+    Connections -> Connections : parse remote_endpoint()
+    Connections -> Hook : on_secure_(session, remote_ep)
+    Hook -> Listener : TcpSession::release_fd()
+    Hook -> Secure : construct(server certificate/key/root/mesh/epoch config)
+    Hook -> Secure : handshake()
+    alt handshake failure
+      Hook -> Hook : log; close(client_fd); return success to accept loop
+    else handshake success
+      Hook -> Dispatcher : dispatch_packet_session(sec, session_mgr_, remote_ep)
+      ref over Dispatcher : incoming middleware/bridge/response sequence
+      Dispatcher --> Hook : Result<void>
+      opt dispatch Error
+        Hook -> Hook : log warning
+      end
+    end
+    Hook --> Connections : Result<void>
+    Connections --> Run : true
+  end
+  Run -> Run : sleep_for(10ms)
+end
+note over Run,Dispatcher
+Source: node_runtime.cpp:1444-1577; udp_server.cpp:34-68;
+connection_manager.cpp:35-72.
+ConnectionManager invokes the injected secure hook in current code:
+stale comments about a plain/legacy branch do not add such a branch.
+Hooks retain crypto/domain ownership outside the I/O wrapper.
+No portable-SecureSession/full Windows daemon claim follows from TCP seam CI.
+end note
+@enduml

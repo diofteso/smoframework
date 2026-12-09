@@ -1,0 +1,92 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/runtime / C++ type declarations 1-6
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::runtime::ActionExecutor\ncore/runtime/action_executor.hpp:32" as c4bb38054880537ce <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/action_executor.hpp#L32]] {
+  + using SendResponse = std::function<Result<void>(Packet&&)>;
+  + struct Dependencies
+  + explicit ActionExecutor(const Dependencies& deps) : send_response_(std::move(deps.send_response)), event_bus_(deps.event_bus), event_store_(deps.event_store), dispatcher_(deps.dispatcher), scheduler_(deps.scheduler), audit_service_(deps.audit_service), local_node_id_(std::move(deps.local_node_id))
+  + Result<void> execute(const NextAction& action, const Packet& original_pkt);
+  - SendResponse send_response_;
+  - EventBus* event_bus_ = nullptr;
+  - ::smo::EventStore* event_store_ = nullptr;
+  - Dispatcher* dispatcher_ = nullptr;
+  - Scheduler* scheduler_ = nullptr;
+  - AuditService* audit_service_ = nullptr;
+  - std::string local_node_id_;
+  - Result<void> on_dispatch_message(const ActionDispatchMessage& msg, const Packet& original_pkt);
+  - Result<void> on_dispatch_contract(const ActionDispatchContract& action, const Packet& original_pkt);
+  - Result<void> on_schedule_retry(const ActionScheduleRetry& action, const Packet& original_pkt);
+  - Result<void> on_spawn_plan(const ActionSpawnPlan& action, const Packet& original_pkt);
+  - Result<void> on_emit_event(const ActionEmitEvent& action, const Packet& original_pkt);
+  - Result<void> on_notify(const ActionNotify& action, const Packet& original_pkt);
+  - Result<void> on_compensate(const ActionCompensate& action, const Packet& original_pkt);
+  - Result<void> on_abort(const ActionAbort& action, const Packet& original_pkt);
+  - Result<void> emit_audit_event(const std::string& event_type, const std::string& details, const std::string& correlation_id = "", const std::string& execution_id = "", const std::string& contract_id = "");
+  - uint64_t generate_execution_id();
+}
+class "smo::runtime::ActionExecutor::Dependencies\ncore/runtime/action_executor.hpp:37" as c6c2e6ba842445c4e <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/action_executor.hpp#L37]] {
+  + SendResponse send_response;
+  + EventBus* event_bus = nullptr;
+  + ::smo::EventStore* event_store = nullptr;
+  + Dispatcher* dispatcher = nullptr;
+  + Scheduler* scheduler = nullptr;
+  + AuditService* audit_service = nullptr;
+  + std::string local_node_id;
+}
+class "smo::runtime::AuthorityMeshService\ncore/runtime/authority_mesh_service.hpp:15" as cfb38b90ca91e45a1 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/authority_mesh_service.hpp#L15]] {
+  + struct Config
+  + struct Dependencies
+  + explicit AuthorityMeshService(const Config& config, const Dependencies& deps);
+  + ~AuthorityMeshService() = default;
+  + AuthorityMeshService(const AuthorityMeshService&) = delete;
+  + AuthorityMeshService& operator=(const AuthorityMeshService&) = delete;
+  + AuthorityMeshService(AuthorityMeshService&&) = default;
+  + AuthorityMeshService& operator=(AuthorityMeshService&&) = default;
+  + Result<void> initialize();
+  - Config config_;
+  - Dependencies deps_;
+}
+class "smo::runtime::AuthorityMeshService::Config\ncore/runtime/authority_mesh_service.hpp:18" as c82161339f2542389 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/authority_mesh_service.hpp#L18]] {
+  + std::string mesh_dir;
+  + std::string data_dir;
+}
+class "smo::runtime::AuthorityMeshService::Dependencies\ncore/runtime/authority_mesh_service.hpp:24" as c6b2519bc623632df <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/authority_mesh_service.hpp#L24]] {
+  + const CryptoProvider* crypto = nullptr;
+  + MeshManager& mesh_manager;
+  + authority::MeshAuthority& authority;
+}
+class "smo::runtime::ContractMetadata\ncore/runtime/contract_interface.hpp:16" as c6d63f512a26f557b <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/contract_interface.hpp#L16]] {
+  + std::string id;
+  + std::string name;
+  + std::string version;
+  + uint32_t api_version = 1;
+  + std::string author;
+  + std::string description;
+  + std::string repository;
+  + std::string documentation;
+  + std::vector<std::string> dependencies;
+  + std::vector<std::string> optional_deps;
+  + ContractCapabilities required_capabilities;
+  + ContractCapabilities optional_capabilities;
+  + uint64_t max_execution_time_ns = 30'000'000'000;
+  + uint64_t max_memory_bytes = 64 * 1024 * 1024;
+  + std::vector<std::string> tags;
+  + std::vector<std::string> provides;
+  + std::string entry_point;
+  + bool has_initialize = false;
+  + bool has_shutdown = false;
+  + bool has_validate = false;
+  + ContractLifecycle lifecycle;
+}
+@enduml

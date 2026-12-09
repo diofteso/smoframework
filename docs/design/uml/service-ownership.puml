@@ -1,0 +1,468 @@
+@startuml
+' pinned source 667c5c0d98ad5788d226b951abf61a0b30102562
+title Current source: service-ownership\n667c5c0 (no proposed adapters)
+hide empty members
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam nodesep 32
+skinparam ranksep 45
+legend left
+  |= Mark |= Actual source meaning |
+  | *-- | value/container or unique_ptr member |
+  | o-- | shared_ptr member (shared ownership) |
+  | --> | reference or raw pointer, no raw-pointer ownership inference |
+  | ..> | function use/return/local construction, not member ownership |
+  | --|> | public C++ inheritance |
+  Gray member-type nodes: definition not expanded.
+  Reachability labels are scoped source findings, not correctness claims.
+endlegend
+class "smo::runtime::RuntimeKernelService\ncore/runtime/runtime_kernel_service.hpp:17" as KernelService <<implemented>> #F0EDFF {
+  Dispatcher dispatcher
+  PlanResolver plan_resolver
+  std::unique_ptr<OwnedDependencies> owned_
+  Dispatcher& dispatcher_
+  PlanResolver& plan_resolver_
+  RuntimeKernel kernel_
+  RuntimeBridge bridge_
+}
+class "smo::runtime::RuntimeBridge\ncore/runtime/runtime_bridge.hpp:32" as Bridge <<implemented>> #F0EDFF {
+  RuntimeKernel& kernel_
+  Dispatcher& dispatcher_
+  std::unordered_map<uint32_t, OpcodeRoute> routes_
+}
+class "smo::runtime::Dispatcher\ncore/runtime/dispatcher.hpp:17" as Dispatcher <<implemented>> #F0EDFF {
+  std::unordered_map<std::string, std::unique_ptr<ContractInterface> > contracts_
+  Telemetry* telemetry_ = nullptr
+}
+class "smo::runtime::EventBus\ncore/runtime/event_bus.hpp:104" as EventBus <<implemented>> #F0EDFF {
+  subscribe(); unsubscribe(); publish(); subscriber_count()
+}
+class "smo::runtime::OutputManager\ncore/runtime/output_manager.hpp:22" as Output <<implemented>> #F0EDFF {
+  add_result(node,contract,execution,status,error)
+  get_summary(); drill_down(); clear(); result_count()
+}
+class "smo::EventStore\ncore/runtime/event_store.hpp:80" as EventStore <<implemented>> #F0EDFF {
+  impl_: unique_ptr<Impl>
+  append(EventRecord); upsert_execution(ExecutionRecord)
+}
+class "smo::runtime::Telemetry\ncore/runtime/telemetry.hpp:35" as Telemetry <<implemented>> #F0EDFF {
+  std::unordered_map<std::string, Counter> counters_
+  std::unordered_map<std::string, Gauge> gauges_
+  std::unordered_map<std::string, Histogram> histograms_
+  std::unordered_map<std::string, Span> spans_
+  mutable std::mutex spans_mutex_
+  std::vector<HealthCheckEntry> health_checks_
+}
+class "smo::runtime::Scheduler\ncore/runtime/scheduler.hpp:82" as Scheduler <<implemented>> #F0EDFF {
+  impl_: unique_ptr<Impl>
+  submit(Task); status(id); result(id)
+  register_node(NodeCapacity)
+}
+class "smo::NodeRuntime\ncore/runtime/node_runtime.hpp:31" as NodeRuntime <<implemented>> #F0EDFF {
+  class Impl
+  std::unique_ptr<Impl> impl_
+  static NodeRuntime* current_
+}
+class "smo::NodeRuntime::Impl\ncore/runtime/node_runtime.cpp:329" as NodeImpl <<implemented>> #F0EDFF {
+  All custom-type direct members drawn as field-labeled edges
+  Scalar/STL declarations recorded in class-map.json
+}
+class "smo::NodeRuntimeConfig\ncore/runtime/node_runtime.hpp:13" as NodeConfig <<value-type>> #F0EDFF {
+  int port = 7777
+  int admin_port = 9090
+  std::string data_dir
+  std::string mesh_dir
+  std::string node_name
+  std::string seed_addr
+  volatile bool* running_flag = nullptr
+}
+class "smo::RelayMetricsCallback\ncore/runtime/node_runtime.cpp:316" as RelayMetrics <<implemented>> #F0EDFF {
+  increment_counter(); set_gauge()
+}
+class "smo::runtime::EventRegistryService\ncore/runtime/event_registry_service.hpp:25" as EventRegistry <<implemented>> #F0EDFF {
+  Dependencies deps_
+  sync::SyncBackend* sync_backend_ = nullptr
+  std::unique_ptr<smo::sync::AntiEntropyService> anti_entropy_
+}
+class "smo::runtime::AuthorityMeshService\ncore/runtime/authority_mesh_service.hpp:15" as AuthorityMesh <<implemented>> #F0EDFF {
+  Config config_
+  Dependencies deps_
+}
+class "smo::runtime::ContractRegistryService\ncore/runtime/contract_registry_service.hpp:43" as ContractRegistryService <<implemented>> #F0EDFF {
+  Config config_
+  Dependencies deps_
+}
+class "smo::runtime::ProtocolService\ncore/runtime/protocol_service.hpp:49" as ProtocolService <<implemented>> #F0EDFF {
+  Config config_
+  smo::DiscoveryEngine& discovery_
+  smo::MeshManager& mesh_manager_
+  smo::authority::MeshAuthority& authority_
+  smo::recovery::CRL& crl_
+  const smo::NodeID& local_id_
+  const smo::PeerRecord& self_record_
+}
+class "smo::runtime::SyncDeltaService\ncore/runtime/sync_delta_service.hpp:23" as SyncDelta <<implemented>> #F0EDFF {
+  Config config_
+  smo::sync::SyncService& sync_service_
+  smo::GossipEngine& gossip_
+  smo::recovery::CRL& crl_
+  smo::ManifestStore& manifest_store_
+  smo::PolicyStore& policy_store_
+  uint64_t last_crl_epoch_ = 0
+  uint64_t last_policy_version_ = 0
+  uint64_t last_manifest_epoch_ = 0
+}
+class "smo::runtime::TelemetryService\ncore/runtime/telemetry_service.hpp:12" as TelemetryService <<implemented>> #F0EDFF {
+  Telemetry& telemetry_
+  StructuredLogger& logger_
+  std::string data_dir_
+  int64_t last_ready_check_ = 0
+}
+class "smo::runtime::SessionManagerService\ncore/runtime/session_manager_service.hpp:10" as SessionService <<implemented>> #F0EDFF {
+  SessionManager& session_mgr_
+  std::string data_dir_
+}
+class "smo::runtime::RecoveryTrustService\ncore/runtime/recovery_trust_service.hpp:9" as RecoveryTrust <<implemented>> #F0EDFF {
+  TrustManager& trust_mgr_
+  recovery::RecoveryEngine& recovery_engine_
+}
+class "smo::runtime::GovernanceMiddlewareService\ncore/runtime/governance_middleware_service.hpp:14" as GovernanceMiddleware <<implemented>> #F0EDFF {
+  MiddlewarePipeline& pipeline_
+  std::unique_ptr<PolicyMiddleware> policy_middleware_
+  GovernanceEngine* governance_engine_ = nullptr
+}
+class "smo::CryptoProvider\ncore/runtime/node_runtime.cpp:384" as FieldType1 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::Identity\ncore/runtime/node_runtime.cpp:385" as FieldType2 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::NodeID\ncore/runtime/node_runtime.cpp:386" as FieldType3 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::network::udp::UdpTransport\ncore/runtime/node_runtime.cpp:397" as FieldType4 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::network::ListenerBindings\ncore/runtime/node_runtime.cpp:398" as FieldType5 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::MembershipTable\ncore/runtime/node_runtime.cpp:401" as FieldType6 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::HealthMonitor\ncore/runtime/node_runtime.cpp:402" as FieldType7 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::DiscoveryEngine\ncore/runtime/node_runtime.cpp:403" as FieldType8 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::GossipEngine\ncore/runtime/node_runtime.cpp:404" as FieldType9 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::network::sync::MembershipSync\ncore/runtime/node_runtime.cpp:405" as FieldType10 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::PeerStore\ncore/runtime/node_runtime.cpp:406" as FieldType11 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::network::transport::AddressResolver\ncore/runtime/node_runtime.cpp:407" as FieldType12 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::network::udp::HeartbeatService\ncore/runtime/node_runtime.cpp:408" as FieldType13 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::network::relay::RelayService\ncore/runtime/node_runtime.cpp:409" as FieldType14 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::PeerRecord\ncore/runtime/node_runtime.cpp:410" as FieldType15 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::SessionManager\ncore/runtime/node_runtime.cpp:418" as FieldType16 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::MeshManager\ncore/runtime/node_runtime.cpp:419" as FieldType17 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::authority::MeshAuthority\ncore/runtime/node_runtime.cpp:420" as FieldType18 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::mesh::MeshFsm\ncore/runtime/node_runtime.cpp:421" as FieldType19 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::GovernanceEngine\ncore/runtime/node_runtime.cpp:422" as FieldType20 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::TrustManager\ncore/runtime/node_runtime.cpp:423" as FieldType21 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::recovery::CRL\ncore/runtime/node_runtime.cpp:424" as FieldType22 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::sync::SyncService\ncore/runtime/node_runtime.cpp:425" as FieldType23 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::ManifestStore\ncore/runtime/node_runtime.cpp:426" as FieldType24 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::PolicyStore\ncore/runtime/node_runtime.cpp:427" as FieldType25 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::recovery::RecoveryEngine\ncore/runtime/node_runtime.cpp:428" as FieldType26 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::runtime::MiddlewarePipeline\ncore/runtime/node_runtime.cpp:429" as FieldType27 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::network::PacketDispatcher\ncore/runtime/node_runtime.cpp:430" as FieldType28 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::NodeLifecycleFSM\ncore/runtime/node_runtime.cpp:433" as FieldType29 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::acl::PolicyEngine\ncore/runtime/node_runtime.cpp:434" as FieldType30 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::DaemonSyncBackend\ncore/runtime/node_runtime.cpp:255" as FieldType31 <<implemented-private-adapter>> #F0EDFF {
+  memb_ptr: MembershipTable*
+  crl_ptr: recovery::CRL*
+}
+class "smo::sync::AntiEntropyService\ncore/runtime/node_runtime.cpp:438" as FieldType32 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::observability::MetricsServer\ncore/runtime/node_runtime.cpp:445" as FieldType33 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::observability::OtlpExporter\ncore/runtime/node_runtime.cpp:446" as FieldType34 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::sync::SyncBackend\ncore/runtime/event_registry_service.hpp:62" as FieldType35 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::runtime::StructuredLogger\ncore/runtime/telemetry_service.hpp:23" as FieldType36 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::runtime::PolicyMiddleware\ncore/runtime/governance_middleware_service.hpp:33" as FieldType37 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::runtime::CryptoService\ncore/runtime/runtime_context.hpp:18" as FieldType38 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::runtime::IdentityService\ncore/runtime/runtime_context.hpp:19" as FieldType39 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::runtime::VaultService\ncore/runtime/runtime_context.hpp:20" as FieldType40 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::runtime::StorageService\ncore/runtime/runtime_context.hpp:21" as FieldType41 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::runtime::FileService\ncore/runtime/runtime_context.hpp:22" as FieldType42 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::runtime::NetworkService\ncore/runtime/runtime_context.hpp:23" as FieldType43 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::runtime::TransportService\ncore/runtime/runtime_context.hpp:24" as FieldType44 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::runtime::SchedulerService\ncore/runtime/runtime_context.hpp:25" as FieldType45 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::runtime::MetricsService\ncore/runtime/runtime_context.hpp:29" as FieldType46 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::runtime::LoggerService\ncore/runtime/runtime_context.hpp:30" as FieldType47 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::runtime::ClockService\ncore/runtime/runtime_context.hpp:31" as FieldType48 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::runtime::RandomService\ncore/runtime/runtime_context.hpp:32" as FieldType49 <<member-type-reference-only>> #F6F6F6 {
+  Target definition not expanded; source is actual member reference
+}
+class "smo::network::relay::RelayService::MetricsCallback\ncore/network/relay/relay_service.hpp:42" as RelayMetricBase <<abstract-callback-interface>> #F0EDFF {
+  increment_counter(...) = 0
+  set_gauge(...) = 0
+}
+class "smo::runtime::EventRegistryService::Dependencies\ncore/runtime/event_registry_service.hpp:28" as EventRegistryDeps <<dependency-carrier>> #F0EDFF {
+  EventBus& event_bus
+  SessionManager& session_mgr
+  PeerStore& peer_store
+  MeshManager& mesh_manager
+  authority::MeshAuthority& authority
+  recovery::CRL& crl
+  DiscoveryEngine& discovery
+  GossipEngine& gossip
+  Telemetry& telemetry
+  OutputManager& output_mgr
+  TrustManager& trust_mgr
+  GovernanceEngine& governance_engine
+  network::transport::AddressResolver& address_resolver
+  network::udp::HeartbeatService& heartbeat
+  MembershipTable& membership
+}
+class "smo::runtime::AuthorityMeshService::Dependencies\ncore/runtime/authority_mesh_service.hpp:24" as AuthorityMeshDeps <<dependency-carrier>> #F0EDFF {
+  const CryptoProvider* crypto = nullptr
+  MeshManager& mesh_manager
+  authority::MeshAuthority& authority
+}
+class "smo::runtime::ContractRegistryService::Dependencies\ncore/runtime/contract_registry_service.hpp:51" as RegistryDeps <<dependency-carrier>> #F0EDFF {
+  MeshManager& mesh_manager
+  authority::MeshAuthority& authority
+  GovernanceEngine& governance_engine
+  recovery::CRL& crl
+  SessionManager& session_mgr
+  TrustManager& trust_mgr
+  recovery::RecoveryEngine& recovery_engine
+  Dispatcher& runtime_dispatcher
+  RuntimeBridge& runtime_bridge
+  MiddlewarePipeline& middleware_pipeline
+  network::PacketDispatcher& packet_dispatcher
+  NodeLifecycleFSM& node_fsm
+  ProtocolService& protocol_service
+  EventBus& event_bus
+  MembershipTable& membership
+  const CryptoProvider* crypto = nullptr
+}
+class "smo::runtime::GovernanceMiddlewareService::Dependencies\ncore/runtime/governance_middleware_service.hpp:17" as GovernanceDeps <<dependency-carrier>> #F0EDFF {
+  GovernanceEngine* governance_engine = nullptr
+  TrustManager* trust_mgr = nullptr
+  acl::PolicyEngine* policy_engine = nullptr
+  NodeLifecycleFSM* lifecycle_fsm = nullptr
+}
+class "smo::runtime::AuditService\ncore/runtime/services/audit_service.hpp:24" as AuditService <<abstract-service-interface>> #F0EDFF {
+  virtual emit(const AuditEvent&) = 0
+}
+NodeImpl *-- RelayMetrics : relay_metrics_cb_: RelayMetricsCallback\ncore/runtime/node_runtime.cpp:376
+NodeImpl *-- EventRegistry : event_registry_service_: smo::runtime::EventRegistryService\ncore/runtime/node_runtime.cpp:377
+NodeImpl *-- AuthorityMesh : authority_mesh_service_: std::unique_ptr<smo::runtime::AuthorityMeshService>\ncore/runtime/node_runtime.cpp:378
+NodeImpl *-- ContractRegistryService : contract_registry_service_: std::unique_ptr<smo::runtime::ContractRegistryService>\ncore/runtime/node_runtime.cpp:379
+NodeImpl *-- NodeConfig : config_: NodeRuntimeConfig\ncore/runtime/node_runtime.cpp:380
+NodeImpl --> FieldType1 : crypto_: const smo::CryptoProvider*\ncore/runtime/node_runtime.cpp:384
+NodeImpl *-- FieldType2 : identity_: smo::Identity\ncore/runtime/node_runtime.cpp:385
+NodeImpl *-- FieldType3 : local_id_: smo::NodeID\ncore/runtime/node_runtime.cpp:386
+NodeImpl *-- FieldType4 : udp_transport_: std::unique_ptr<smo::network::udp::UdpTransport>\ncore/runtime/node_runtime.cpp:397
+NodeImpl *-- FieldType5 : listeners_: smo::network::ListenerBindings\ncore/runtime/node_runtime.cpp:398
+NodeImpl *-- FieldType6 : membership_: smo::MembershipTable\ncore/runtime/node_runtime.cpp:401
+NodeImpl *-- FieldType7 : health_monitor_: smo::HealthMonitor\ncore/runtime/node_runtime.cpp:402
+NodeImpl *-- FieldType8 : discovery_: smo::DiscoveryEngine\ncore/runtime/node_runtime.cpp:403
+NodeImpl *-- FieldType9 : gossip_: smo::GossipEngine\ncore/runtime/node_runtime.cpp:404
+NodeImpl *-- FieldType10 : membership_sync_: smo::network::sync::MembershipSync\ncore/runtime/node_runtime.cpp:405
+NodeImpl *-- FieldType11 : peer_store_: smo::PeerStore\ncore/runtime/node_runtime.cpp:406
+NodeImpl *-- FieldType12 : address_resolver_: smo::network::transport::AddressResolver\ncore/runtime/node_runtime.cpp:407
+NodeImpl *-- FieldType13 : heartbeat_: smo::network::udp::HeartbeatService\ncore/runtime/node_runtime.cpp:408
+NodeImpl *-- FieldType14 : relay_service_: smo::network::relay::RelayService\ncore/runtime/node_runtime.cpp:409
+NodeImpl *-- FieldType15 : self_record_: smo::PeerRecord\ncore/runtime/node_runtime.cpp:410
+NodeImpl *-- EventBus : event_bus_: smo::runtime::EventBus\ncore/runtime/node_runtime.cpp:413
+NodeImpl *-- Output : output_mgr_: smo::runtime::OutputManager\ncore/runtime/node_runtime.cpp:414
+NodeImpl *-- KernelService : runtime_kernel_service_: smo::runtime::RuntimeKernelService\ncore/runtime/node_runtime.cpp:415
+NodeImpl *-- EventStore : event_store_: ::smo::EventStore\ncore/runtime/node_runtime.cpp:416
+NodeImpl *-- Scheduler : scheduler_: smo::runtime::Scheduler\ncore/runtime/node_runtime.cpp:417
+NodeImpl *-- FieldType16 : session_mgr_: smo::SessionManager\ncore/runtime/node_runtime.cpp:418
+NodeImpl *-- FieldType17 : mesh_manager_: smo::MeshManager\ncore/runtime/node_runtime.cpp:419
+NodeImpl *-- FieldType18 : authority_: smo::authority::MeshAuthority\ncore/runtime/node_runtime.cpp:420
+NodeImpl *-- FieldType19 : mesh_fsm_: smo::mesh::MeshFsm\ncore/runtime/node_runtime.cpp:421
+NodeImpl *-- FieldType20 : governance_engine_: smo::GovernanceEngine\ncore/runtime/node_runtime.cpp:422
+NodeImpl *-- FieldType21 : trust_mgr_: smo::TrustManager\ncore/runtime/node_runtime.cpp:423
+NodeImpl *-- FieldType22 : crl_: smo::recovery::CRL\ncore/runtime/node_runtime.cpp:424
+NodeImpl *-- FieldType23 : sync_service_: smo::sync::SyncService\ncore/runtime/node_runtime.cpp:425
+NodeImpl *-- FieldType24 : manifest_store_: smo::ManifestStore\ncore/runtime/node_runtime.cpp:426
+NodeImpl *-- FieldType25 : policy_store_: smo::PolicyStore\ncore/runtime/node_runtime.cpp:427
+NodeImpl *-- FieldType26 : recovery_engine_: smo::recovery::RecoveryEngine\ncore/runtime/node_runtime.cpp:428
+NodeImpl *-- FieldType27 : middleware_pipeline_: smo::runtime::MiddlewarePipeline\ncore/runtime/node_runtime.cpp:429
+NodeImpl *-- FieldType28 : dispatcher_: smo::network::PacketDispatcher\ncore/runtime/node_runtime.cpp:430
+NodeImpl *-- ProtocolService : protocol_service_: smo::runtime::ProtocolService\ncore/runtime/node_runtime.cpp:431
+NodeImpl *-- SyncDelta : sync_delta_service_: smo::runtime::SyncDeltaService\ncore/runtime/node_runtime.cpp:432
+NodeImpl *-- FieldType29 : node_fsm_: smo::NodeLifecycleFSM\ncore/runtime/node_runtime.cpp:433
+NodeImpl *-- FieldType30 : policy_engine_: smo::acl::PolicyEngine\ncore/runtime/node_runtime.cpp:434
+NodeImpl o-- FieldType31 : sync_backend_: std::shared_ptr<DaemonSyncBackend>\ncore/runtime/node_runtime.cpp:437
+NodeImpl *-- FieldType32 : anti_entropy_: std::unique_ptr<smo::sync::AntiEntropyService>\ncore/runtime/node_runtime.cpp:438
+NodeImpl *-- TelemetryService : telemetry_service_: std::unique_ptr<smo::runtime::TelemetryService>\ncore/runtime/node_runtime.cpp:441
+NodeImpl *-- SessionService : session_manager_service_: std::unique_ptr<smo::runtime::SessionManagerService>\ncore/runtime/node_runtime.cpp:442
+NodeImpl *-- RecoveryTrust : recovery_trust_service_: std::unique_ptr<smo::runtime::RecoveryTrustService>\ncore/runtime/node_runtime.cpp:443
+NodeImpl *-- GovernanceMiddleware : governance_middleware_service_: std::unique_ptr<smo::runtime::GovernanceMiddlewareService>\ncore/runtime/node_runtime.cpp:444
+NodeImpl *-- FieldType33 : metrics_server_: std::unique_ptr<smo::observability::MetricsServer>\ncore/runtime/node_runtime.cpp:445
+NodeImpl *-- FieldType34 : otlp_exporter_: std::unique_ptr<smo::observability::OtlpExporter>\ncore/runtime/node_runtime.cpp:446
+NodeRuntime *-- NodeImpl : impl_: unique_ptr<Impl>\ncore/runtime/node_runtime.hpp:61
+NodeRuntime --> NodeRuntime : current_: static pointer, no ownership\ncore/runtime/node_runtime.hpp:63
+EventRegistryDeps --> EventBus : event_bus: EventBus&\ncore/runtime/event_registry_service.hpp:30
+EventRegistryDeps --> FieldType16 : session_mgr: SessionManager&\ncore/runtime/event_registry_service.hpp:31
+EventRegistryDeps --> FieldType11 : peer_store: PeerStore&\ncore/runtime/event_registry_service.hpp:32
+EventRegistryDeps --> FieldType17 : mesh_manager: MeshManager&\ncore/runtime/event_registry_service.hpp:33
+EventRegistryDeps --> FieldType18 : authority: authority::MeshAuthority&\ncore/runtime/event_registry_service.hpp:34
+EventRegistryDeps --> FieldType22 : crl: recovery::CRL&\ncore/runtime/event_registry_service.hpp:35
+EventRegistryDeps --> FieldType8 : discovery: DiscoveryEngine&\ncore/runtime/event_registry_service.hpp:36
+EventRegistryDeps --> FieldType9 : gossip: GossipEngine&\ncore/runtime/event_registry_service.hpp:37
+EventRegistryDeps --> Telemetry : telemetry: Telemetry&\ncore/runtime/event_registry_service.hpp:38
+EventRegistryDeps --> Output : output_mgr: OutputManager&\ncore/runtime/event_registry_service.hpp:39
+EventRegistryDeps --> FieldType21 : trust_mgr: TrustManager&\ncore/runtime/event_registry_service.hpp:40
+EventRegistryDeps --> FieldType20 : governance_engine: GovernanceEngine&\ncore/runtime/event_registry_service.hpp:41
+EventRegistryDeps --> FieldType12 : address_resolver: network::transport::AddressResolver&\ncore/runtime/event_registry_service.hpp:42
+EventRegistryDeps --> FieldType13 : heartbeat: network::udp::HeartbeatService&\ncore/runtime/event_registry_service.hpp:43
+EventRegistryDeps --> FieldType6 : membership: MembershipTable&\ncore/runtime/event_registry_service.hpp:44
+EventRegistry --> FieldType35 : sync_backend_: sync::SyncBackend*\ncore/runtime/event_registry_service.hpp:62
+AuthorityMeshDeps --> FieldType1 : crypto: const CryptoProvider*\ncore/runtime/authority_mesh_service.hpp:26
+AuthorityMeshDeps --> FieldType17 : mesh_manager: MeshManager&\ncore/runtime/authority_mesh_service.hpp:27
+AuthorityMeshDeps --> FieldType18 : authority: authority::MeshAuthority&\ncore/runtime/authority_mesh_service.hpp:28
+RegistryDeps --> FieldType17 : mesh_manager: MeshManager&\ncore/runtime/contract_registry_service.hpp:53
+RegistryDeps --> FieldType18 : authority: authority::MeshAuthority&\ncore/runtime/contract_registry_service.hpp:54
+RegistryDeps --> FieldType20 : governance_engine: GovernanceEngine&\ncore/runtime/contract_registry_service.hpp:55
+RegistryDeps --> FieldType22 : crl: recovery::CRL&\ncore/runtime/contract_registry_service.hpp:56
+RegistryDeps --> FieldType16 : session_mgr: SessionManager&\ncore/runtime/contract_registry_service.hpp:57
+RegistryDeps --> FieldType21 : trust_mgr: TrustManager&\ncore/runtime/contract_registry_service.hpp:58
+RegistryDeps --> FieldType26 : recovery_engine: recovery::RecoveryEngine&\ncore/runtime/contract_registry_service.hpp:59
+RegistryDeps --> Dispatcher : runtime_dispatcher: Dispatcher&\ncore/runtime/contract_registry_service.hpp:60
+RegistryDeps --> Bridge : runtime_bridge: RuntimeBridge&\ncore/runtime/contract_registry_service.hpp:61
+RegistryDeps --> FieldType27 : middleware_pipeline: MiddlewarePipeline&\ncore/runtime/contract_registry_service.hpp:62
+RegistryDeps --> FieldType28 : packet_dispatcher: network::PacketDispatcher&\ncore/runtime/contract_registry_service.hpp:63
+RegistryDeps --> FieldType29 : node_fsm: NodeLifecycleFSM&\ncore/runtime/contract_registry_service.hpp:64
+RegistryDeps --> ProtocolService : protocol_service: ProtocolService&\ncore/runtime/contract_registry_service.hpp:65
+RegistryDeps --> EventBus : event_bus: EventBus&\ncore/runtime/contract_registry_service.hpp:66
+RegistryDeps --> FieldType6 : membership: MembershipTable&\ncore/runtime/contract_registry_service.hpp:67
+RegistryDeps --> FieldType1 : crypto: const CryptoProvider*\ncore/runtime/contract_registry_service.hpp:68
+RegistryDeps --> FieldType2 : identity: Identity&\ncore/runtime/contract_registry_service.hpp:69
+RegistryDeps --> EventStore : event_store: EventStore*\ncore/runtime/contract_registry_service.hpp:70
+RegistryDeps --> Scheduler : scheduler: Scheduler*\ncore/runtime/contract_registry_service.hpp:71
+RegistryDeps --> AuditService : audit_service: AuditService*\ncore/runtime/contract_registry_service.hpp:72
+ProtocolService --> FieldType8 : discovery_: smo::DiscoveryEngine&\ncore/runtime/protocol_service.hpp:81
+ProtocolService --> FieldType17 : mesh_manager_: smo::MeshManager&\ncore/runtime/protocol_service.hpp:82
+ProtocolService --> FieldType18 : authority_: smo::authority::MeshAuthority&\ncore/runtime/protocol_service.hpp:83
+ProtocolService --> FieldType22 : crl_: smo::recovery::CRL&\ncore/runtime/protocol_service.hpp:84
+ProtocolService --> FieldType3 : local_id_: const smo::NodeID&\ncore/runtime/protocol_service.hpp:85
+ProtocolService --> FieldType15 : self_record_: const smo::PeerRecord&\ncore/runtime/protocol_service.hpp:86
+SyncDelta --> FieldType23 : sync_service_: smo::sync::SyncService&\ncore/runtime/sync_delta_service.hpp:49
+SyncDelta --> FieldType9 : gossip_: smo::GossipEngine&\ncore/runtime/sync_delta_service.hpp:50
+SyncDelta --> FieldType22 : crl_: smo::recovery::CRL&\ncore/runtime/sync_delta_service.hpp:51
+SyncDelta --> FieldType24 : manifest_store_: smo::ManifestStore&\ncore/runtime/sync_delta_service.hpp:52
+SyncDelta --> FieldType25 : policy_store_: smo::PolicyStore&\ncore/runtime/sync_delta_service.hpp:53
+TelemetryService --> Telemetry : telemetry_: Telemetry&\ncore/runtime/telemetry_service.hpp:22
+TelemetryService --> FieldType36 : logger_: StructuredLogger&\ncore/runtime/telemetry_service.hpp:23
+SessionService --> FieldType16 : session_mgr_: SessionManager&\ncore/runtime/session_manager_service.hpp:20
+RecoveryTrust --> FieldType21 : trust_mgr_: TrustManager&\ncore/runtime/recovery_trust_service.hpp:19
+RecoveryTrust --> FieldType26 : recovery_engine_: recovery::RecoveryEngine&\ncore/runtime/recovery_trust_service.hpp:20
+GovernanceDeps --> FieldType20 : governance_engine: GovernanceEngine*\ncore/runtime/governance_middleware_service.hpp:19
+GovernanceDeps --> FieldType21 : trust_mgr: TrustManager*\ncore/runtime/governance_middleware_service.hpp:20
+GovernanceDeps --> FieldType30 : policy_engine: acl::PolicyEngine*\ncore/runtime/governance_middleware_service.hpp:21
+GovernanceDeps --> FieldType29 : lifecycle_fsm: NodeLifecycleFSM*\ncore/runtime/governance_middleware_service.hpp:22
+GovernanceMiddleware --> FieldType27 : pipeline_: MiddlewarePipeline&\ncore/runtime/governance_middleware_service.hpp:32
+GovernanceMiddleware --> FieldType20 : governance_engine_: GovernanceEngine*\ncore/runtime/governance_middleware_service.hpp:34
+EventRegistry *-- FieldType32 : anti_entropy_: unique_ptr\ncore/runtime/event_registry_service.hpp:63
+GovernanceMiddleware *-- FieldType37 : policy_middleware_: unique_ptr\ncore/runtime/governance_middleware_service.hpp:33
+RelayMetrics --|> RelayMetricBase : public MetricsCallback\ncore/runtime/node_runtime.cpp:316
+FieldType31 --|> FieldType35 : public base by struct default\ncore/runtime/node_runtime.cpp:255
+FieldType31 --> FieldType6 : memb_ptr\ncore/runtime/node_runtime.cpp:257
+FieldType31 --> FieldType22 : crl_ptr\ncore/runtime/node_runtime.cpp:258
+EventRegistry *-- EventRegistryDeps : deps_: stored by value\ncore/runtime/event_registry_service.hpp:61
+AuthorityMesh *-- AuthorityMeshDeps : deps_: stored by value\ncore/runtime/authority_mesh_service.hpp:44
+ContractRegistryService *-- RegistryDeps : deps_: stored by value\ncore/runtime/contract_registry_service.hpp:105
+GovernanceMiddleware ..> GovernanceDeps : constructor parameter only (not stored Dependencies)\ncore/runtime/governance_middleware_service.hpp:25
+note as ScopeNote
+Every direct custom-type NodeRuntime::Impl field in
+node_runtime.cpp:376-446 is represented as an edge.
+Raw pointers are associations only; unique/value/shared differ.
+Nested Dependencies nodes expose references/pointers separately.
+Gray leaf subsystem definitions have not been expanded.
+Full exact reviewed field declarations: class-map.json.
+end note
+@enduml

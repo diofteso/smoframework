@@ -1,0 +1,92 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/errors / C++ type declarations 7-12
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::Error\ncore/errors/error.hpp:141" as cbc87d66decb555ec <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/errors/error.hpp#L141]] {
+  + ErrorCode code;
+  + std::string message;
+  + const char* source_file;
+  + int source_line;
+  + uint64_t timestamp_ns;
+  + Error() noexcept : source_file(nullptr), source_line(0), timestamp_ns(monotonic_ns())
+  + Error(ErrorCode ec, std::string msg, const char* file = nullptr, int line = 0) noexcept : code(ec), message(std::move(msg)), source_file(file), source_line(line), timestamp_ns(monotonic_ns())
+  + static uint64_t monotonic_ns() noexcept;
+  + std::string to_string() const;
+}
+class "smo::Result\ncore/errors/error.hpp:165" as cfa98cbd3c38f0724 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/errors/error.hpp#L165]] {
+  - union
+  - Error error_;
+  - bool has_value_ = false;
+  - void destroy() noexcept
+  + Result() noexcept(std::is_nothrow_default_constructible_v<T>) : value_(), has_value_(true)
+  + Result(T val) noexcept(std::is_nothrow_move_constructible_v<T>) : value_(std::move(val)), has_value_(true)
+  + Result(Error err) noexcept : error_(std::move(err))
+  + ~Result() noexcept
+  + Result(Result&& other) noexcept(std::is_nothrow_move_constructible_v<T>) : has_value_(other.has_value_)
+  + Result& operator=(Result&&) = delete;
+  + Result(const Result&) = delete;
+  + Result& operator=(const Result&) = delete;
+  + explicit operator bool() const noexcept
+  + T& value() &
+  + T&& value() &&
+  + Error& error() &
+  + Error&& error() &&
+  + T& unsafe_value() noexcept
+  + Error& unsafe_error() noexcept
+}
+class "smo::Result<void>\ncore/errors/error.hpp:227" as c7c3654b1c368cbbb <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/errors/error.hpp#L227]] {
+  - Error error_
+  - bool has_error_ = false;
+  + Result() noexcept = default;
+  + Result(Error err) noexcept : error_(std::move(err)), has_error_(true)
+  + explicit operator bool() const noexcept
+  + bool has_error() const noexcept
+  + Error& error() &
+  + Error&& error() &&
+  + void ignore() const noexcept
+}
+class "smo::ErrorCategoryImpl\ncore/errors/error.hpp:300" as c42d2d55c882e9281 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/errors/error.hpp#L300]] {
+  + const char* name() const noexcept override;
+  + std::string message(int ev) const override;
+}
+class "base: std::error_category" as c42d2d55c882e9281b0 <<unresolved expression>> #F1F3F7
+c42d2d55c882e9281 --|> c42d2d55c882e9281b0
+class "smo::Errc\ncore/errors/errors.h:8" as c0e12ee64bb96f70d <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/errors/errors.h#L8]] {
+  + OK = 0
+  + UNKNOWN = 1
+  + NOT_IMPLEMENTED = 2
+  + INVALID_CONTRACT = 100
+  + INVALID_SIGNATURE = 101
+  + INVALID_SESSION = 102
+  + INVALID_TIMESTAMP = 103
+  + POLICY_DENIED = 200
+  + CAPABILITY_INSUFFICIENT = 201
+  + CAPABILITY_REVOKED = 202
+  + TRUST_INSUFFICIENT = 300
+  + WITNESS_UNAVAILABLE = 301
+  + WITNESS_REJECTED = 302
+  + EXECUTION_FAILED = 400
+  + EXECUTION_TIMEOUT = 401
+  + OPCODE_NOT_FOUND = 402
+  + OPCODE_NOT_IDEMPOTENT = 403
+  + CONNECTION_FAILED = 500
+  + SESSION_EXPIRED = 501
+  + REPLAY_DETECTED = 502
+  + STORE_UNAVAILABLE = 600
+  + STORE_CORRUPTION = 601
+}
+class "std::is_error_code_enum<smo::Errc>\ncore/errors/errors.h:51" as cafc866bcc6e07d30 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/errors/errors.h#L51]] {
+}
+class "base: true_type" as cafc866bcc6e07d30b0 <<unresolved expression>> #F1F3F7
+cafc866bcc6e07d30 --|> cafc866bcc6e07d30b0
+@enduml

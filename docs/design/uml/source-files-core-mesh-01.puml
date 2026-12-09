@@ -1,0 +1,49 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/mesh / source paths 1-6
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "core/mesh/mesh_fsm.cpp\nproject" as n69e709d1f5d78 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/mesh/mesh_fsm.cpp]]
+component "core/mesh/mesh_fsm.hpp\nproject" as n3c2a4f0f69342 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/mesh/mesh_fsm.hpp]]
+component "core/mesh/mesh_manager.cpp\nproject" as n34c44932c1786 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/mesh/mesh_manager.cpp]]
+component "core/mesh/mesh_manager.hpp\nproject" as n1c6db50cf78da [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/mesh/mesh_manager.hpp]]
+component "core/mesh/mesh_resolver.hpp\nproject" as n7548041761f28 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/mesh/mesh_resolver.hpp]]
+component "core/mesh/mesh_state.hpp\nproject" as n8f2d19123f084 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/mesh/mesh_state.hpp]]
+package "core/authority / other files" as n9eb7ab59a592c #F1F3F7
+package "core/errors / other files" as n843876b1829a9 #F1F3F7
+package "core/fsm / other files" as n7d171d7681807 #F1F3F7
+package "core/crypto / other files" as n7bdbec3df43cd #F1F3F7
+package "core/enroll / other files" as n8dbee5c6f8f68 #F1F3F7
+package "core/join / other files" as naee42863b67b4 #F1F3F7
+package "core/bootstrap / other files" as n8083b28bcdc47 #F1F3F7
+package "core/network / other files" as n3b842c0fb8b57 #F1F3F7
+package "core / other files" as n829a60803dc88 #F1F3F7
+package "core/contract / other files" as nad8a249d2827f #F1F3F7
+package "core/acl / other files" as nf63af80e7a6ca #F1F3F7
+n1c6db50cf78da ..> n7bdbec3df43cd : include
+n1c6db50cf78da ..> n829a60803dc88 : include
+n1c6db50cf78da ..> n843876b1829a9 : include
+n1c6db50cf78da ..> nad8a249d2827f : include
+n1c6db50cf78da ..> nf63af80e7a6ca : include
+n34c44932c1786 ..> n1c6db50cf78da : include
+n34c44932c1786 ..> n3b842c0fb8b57 : include
+n34c44932c1786 ..> n7bdbec3df43cd : include
+n34c44932c1786 ..> n8083b28bcdc47 : include
+n34c44932c1786 ..> n8dbee5c6f8f68 : include
+n34c44932c1786 ..> naee42863b67b4 : include
+n3c2a4f0f69342 ..> n7d171d7681807 : include
+n3c2a4f0f69342 ..> n843876b1829a9 : include
+n3c2a4f0f69342 ..> n8f2d19123f084 : include
+n3c2a4f0f69342 ..> n9eb7ab59a592c : include
+n69e709d1f5d78 ..> n3c2a4f0f69342 : include
+n7548041761f28 ..> n843876b1829a9 : include
+@enduml

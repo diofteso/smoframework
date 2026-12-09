@@ -1,0 +1,28 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title contract/factory / source paths 1-2
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "contract/factory/contract_factory.cpp\nproject" as na09e887633e14 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/contract/factory/contract_factory.cpp]]
+component "contract/factory/contract_factory.hpp\nproject" as ne227dda4ab3a5 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/contract/factory/contract_factory.hpp]]
+package "core/contract / other files" as nad8a249d2827f #F1F3F7
+package "core/errors / other files" as n843876b1829a9 #F1F3F7
+package "core/intent / other files" as ndbae13f45eae7 #F1F3F7
+package "core/opcode / other files" as nda07fcf3558b0 #F1F3F7
+package "contract/registry / other files" as n58389cfd1db9f #F1F3F7
+na09e887633e14 ..> ne227dda4ab3a5 : include
+ne227dda4ab3a5 ..> n58389cfd1db9f : include
+ne227dda4ab3a5 ..> n843876b1829a9 : include
+ne227dda4ab3a5 ..> nad8a249d2827f : include
+ne227dda4ab3a5 ..> nda07fcf3558b0 : include
+ne227dda4ab3a5 ..> ndbae13f45eae7 : include
+@enduml

@@ -1,0 +1,20 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title sdk/plugin / source paths 1-1
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "sdk/plugin/plugin.h\nproject" as nd2ad1790e9ab3 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/sdk/plugin/plugin.h]]
+package "core/opcode / other files" as nda07fcf3558b0 #F1F3F7
+package "core/capability / other files" as nb4445bf45fc16 #F1F3F7
+nd2ad1790e9ab3 ..> nb4445bf45fc16 : include
+nd2ad1790e9ab3 ..> nda07fcf3558b0 : include
+@enduml

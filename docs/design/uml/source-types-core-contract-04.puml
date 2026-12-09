@@ -1,0 +1,53 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/contract / C++ type declarations 19-24
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::contract::native::FSListResponse::Entry\ncore/contract/native/fs_contracts.hpp:45" as c05854efb83083af8 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/fs_contracts.hpp#L45]] {
+  + std::string name;
+  + std::string path;
+  + bool is_directory = false;
+  + bool is_symlink = false;
+  + uint64_t size = 0;
+  + uint64_t modified_ns = 0;
+  + std::string permissions;
+  + std::string owner;
+  + std::string group;
+  + std::string symlink_target;
+}
+class "smo::contract::native::FSMkdirRequest\ncore/contract/native/fs_contracts.hpp:62" as cbcacf764d6c42a73 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/fs_contracts.hpp#L62]] {
+  + std::string path;
+  + bool parents = false;
+  + uint32_t mode = 0755;
+}
+class "smo::contract::native::FSMkdirResponse\ncore/contract/native/fs_contracts.hpp:69" as cf604b3aceed663a8 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/fs_contracts.hpp#L69]] {
+  + std::string path;
+  + bool created = false;
+}
+class "smo::contract::native::FSRemoveRequest\ncore/contract/native/fs_contracts.hpp:75" as cf66211e892505a35 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/fs_contracts.hpp#L75]] {
+  + std::string path;
+  + bool recursive = false;
+  + bool force = false;
+}
+class "smo::contract::native::FSRemoveResponse\ncore/contract/native/fs_contracts.hpp:82" as c753e224b8ab3ec93 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/fs_contracts.hpp#L82]] {
+  + std::string path;
+  + bool removed = false;
+  + size_t removed_count = 0;
+}
+class "smo::contract::native::FSCopyRequest\ncore/contract/native/fs_contracts.hpp:89" as c865214c8f53d97fa <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/fs_contracts.hpp#L89]] {
+  + std::string src;
+  + std::string dst;
+  + bool recursive = false;
+  + bool preserve = false;
+  + bool overwrite = false;
+}
+@enduml

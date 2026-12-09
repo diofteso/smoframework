@@ -1,0 +1,26 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title compiler/parser / source paths 1-2
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "compiler/parser/parser.cpp\nproject" as n3a99a3afc410d [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/compiler/parser/parser.cpp]]
+component "compiler/parser/parser.hpp\nproject" as n066763c8a18d0 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/compiler/parser/parser.hpp]]
+package "core/crypto / other files" as n7bdbec3df43cd #F1F3F7
+package "compiler/ast / other files" as n3a6c10b280174 #F1F3F7
+package "core/contract / other files" as nad8a249d2827f #F1F3F7
+package "core/errors / other files" as n843876b1829a9 #F1F3F7
+n066763c8a18d0 ..> n3a6c10b280174 : include
+n066763c8a18d0 ..> n843876b1829a9 : include
+n066763c8a18d0 ..> nad8a249d2827f : include
+n3a99a3afc410d ..> n066763c8a18d0 : include
+n3a99a3afc410d ..> n7bdbec3df43cd : include
+@enduml

@@ -1,0 +1,74 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/session / C++ type declarations 13-17
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::PacketRxKey\ncore/session/session_crypto_context.hpp:53" as c6bb1234cffed381c <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/session/session_crypto_context.hpp#L53]] {
+  + PacketRxKey() = default;
+  + PacketRxKey(PacketRxKey&&) noexcept = default;
+  + PacketRxKey& operator=(PacketRxKey&&) noexcept = default;
+  + PacketRxKey(const PacketRxKey&) = delete;
+  + PacketRxKey& operator=(const PacketRxKey&) = delete;
+  + bool valid() const noexcept
+  + bool matches(const PacketTxKey& other) const noexcept;
+  - explicit PacketRxKey(Bytes material) : material_(std::move(material))
+  - Bytes material_;
+  - friend class SessionCryptoContext;
+  - friend class PacketTxKey;
+  - friend Result<void> packet_open_data(Packet& packet, const PacketRxKey& key);
+}
+class "smo::SessionCryptoContext\ncore/session/session_crypto_context.hpp:83" as ce96b5a5116315c8b <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/session/session_crypto_context.hpp#L83]] {
+  + SessionCryptoContext() = default;
+  + SessionCryptoContext(SessionCryptoContext&&) noexcept = default;
+  + SessionCryptoContext& operator=(SessionCryptoContext&&) noexcept = default;
+  + SessionCryptoContext(const SessionCryptoContext&) = delete;
+  + SessionCryptoContext& operator=(const SessionCryptoContext&) = delete;
+  + static SessionCryptoContext create(SessionId id, BytesView tx_key, BytesView rx_key);
+  + bool valid() const noexcept
+  + const SessionId& session_id() const noexcept
+  + const PacketTxKey& packet_tx_key() const noexcept
+  + const PacketRxKey& packet_rx_key() const noexcept
+  - SessionId session_id_
+  - PacketTxKey tx_key_
+  - PacketRxKey rx_key_
+}
+class "smo::SessionId\ncore/session/session_id.hpp:20" as cf94834bd73491867 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/session/session_id.hpp#L20]] {
+  + static constexpr size_t kSize = 16;
+  + std::array<uint8_t, kSize> bytes
+  + bool operator==(const SessionId& other) const noexcept = default;
+  + bool operator!=(const SessionId& other) const noexcept = default;
+  + bool is_zero() const noexcept;
+  + Bytes to_bytes() const;
+  + static Result<SessionId> from_bytes(BytesView data);
+  + std::string to_hex() const;
+  + static Result<SessionId> derive(BytesView seed, const HashImpl& hash);
+}
+class "smo::ReplayWindow\ncore/session/session_security.hpp:19" as ceae8c6a740189ee9 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/session/session_security.hpp#L19]] {
+  + static constexpr uint64_t kWindowBits = 64;
+  + bool is_acceptable(uint64_t sequence) const noexcept;
+  + bool commit(uint64_t sequence) noexcept;
+  + uint64_t highest() const noexcept
+  + uint64_t bitmap() const noexcept
+  + void restore(uint64_t highest, uint64_t bitmap) noexcept
+  + void reset() noexcept;
+  - uint64_t highest_
+  - uint64_t bitmap_
+}
+class "smo::SessionSecurityState\ncore/session/session_security.hpp:57" as ca65f67ccc3f5e566 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/session/session_security.hpp#L57]] {
+  + SessionId session_id
+  + uint64_t epoch
+  + uint64_t tx_sequence
+  + uint64_t rx_epoch
+  + ReplayWindow rx_window
+  + void rekey() noexcept;
+}
+@enduml

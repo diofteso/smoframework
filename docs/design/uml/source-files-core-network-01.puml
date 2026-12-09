@@ -1,0 +1,76 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/network / source paths 1-18
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "core/network/bootstrap/peer_cache.hpp\nproject" as n229ffccba8e4e [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/bootstrap/peer_cache.hpp]]
+component "core/network/bootstrap/seed_resolver.hpp\nproject" as n2a6132e1f8fca [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/bootstrap/seed_resolver.hpp]]
+component "core/network/connection_manager.cpp\nproject" as n9cf43ece63330 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/connection_manager.cpp]]
+component "core/network/connection_manager.hpp\nproject" as n0e78b6daf655e [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/connection_manager.hpp]]
+component "core/network/dns.cpp\nproject" as n8384c47519d06 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/dns.cpp]]
+component "core/network/dns.hpp\nproject" as n388c2d1332ac8 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/dns.hpp]]
+component "core/network/ice/ice_candidate.cpp\nproject" as n99d08cb5f0cc6 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/ice/ice_candidate.cpp]]
+component "core/network/ice/ice_candidate.hpp\nproject" as ne11f2c3a4440b [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/ice/ice_candidate.hpp]]
+component "core/network/interface.cpp\nproject" as n09634728fb06b [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/interface.cpp]]
+component "core/network/interface.hpp\nproject" as n08870bbc876f8 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/interface.hpp]]
+component "core/network/listener_bindings.cpp\nproject" as n98ae8d116e3fe [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/listener_bindings.cpp]]
+component "core/network/listener_bindings.hpp\nproject" as n6b3575390d4a0 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/listener_bindings.hpp]]
+component "core/network/nat_detect.cpp\nproject" as n03e90b77f6511 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/nat_detect.cpp]]
+component "core/network/nat_detect.hpp\nproject" as nf6d70ecdb6cb6 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/nat_detect.hpp]]
+component "core/network/packet_dispatcher.cpp\nproject" as n2b9d6b9d1030e [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/packet_dispatcher.cpp]]
+component "core/network/packet_dispatcher.hpp\nproject" as n3fe3b960d2a30 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/packet_dispatcher.hpp]]
+component "core/network/port_check.cpp\nproject" as nff83dd817b2d3 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/port_check.cpp]]
+component "core/network/port_check.hpp\nproject" as n4c98ed8afdccd [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/port_check.hpp]]
+package "core / other files" as n829a60803dc88 #F1F3F7
+package "core/runtime / other files" as n21736609ff6de #F1F3F7
+package "core/errors / other files" as n843876b1829a9 #F1F3F7
+package "core/transport / other files" as nd335feea04fbe #F1F3F7
+package "core/network / other files" as n3b842c0fb8b57 #F1F3F7
+package "core/bootstrap / other files" as n8083b28bcdc47 #F1F3F7
+package "core/discovery / other files" as n2dcabe3ab938f #F1F3F7
+package "protocol/packet / other files" as n2628e8ea859d6 #F1F3F7
+package "core/session / other files" as ne5a02060d2423 #F1F3F7
+package "transport / other files" as nef7af2c7921af #F1F3F7
+package "core/fsm / other files" as n7d171d7681807 #F1F3F7
+n03e90b77f6511 ..> nf6d70ecdb6cb6 : include
+n09634728fb06b ..> n08870bbc876f8 : include
+n0e78b6daf655e ..> n829a60803dc88 : include
+n0e78b6daf655e ..> n843876b1829a9 : include
+n0e78b6daf655e ..> nd335feea04fbe : include
+n229ffccba8e4e ..> n829a60803dc88 : include
+n2a6132e1f8fca ..> n829a60803dc88 : include
+n2b9d6b9d1030e ..> n2628e8ea859d6 : include
+n2b9d6b9d1030e ..> n2dcabe3ab938f : include
+n2b9d6b9d1030e ..> n3fe3b960d2a30 : include
+n2b9d6b9d1030e ..> nd335feea04fbe : include
+n2b9d6b9d1030e ..> ne5a02060d2423 : include
+n3fe3b960d2a30 ..> n2628e8ea859d6 : include
+n3fe3b960d2a30 ..> n7d171d7681807 : include
+n3fe3b960d2a30 ..> n829a60803dc88 : include
+n3fe3b960d2a30 ..> n843876b1829a9 : include
+n3fe3b960d2a30 ..> nd335feea04fbe : include
+n3fe3b960d2a30 ..> ne5a02060d2423 : include
+n3fe3b960d2a30 ..> nef7af2c7921af : include
+n6b3575390d4a0 ..> nd335feea04fbe : include
+n8384c47519d06 ..> n388c2d1332ac8 : include
+n98ae8d116e3fe ..> n6b3575390d4a0 : include
+n99d08cb5f0cc6 ..> n3b842c0fb8b57 : include
+n99d08cb5f0cc6 ..> n8083b28bcdc47 : include
+n99d08cb5f0cc6 ..> nd335feea04fbe : include
+n99d08cb5f0cc6 ..> ne11f2c3a4440b : include
+n9cf43ece63330 ..> n0e78b6daf655e : include
+n9cf43ece63330 ..> n21736609ff6de : include
+ne11f2c3a4440b ..> n829a60803dc88 : include
+ne11f2c3a4440b ..> n843876b1829a9 : include
+ne11f2c3a4440b ..> nd335feea04fbe : include
+nff83dd817b2d3 ..> n4c98ed8afdccd : include
+@enduml

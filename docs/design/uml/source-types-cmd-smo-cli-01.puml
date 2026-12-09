@@ -1,0 +1,162 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title cmd/smo-cli / C++ type declarations 1-6
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::CLIApplication::Impl\ncmd/smo-cli/cli_application.cpp:50" as c98abb75b932aef8c <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/cmd/smo-cli/cli_application.cpp#L50]] {
+  + CLIContextManager context_;
+  + std::unique_ptr<IntentParser> parser_;
+  + bool running_ = true;
+  + bool interactive_ = false;
+  + static constexpr const char* kCommands_[] =
+  + Impl()
+  + static int current_process_id()
+  + Result<void> init(const std::string& data_dir)
+  + Result<int> run_repl()
+  + Result<int> run_command(const std::vector<std::string>& args)
+  - Result<int> execute_intent(const Intent& intent)
+  - Result<int> handle_help(const Intent& intent)
+  - bool wants_help(const Intent& intent) const
+  - std::string command_help(const std::string& cmd) const
+  - Result<int> handle_select(const Intent& intent)
+  - Result<int> handle_exec(const Intent& intent)
+  - Result<int> handle_transfer(const Intent& intent)
+  - Result<int> handle_filesystem(const Intent& intent)
+  - Result<int> handle_process(const Intent& intent)
+  - Result<int> handle_deploy(const Intent& intent)
+  - Result<int> handle_undeploy(const Intent& intent)
+  - Result<int> handle_status(const Intent& intent)
+  - Result<int> handle_policy(const Intent& intent)
+  - Result<int> handle_control(const Intent& intent)
+  - Result<int> handle_context(const Intent& intent)
+  - Result<int> handle_mesh(const Intent& intent)
+  - static const smo::CryptoProvider* get_crypto(smo::CryptoSuiteID sid)
+  - static std::string find_smo_admin()
+  - Result<int> handle_genesis(const Intent& intent)
+  - Result<int> handle_governance(const Intent& intent)
+  - Result<int> handle_recovery(const Intent& intent)
+  - Result<int> handle_recovery_split(const Intent& intent)
+  - Result<int> handle_recovery_combine(const Intent& intent)
+  - Result<int> handle_connect(const Intent& intent)
+  - Result<int> handle_disconnect(const Intent&)
+  - Result<int> handle_discover(const Intent& intent)
+  - Result<int> handle_export(const Intent& intent)
+  - Result<int> handle_session(const Intent& intent)
+  - Result<int> handle_history(const Intent& intent)
+  - Result<int> handle_trace(const Intent& intent)
+  - Result<int> handle_trust(const Intent& intent)
+  - Result<int> handle_local_filesystem(const Intent& intent)
+  - struct LocalProcStat
+  - static bool read_proc_stat(long pid, LocalProcStat& out)
+  - static uid_t proc_uid(long pid)
+  - static std::string uid_to_name(uid_t uid)
+  - static std::vector<long> numeric_proc_pids()
+  - Result<int> handle_local_process(const Intent& intent)
+  - Result<int> handle_local_process(const Intent&)
+  - static std::pair<std::string, std::unordered_map<std::string, std::string>> map_cli_to_contract(const Intent& intent)
+}
+class "smo::CLIApplication::Impl::LocalProcStat\ncmd/smo-cli/cli_application.cpp:2926" as cc72c9b1e2a68778b <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/cmd/smo-cli/cli_application.cpp#L2926]] {
+  + long pid = 0;
+  + long ppid = 0;
+  + char state = '?';
+  + std::string command;
+  + unsigned long long utime = 0;
+  + unsigned long long stime = 0;
+  + long rss_pages = 0;
+}
+class "smo::CLIApplication::Impl::TopEntry\ncmd/smo-cli/cli_application.cpp:3061" as c06b5a12411f97225 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/cmd/smo-cli/cli_application.cpp#L3061]] {
+  + long pid = 0;
+  + long ppid = 0;
+  + char state = '?';
+  + std::string command;
+  + unsigned long long ticks = 0;
+}
+class "smo::CLIApplication\ncmd/smo-cli/cli_application.hpp:10" as ce5bd113cce24d231 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/cmd/smo-cli/cli_application.hpp#L10]] {
+  + CLIApplication();
+  + ~CLIApplication();
+  + Result<int> run(int argc, char* argv[]);
+  + Result<void> initialize(const std::string& data_dir = "~/.smo");
+  - class Impl;
+  - std::unique_ptr<Impl> impl_;
+}
+class "smo::CLIContextManager::Impl\ncmd/smo-cli/cli_context.cpp:231" as cd9da4862af1c7add <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/cmd/smo-cli/cli_context.cpp#L231]] {
+  + std::string current_mesh_;
+  + SelectionContext selection_;
+  + bool has_selection_ = false;
+  + std::unordered_map<std::string, SelectionContext> saved_selections_;
+  + ExecutionContext execution_;
+  + std::optional<SessionContext> session_;
+  + std::string prompt_template_ = "
+  + std::vector<std::string> history_;
+  + size_t history_index_ = 0;
+  + std::string last_command_;
+  + std::vector<std::string> context_stack_;
+  + std::unordered_map<std::string, ExecutionContext> saved_execution_contexts_;
+  + std::string data_dir_;
+  + std::string node_name_;
+  + int port_ = 5454;
+  + Impl()
+  + void save_context()
+  + void load_context()
+  + Result<void> set_mesh(const std::string& mesh_name)
+  + Result<std::string> get_current_mesh() const
+  + Result<void> set_selection(const SelectionContext& ctx)
+  + Result<void> clear_selection()
+  + Result<SelectionContext> get_selection() const
+  + Result<void> save_selection(const std::string& name)
+  + Result<void> load_selection(const std::string& name)
+  + void clear_saved_selections()
+  + Result<void> set_execution_context(const ExecutionContext& ctx)
+  + Result<ExecutionContext> get_execution_context() const
+  + void set_control_level(ControlLevel level)
+  + ControlLevel get_control_level() const
+  + void set_scope(ExecutionScope scope)
+  + ExecutionScope get_scope() const
+  + void set_timeout(int ms)
+  + int get_timeout() const
+  + void set_retry(int count)
+  + int get_retry() const
+  + void set_dry_run(bool dry)
+  + bool get_dry_run() const
+  + Result<void> connect(const std::string& node_address)
+  + Result<void> disconnect()
+  + bool is_connected() const
+  + std::string get_connected_node() const
+  + void push_context()
+  + Result<void> pop_context()
+  + std::string get_prompt() const
+  + bool has_selection() const
+  + void add_history(const std::string& command)
+  + const std::vector<std::string>& get_history() const
+  + void set_port(int port)
+  + std::optional<int> get_port() const
+  + void set_data_dir(const std::string& dir)
+  + std::string get_data_dir() const
+  + void set_node_name(const std::string& name)
+  + std::string get_node_name() const
+}
+class "smo::SelectionContext\ncmd/smo-cli/cli_context.hpp:22" as c26d3e1fd808e6c99 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/cmd/smo-cli/cli_context.hpp#L22]] {
+  + std::vector<std::string> node_names;
+  + std::vector<std::string> node_ids;
+  + std::vector<std::string> roles;
+  + std::vector<std::string> tags;
+  + std::string where_expression;
+  + std::string mesh_name;
+  + std::string os_filter;
+  + std::string arch_filter;
+  + std::string version_filter;
+  + std::optional<float> trust_min;
+  + std::optional<float> trust_max;
+  + std::string saved_name;
+  + bool is_active = false;
+}
+@enduml

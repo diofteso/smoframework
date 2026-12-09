@@ -1,0 +1,76 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/runtime / source paths 73-90
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "core/runtime/services/file_service.hpp\nproject" as n81dbbf6aa6317 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/services/file_service.hpp]]
+component "core/runtime/services/history_service.hpp\nproject" as n8e133ad603558 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/services/history_service.hpp]]
+component "core/runtime/services/identity_service.hpp\nproject" as n00ba3d4d361d4 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/services/identity_service.hpp]]
+component "core/runtime/services/logger_service.hpp\nproject" as n9dc2f6c8db9d6 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/services/logger_service.hpp]]
+component "core/runtime/services/metrics_service.hpp\nproject" as n22f81e2689d09 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/services/metrics_service.hpp]]
+component "core/runtime/services/network_service.hpp\nproject" as n03d956182a90e [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/services/network_service.hpp]]
+component "core/runtime/services/random_service.hpp\nproject" as n931852c8c30f9 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/services/random_service.hpp]]
+component "core/runtime/services/scheduler_service.hpp\nproject" as n16e4d7cfa439b [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/services/scheduler_service.hpp]]
+component "core/runtime/services/storage_service.hpp\nproject" as nc9853ba80e21b [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/services/storage_service.hpp]]
+component "core/runtime/services/transport_service.hpp\nproject" as ne824aa1144219 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/services/transport_service.hpp]]
+component "core/runtime/services/vault_service.hpp\nproject" as n4c6814feb2e54 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/services/vault_service.hpp]]
+component "core/runtime/session_manager_service.cpp\nproject" as n50ec9a0cbca41 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/session_manager_service.cpp]]
+component "core/runtime/session_manager_service.hpp\nproject" as n9cbee1694ba8c [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/session_manager_service.hpp]]
+component "core/runtime/span.hpp\nproject" as n70e9472137778 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/span.hpp]]
+component "core/runtime/structured_logger.cpp\nproject" as n3f5bb2f5a2467 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/structured_logger.cpp]]
+component "core/runtime/structured_logger.hpp\nproject" as n97fa26bb5de84 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/structured_logger.hpp]]
+component "core/runtime/sync_delta_service.cpp\nproject" as n325d0018eb692 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/sync_delta_service.cpp]]
+component "core/runtime/sync_delta_service.hpp\nproject" as n386494f9e3110 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/sync_delta_service.hpp]]
+package "core / other files" as n829a60803dc88 #F1F3F7
+package "core/errors / other files" as n843876b1829a9 #F1F3F7
+package "core/session / other files" as ne5a02060d2423 #F1F3F7
+package "storage/policy_store / other files" as n5ba31cf07b170 #F1F3F7
+package "core/storage / other files" as n890311443cb25 #F1F3F7
+package "core/network / other files" as n3b842c0fb8b57 #F1F3F7
+package "core/discovery / other files" as n2dcabe3ab938f #F1F3F7
+package "core/recovery / other files" as nbc12491657577 #F1F3F7
+n00ba3d4d361d4 ..> n829a60803dc88 : include
+n00ba3d4d361d4 ..> n843876b1829a9 : include
+n03d956182a90e ..> n829a60803dc88 : include
+n03d956182a90e ..> n843876b1829a9 : include
+n16e4d7cfa439b ..> n829a60803dc88 : include
+n16e4d7cfa439b ..> n843876b1829a9 : include
+n22f81e2689d09 ..> n829a60803dc88 : include
+n22f81e2689d09 ..> n843876b1829a9 : include
+n325d0018eb692 ..> n386494f9e3110 : include
+n325d0018eb692 ..> n5ba31cf07b170 : include
+n325d0018eb692 ..> n890311443cb25 : include
+n325d0018eb692 ..> n97fa26bb5de84 : include
+n386494f9e3110 ..> n2dcabe3ab938f : include
+n386494f9e3110 ..> n3b842c0fb8b57 : include
+n386494f9e3110 ..> n5ba31cf07b170 : include
+n386494f9e3110 ..> n843876b1829a9 : include
+n386494f9e3110 ..> n890311443cb25 : include
+n386494f9e3110 ..> nbc12491657577 : include
+n3f5bb2f5a2467 ..> n97fa26bb5de84 : include
+n4c6814feb2e54 ..> n829a60803dc88 : include
+n4c6814feb2e54 ..> n843876b1829a9 : include
+n50ec9a0cbca41 ..> n9cbee1694ba8c : include
+n81dbbf6aa6317 ..> n829a60803dc88 : include
+n81dbbf6aa6317 ..> n843876b1829a9 : include
+n8e133ad603558 ..> n829a60803dc88 : include
+n8e133ad603558 ..> n843876b1829a9 : include
+n931852c8c30f9 ..> n829a60803dc88 : include
+n9cbee1694ba8c ..> n843876b1829a9 : include
+n9cbee1694ba8c ..> ne5a02060d2423 : include
+n9dc2f6c8db9d6 ..> n829a60803dc88 : include
+n9dc2f6c8db9d6 ..> n843876b1829a9 : include
+nc9853ba80e21b ..> n829a60803dc88 : include
+nc9853ba80e21b ..> n843876b1829a9 : include
+ne824aa1144219 ..> n829a60803dc88 : include
+ne824aa1144219 ..> n843876b1829a9 : include
+@enduml

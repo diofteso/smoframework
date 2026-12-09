@@ -1,0 +1,36 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title runtime/workerpool / C++ type declarations 1-2
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::WorkerPool\nruntime/workerpool/workerpool.hpp:16" as c9a962ad4fc633ec5 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/runtime/workerpool/workerpool.hpp#L16]] {
+  + using Task = std::function<Result<void>()>;
+  + explicit WorkerPool(uint32_t num_workers = 4);
+  + ~WorkerPool();
+  + Result<void> submit(const std::string& task_id, Task task);
+  + void wait_all();
+  + uint32_t worker_count() const
+  + size_t queue_size() const;
+  - struct QueuedTask
+  - uint32_t num_workers_;
+  - std::vector<std::thread> workers_;
+  - std::queue<QueuedTask> task_queue_;
+  - mutable std::mutex queue_mutex_;
+  - std::condition_variable cv_;
+  - std::atomic<bool> running_
+  - std::atomic<size_t> active_tasks_
+}
+class "smo::WorkerPool::QueuedTask\nruntime/workerpool/workerpool.hpp:30" as c13843a0ff093e6df <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/runtime/workerpool/workerpool.hpp#L30]] {
+  + std::string task_id;
+  + Task task;
+}
+@enduml

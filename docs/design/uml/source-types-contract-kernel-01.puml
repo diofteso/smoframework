@@ -1,0 +1,63 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title contract/kernel / C++ type declarations 1-6
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::KernelPingContract\ncontract/kernel/kernel_contracts.hpp:9" as cc86c061069000dfa <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/contract/kernel/kernel_contracts.hpp#L9]] {
+  + ContractID id() const override;
+  + ContractCategory category() const override
+  + ContractABI abi() const override;
+  + Result<ExecutionResult> execute(const std::string& dag_json, const ExecutionContext& ctx) override;
+}
+class "base: Contract" as cc86c061069000dfab0 <<unresolved expression>> #F1F3F7
+cc86c061069000dfa --|> cc86c061069000dfab0
+class "smo::KernelWhoamiContract\ncontract/kernel/kernel_contracts.hpp:18" as cd3319d578dcd08de <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/contract/kernel/kernel_contracts.hpp#L18]] {
+  + ContractID id() const override;
+  + ContractCategory category() const override
+  + ContractABI abi() const override;
+  + Result<ExecutionResult> execute(const std::string& dag_json, const ExecutionContext& ctx) override;
+}
+class "base: Contract" as cd3319d578dcd08deb0 <<unresolved expression>> #F1F3F7
+cd3319d578dcd08de --|> cd3319d578dcd08deb0
+class "smo::KernelSessionOpenContract\ncontract/kernel/kernel_contracts.hpp:27" as cd3b00826b583a279 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/contract/kernel/kernel_contracts.hpp#L27]] {
+  + ContractID id() const override;
+  + ContractCategory category() const override
+  + ContractABI abi() const override;
+  + Result<ExecutionResult> execute(const std::string& dag_json, const ExecutionContext& ctx) override;
+}
+class "base: Contract" as cd3b00826b583a279b0 <<unresolved expression>> #F1F3F7
+cd3b00826b583a279 --|> cd3b00826b583a279b0
+class "smo::KernelSessionCloseContract\ncontract/kernel/kernel_contracts.hpp:36" as c43b78ff4d5cb8597 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/contract/kernel/kernel_contracts.hpp#L36]] {
+  + ContractID id() const override;
+  + ContractCategory category() const override
+  + ContractABI abi() const override;
+  + Result<ExecutionResult> execute(const std::string& dag_json, const ExecutionContext& ctx) override;
+}
+class "base: Contract" as c43b78ff4d5cb8597b0 <<unresolved expression>> #F1F3F7
+c43b78ff4d5cb8597 --|> c43b78ff4d5cb8597b0
+class "smo::KernelDiscoverContract\ncontract/kernel/kernel_contracts.hpp:45" as c7bc7695ce2d98765 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/contract/kernel/kernel_contracts.hpp#L45]] {
+  + ContractID id() const override;
+  + ContractCategory category() const override
+  + ContractABI abi() const override;
+  + Result<ExecutionResult> execute(const std::string& dag_json, const ExecutionContext& ctx) override;
+}
+class "base: Contract" as c7bc7695ce2d98765b0 <<unresolved expression>> #F1F3F7
+c7bc7695ce2d98765 --|> c7bc7695ce2d98765b0
+class "smo::KernelNodeInfoContract\ncontract/kernel/kernel_contracts.hpp:54" as c10b9ebe5431fd045 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/contract/kernel/kernel_contracts.hpp#L54]] {
+  + ContractID id() const override;
+  + ContractCategory category() const override
+  + ContractABI abi() const override;
+  + Result<ExecutionResult> execute(const std::string& dag_json, const ExecutionContext& ctx) override;
+}
+class "base: Contract" as c10b9ebe5431fd045b0 <<unresolved expression>> #F1F3F7
+c10b9ebe5431fd045 --|> c10b9ebe5431fd045b0
+@enduml

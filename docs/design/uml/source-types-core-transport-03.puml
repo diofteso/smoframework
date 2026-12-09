@@ -1,0 +1,35 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/transport / C++ type declarations 13-15
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::TransportListener\ncore/transport/transport.hpp:107" as c9276d3c24a6a36d7 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/transport/transport.hpp#L107]] {
+  + virtual ~TransportListener() = default;
+  + virtual Result<SessionPtr> accept() = 0;
+  + virtual Result<void> close() = 0;
+  + virtual Endpoint local_endpoint() const = 0;
+}
+class "smo::Transport\ncore/transport/transport.hpp:125" as c7ad680125f0cd2c9 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/transport/transport.hpp#L125]] {
+  + virtual ~Transport() = default;
+  + virtual std::string_view name() const = 0;
+  + virtual Result<ListenerPtr> listen(const Endpoint& ep) = 0;
+  + virtual Result<SessionPtr> connect(const Endpoint& ep) = 0;
+  + virtual Result<SessionPtr> connect(const Endpoint& ep, ConnectionType conn_type)
+}
+class "smo::TransportRegistry\ncore/transport/transport.hpp:144" as c3fee97dfcc253cf8 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/transport/transport.hpp#L144]] {
+  + void register_transport(TransportPtr transport, std::string scheme);
+  + Transport* get(std::string_view scheme) const;
+  + Result<SessionPtr> connect(const Endpoint& ep);
+  + static TransportRegistry& instance();
+  - std::unordered_map<std::string, TransportPtr, std::hash<std::string>, std::equal_to<>> transports_;
+}
+@enduml

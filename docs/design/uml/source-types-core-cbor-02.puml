@@ -1,0 +1,27 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/cbor / C++ type declarations 7-8
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::cbor::SchemaRegistry::FieldSchema\ncore/cbor/context_value.hpp:159" as cb13484732831a5a4 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/cbor/context_value.hpp#L159]] {
+  + std::string name;
+  + ContextValue::Type type;
+  + bool required
+  + std::string description;
+}
+class "smo::cbor::SchemaRegistry::Schema\ncore/cbor/context_value.hpp:167" as c4498bcd5ffd6246e <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/cbor/context_value.hpp#L167]] {
+  + std::string name;
+  + std::string version;
+  + std::vector<FieldSchema> fields;
+  + std::map<std::string, Schema> nested_schemas;
+}
+@enduml

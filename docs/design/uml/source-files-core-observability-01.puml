@@ -1,0 +1,37 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/observability / source paths 1-6
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "core/observability/http_server.cpp\nproject" as nd6b944e1b432a [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/observability/http_server.cpp]]
+component "core/observability/http_server.hpp\nproject" as n449624ae4c1c9 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/observability/http_server.hpp]]
+component "core/observability/metrics_server.cpp\nproject" as n64a803d3abc5c [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/observability/metrics_server.cpp]]
+component "core/observability/metrics_server.hpp\nproject" as nfc3c02c9be3e5 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/observability/metrics_server.hpp]]
+component "core/observability/otlp_exporter.cpp\nproject" as n2375aefe1e01b [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/observability/otlp_exporter.cpp]]
+component "core/observability/otlp_exporter.hpp\nproject" as n8057e4f6b5430 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/observability/otlp_exporter.hpp]]
+package "core/errors / other files" as n843876b1829a9 #F1F3F7
+package "core / other files" as n829a60803dc88 #F1F3F7
+package "core/runtime / other files" as n21736609ff6de #F1F3F7
+n2375aefe1e01b ..> n21736609ff6de : include
+n2375aefe1e01b ..> n8057e4f6b5430 : include
+n2375aefe1e01b ..> n843876b1829a9 : include
+n449624ae4c1c9 ..> n829a60803dc88 : include
+n449624ae4c1c9 ..> n843876b1829a9 : include
+n64a803d3abc5c ..> n843876b1829a9 : include
+n64a803d3abc5c ..> nfc3c02c9be3e5 : include
+n8057e4f6b5430 ..> n21736609ff6de : include
+n8057e4f6b5430 ..> n843876b1829a9 : include
+nd6b944e1b432a ..> n449624ae4c1c9 : include
+nd6b944e1b432a ..> n843876b1829a9 : include
+nfc3c02c9be3e5 ..> n21736609ff6de : include
+nfc3c02c9be3e5 ..> n449624ae4c1c9 : include
+@enduml

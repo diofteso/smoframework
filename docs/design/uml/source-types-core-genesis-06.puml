@@ -1,0 +1,54 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/genesis / C++ type declarations 31-32
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::genesis::RootSession\ncore/genesis/root_session.hpp:150" as c6259ea04fcb91947 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/genesis/root_session.hpp#L150]] {
+  + std::string session_id;
+  + std::string root_node_id;
+  + std::string root_public_key;
+  + std::unique_ptr<crypto::SignerContext> signer;
+  + SessionPolicy policy;
+  + AuditSink audit_sink;
+  + RootSession() = default;
+  + ~RootSession()
+  + RootSession(RootSession&& other) noexcept : session_id(std::move(other.session_id)), state_(other.state_), root_node_id(std::move(other.root_node_id)), root_public_key(std::move(other.root_public_key)), signer(std::move(other.signer)), policy(std::move(other.policy)), audit_sink(std::move(other.audit_sink)), created_at_(other.created_at_), expires_at_(other.expires_at_), consumed_at_(other.consumed_at_), audit_counter_(other.audit_counter_)
+  + RootSession& operator=(RootSession&& other) noexcept
+  + RootSession(const RootSession&) = delete;
+  + RootSession& operator=(const RootSession&) = delete;
+  + RootSessionState state() const
+  + uint64_t created_at() const
+  + uint64_t expires_at() const
+  + uint64_t consumed_at() const
+  + bool is_valid(uint64_t now_ns) const
+  + void activate(const std::string& sid, const std::string& node_id, const std::string& pubkey, std::unique_ptr<crypto::SignerContext> ctx, SessionPolicy pol, AuditSink sink, uint64_t now_ns, uint64_t ttl_ns);
+  + Result<RootResult> execute(const RootRequest& req, RngRef& rng, uint64_t now_ns);
+  + void destroy();
+  + Result<void> consume(uint64_t now_ns);
+  + Result<Bytes> serialize() const;
+  + static Result<RootSession> deserialize(BytesView data);
+  - RootSessionState state_ = RootSessionState::Inactive;
+  - uint64_t created_at_ = 0;
+  - uint64_t expires_at_ = 0;
+  - uint64_t consumed_at_ = 0;
+  - uint64_t audit_counter_ = 1;
+  - uint64_t next_audit_id()
+  - void emit(const AuditEvent& ev);
+}
+class "smo::genesis::RootSessionManager\ncore/genesis/root_session.hpp:242" as c0ec551f735a66018 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/genesis/root_session.hpp#L242]] {
+  + RootSession session;
+  + uint64_t ttl_ns = std::chrono::hours(24).count() * 1'000'000'000ULL;
+  + Result<std::string> start_session(const std::string& root_node_id, const std::string& root_public_key, std::unique_ptr<crypto::SignerContext> signer, SessionPolicy policy, AuditSink audit_sink, uint64_t now_ns);
+  + Result<void> validate_session(const std::string& session_id, uint64_t now_ns);
+  + Result<void> expire_session(uint64_t now_ns);
+}
+@enduml

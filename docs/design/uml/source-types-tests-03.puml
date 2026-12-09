@@ -1,0 +1,54 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title tests / C++ type declarations 13-18
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::runtime::MockDispatcher\ntests/unit/core/runtime/test_next_actions.cpp:17" as c125ac23b98d2dfac <<class / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/runtime/test_next_actions.cpp#L17]] {
+  + Result<ContractResult> execute(const std::string& contract_id, const ContractInput& input, const RuntimeContext& ctx) override
+}
+class "base: Dispatcher" as c125ac23b98d2dfacb0 <<unresolved expression>> #F1F3F7
+c125ac23b98d2dfac --|> c125ac23b98d2dfacb0
+class "smo::runtime::MockAuditService\ntests/unit/core/runtime/test_next_actions.cpp:33" as c6812ec6f0328b103 <<class / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/runtime/test_next_actions.cpp#L33]] {
+  + std::vector<AuditEvent> events;
+  + void emit(const AuditEvent& event) override
+}
+class "base: AuditService" as c6812ec6f0328b103b0 <<unresolved expression>> #F1F3F7
+c6812ec6f0328b103 --|> c6812ec6f0328b103b0
+class "(anonymous@30)::Outcome\ntests/unit/core/runtime/test_node_runtime_lifecycle.cpp:32" as cb3207bf5d8899a26 <<enum / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/runtime/test_node_runtime_lifecycle.cpp#L32]] {
+  + Pass
+  + Fail
+  + Unavailable
+}
+class "(anonymous@30)::TempDirectory\ntests/unit/core/runtime/test_node_runtime_lifecycle.cpp:85" as ce7517d5f652e5dfd <<class / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/runtime/test_node_runtime_lifecycle.cpp#L85]] {
+  + TempDirectory()
+  + ~TempDirectory()
+  + TempDirectory(const TempDirectory&) = delete;
+  + TempDirectory& operator=(const TempDirectory&) = delete;
+  + const std::string& path() const
+  + bool has_session_store() const
+  - std::string path_;
+}
+class "(anonymous@30)::Socket\ntests/unit/core/runtime/test_node_runtime_lifecycle.cpp:115" as c98cd8724bba0dc21 <<class / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/runtime/test_node_runtime_lifecycle.cpp#L115]] {
+  + explicit Socket(int type) : fd_(::socket(AF_INET, type, 0))
+  + ~Socket()
+  + Socket(const Socket&) = delete;
+  + Socket& operator=(const Socket&) = delete;
+  + Socket(Socket&& other) noexcept : fd_(std::exchange(other.fd_, -1))
+  + Socket& operator=(Socket&&) = delete;
+  + int fd() const
+  - int fd_;
+}
+class "(anonymous@30)::OccupiedTcpPort\ntests/unit/core/runtime/test_node_runtime_lifecycle.cpp:150" as c9544faae61bfc249 <<struct / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/runtime/test_node_runtime_lifecycle.cpp#L150]] {
+  + Socket socket;
+  + uint16_t port;
+}
+@enduml

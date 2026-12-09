@@ -1,0 +1,24 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title examples / C++ type declarations 1-1
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "(anonymous@16)::EchoContract\nexamples/runtime_embedding.cpp:47" as c8f98e0c59e1a0b4c <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/examples/runtime_embedding.cpp#L47]] {
+  + EchoContract(Telemetry& telemetry, uint64_t& calls) : NativeContract(make_metadata()), telemetry_(telemetry), calls_(calls)
+  + smo::Result<ContractResult> execute(const ContractInput& input, const RuntimeContext&) override
+  - static ContractMetadata make_metadata()
+  - Telemetry& telemetry_;
+  - uint64_t& calls_;
+}
+class "base: NativeContract" as c8f98e0c59e1a0b4cb0 <<unresolved expression>> #F1F3F7
+c8f98e0c59e1a0b4c --|> c8f98e0c59e1a0b4cb0
+@enduml

@@ -1,0 +1,23 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title providers/suite2_modern / source paths 1-2
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "providers/suite2_modern/suite2_modern_provider.cpp\nproject" as n0d52ef78de595 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/providers/suite2_modern/suite2_modern_provider.cpp]]
+component "providers/suite2_modern/suite2_modern_provider.hpp\nproject" as n58a674f058ef9 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/providers/suite2_modern/suite2_modern_provider.hpp]]
+package "core/crypto / other files" as n7bdbec3df43cd #F1F3F7
+package "providers/blake3_provider / other files" as nda678e75b16c4 #F1F3F7
+n0d52ef78de595 ..> n58a674f058ef9 : include
+n0d52ef78de595 ..> n7bdbec3df43cd : include
+n0d52ef78de595 ..> nda678e75b16c4 : include
+n58a674f058ef9 ..> n7bdbec3df43cd : include
+@enduml

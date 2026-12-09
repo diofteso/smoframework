@@ -1,0 +1,86 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/network / source paths 19-36
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "core/network/public_ip.cpp\nproject" as nf2eea0f0e79d1 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/public_ip.cpp]]
+component "core/network/public_ip.hpp\nproject" as nce682fad1a8f8 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/public_ip.hpp]]
+component "core/network/raw_protocol_handler.hpp\nproject" as n79a591f5a1b00 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/raw_protocol_handler.hpp]]
+component "core/network/relay/relay_service.cpp\nproject" as n18a9cabbe60d1 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/relay/relay_service.cpp]]
+component "core/network/relay/relay_service.hpp\nproject" as nbbe3ea5c3dc67 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/relay/relay_service.hpp]]
+component "core/network/stun/stun_client.cpp\nproject" as n49e255c9f9af1 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/stun/stun_client.cpp]]
+component "core/network/stun/stun_client.hpp\nproject" as n8ce986c64bb5e [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/stun/stun_client.hpp]]
+component "core/network/sync/anti_entropy.cpp\nproject" as n1cf0ce61e7a0d [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/sync/anti_entropy.cpp]]
+component "core/network/sync/anti_entropy.hpp\nproject" as n096391bb01880 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/sync/anti_entropy.hpp]]
+component "core/network/sync/membership_sync.cpp\nproject" as n14c1e182c5659 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/sync/membership_sync.cpp]]
+component "core/network/sync/membership_sync.hpp\nproject" as nc15ee83fc68f0 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/sync/membership_sync.hpp]]
+component "core/network/sync/merkle_tree.cpp\nproject" as n669cb1f4a76c4 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/sync/merkle_tree.cpp]]
+component "core/network/sync/merkle_tree.hpp\nproject" as n724c26dd3c418 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/sync/merkle_tree.hpp]]
+component "core/network/sync/sync_backend.cpp\nproject" as n53ff20f00be08 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/sync/sync_backend.cpp]]
+component "core/network/sync/sync_backend.hpp\nproject" as ncde6c1fc68c25 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/sync/sync_backend.hpp]]
+component "core/network/sync/sync_errors.hpp\nproject" as nc67f7b2294e56 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/sync/sync_errors.hpp]]
+component "core/network/sync/sync_service.cpp\nproject" as n8b85519dded60 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/sync/sync_service.cpp]]
+component "core/network/sync/sync_service.hpp\nproject" as n8077da7eb51e5 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/sync/sync_service.hpp]]
+package "core/discovery / other files" as n2dcabe3ab938f #F1F3F7
+package "core/mesh / other files" as n1d89559a41247 #F1F3F7
+package "core/authority / other files" as n9eb7ab59a592c #F1F3F7
+package "core/recovery / other files" as nbc12491657577 #F1F3F7
+package "core/join / other files" as naee42863b67b4 #F1F3F7
+package "core/transport / other files" as nd335feea04fbe #F1F3F7
+package "core/errors / other files" as n843876b1829a9 #F1F3F7
+package "core / other files" as n829a60803dc88 #F1F3F7
+package "core/runtime / other files" as n21736609ff6de #F1F3F7
+package "core/crypto / other files" as n7bdbec3df43cd #F1F3F7
+package "core/network / other files" as n3b842c0fb8b57 #F1F3F7
+n096391bb01880 ..> n21736609ff6de : include
+n096391bb01880 ..> n2dcabe3ab938f : include
+n096391bb01880 ..> n724c26dd3c418 : include
+n096391bb01880 ..> ncde6c1fc68c25 : include
+n14c1e182c5659 ..> nc15ee83fc68f0 : include
+n18a9cabbe60d1 ..> nbbe3ea5c3dc67 : include
+n1cf0ce61e7a0d ..> n096391bb01880 : include
+n1cf0ce61e7a0d ..> n21736609ff6de : include
+n1cf0ce61e7a0d ..> n2dcabe3ab938f : include
+n49e255c9f9af1 ..> n21736609ff6de : include
+n49e255c9f9af1 ..> n8ce986c64bb5e : include
+n53ff20f00be08 ..> nc67f7b2294e56 : include
+n53ff20f00be08 ..> ncde6c1fc68c25 : include
+n669cb1f4a76c4 ..> n724c26dd3c418 : include
+n669cb1f4a76c4 ..> n7bdbec3df43cd : include
+n669cb1f4a76c4 ..> nc67f7b2294e56 : include
+n724c26dd3c418 ..> n3b842c0fb8b57 : include
+n724c26dd3c418 ..> n829a60803dc88 : include
+n79a591f5a1b00 ..> n1d89559a41247 : include
+n79a591f5a1b00 ..> n2dcabe3ab938f : include
+n79a591f5a1b00 ..> n9eb7ab59a592c : include
+n79a591f5a1b00 ..> naee42863b67b4 : include
+n79a591f5a1b00 ..> nbc12491657577 : include
+n79a591f5a1b00 ..> nd335feea04fbe : include
+n8077da7eb51e5 ..> n829a60803dc88 : include
+n8077da7eb51e5 ..> n843876b1829a9 : include
+n8b85519dded60 ..> n2dcabe3ab938f : include
+n8b85519dded60 ..> n8077da7eb51e5 : include
+n8b85519dded60 ..> nbc12491657577 : include
+n8ce986c64bb5e ..> n829a60803dc88 : include
+n8ce986c64bb5e ..> n843876b1829a9 : include
+nbbe3ea5c3dc67 ..> n2dcabe3ab938f : include
+nbbe3ea5c3dc67 ..> n829a60803dc88 : include
+nbbe3ea5c3dc67 ..> n843876b1829a9 : include
+nbbe3ea5c3dc67 ..> nd335feea04fbe : include
+nc15ee83fc68f0 ..> n2dcabe3ab938f : include
+nc15ee83fc68f0 ..> n843876b1829a9 : include
+nc67f7b2294e56 ..> n843876b1829a9 : include
+ncde6c1fc68c25 ..> n724c26dd3c418 : include
+ncde6c1fc68c25 ..> n829a60803dc88 : include
+ncde6c1fc68c25 ..> nc67f7b2294e56 : include
+nf2eea0f0e79d1 ..> nce682fad1a8f8 : include
+@enduml

@@ -1,0 +1,78 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/errors / C++ type declarations 1-6
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::(anonymous@83)::ErrcCategory\ncore/errors/error.cpp:85" as c6585f678e87bc6e2 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/errors/error.cpp#L85]] {
+  + const char* name() const noexcept override
+  + std::string message(int ev) const override
+}
+class "base: std::error_category" as c6585f678e87bc6e2b0 <<unresolved expression>> #F1F3F7
+c6585f678e87bc6e2 --|> c6585f678e87bc6e2b0
+class "smo::Severity\ncore/errors/error.hpp:38" as cfaab3610279d55f8 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/errors/error.hpp#L38]] {
+  + Debug = 0
+  + Info = 1
+  + Warn = 2
+  + Error = 3
+  + Critical = 4
+  + Alert = 5
+}
+class "smo::RetryClass\ncore/errors/error.hpp:51" as c76bbf7c352374f83 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/errors/error.hpp#L51]] {
+  + NoRetry = 0
+  + RetrySafe = 1
+  + RetryBackoff = 2
+  + RetryNever = 3
+}
+class "smo::Recovery\ncore/errors/error.hpp:62" as c043ab2e2e5a95f96 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/errors/error.hpp#L62]] {
+  + None = 0
+  + RetryOperation = 1
+  + Reconnect = 2
+  + Reenroll = 3
+  + RestartFSM = 4
+  + RebootNode = 5
+  + GovernanceVote = 6
+  + ManualIntervention = 7
+}
+class "smo::ErrorCategory\ncore/errors/error.hpp:77" as c11a1c1280097d787 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/errors/error.hpp#L77]] {
+  + Crypto = 1
+  + Identity = 2
+  + Certificate = 3
+  + Transport = 4
+  + Discovery = 5
+  + Session = 6
+  + Protocol = 7
+  + Runtime = 8
+  + Governance = 9
+  + Storage = 10
+  + Internal = 11
+  + Compiler = 12
+  + Trust = 13
+  + Contract = 14
+  + Genesis = 15
+  + Recovery = 16
+  + Bootstrap = 17
+  + Sync = 18
+  + Federation = 19
+  + Serialization = 20
+}
+class "smo::ErrorCode\ncore/errors/error.hpp:106" as c8bc12f5dbd88bd40 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/errors/error.hpp#L106]] {
+  + ErrorCategory category : 8;
+  + uint32_t code : 10;
+  + Severity severity : 3;
+  + RetryClass retry : 2;
+  + Recovery recovery : 4;
+  + constexpr ErrorCode() noexcept : category(ErrorCategory::Internal), code(0), severity(Severity::Error), retry(RetryClass::NoRetry), recovery(Recovery::None)
+  + constexpr ErrorCode(ErrorCategory cat, uint16_t c, Severity sev, RetryClass r, Recovery rec) noexcept : category(cat), code(static_cast<uint16_t>(c & 0x3FF)), severity(sev), retry(r), recovery(rec)
+  + constexpr bool is_retryable() const noexcept
+  + constexpr bool is_fatal() const noexcept
+}
+@enduml

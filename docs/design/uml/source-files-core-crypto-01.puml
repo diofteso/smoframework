@@ -1,0 +1,58 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/crypto / source paths 1-18
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "core/crypto/aead/aes256_gcm_provider.cpp\nproject" as nf67b9e27a375f [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/aead/aes256_gcm_provider.cpp]]
+component "core/crypto/aead/aes256_gcm_provider.hpp\nproject" as n6ee01b1497778 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/aead/aes256_gcm_provider.hpp]]
+component "core/crypto/aead/xchacha20_provider.cpp\nproject" as nadcb50f526999 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/aead/xchacha20_provider.cpp]]
+component "core/crypto/aead/xchacha20_provider.hpp\nproject" as n775f054826aa5 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/aead/xchacha20_provider.hpp]]
+component "core/crypto/fwd.hpp\nproject" as ne5a801bf923bd [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/fwd.hpp]]
+component "core/crypto/hash/sha256.cpp\nproject" as n6640999172b29 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/hash/sha256.cpp]]
+component "core/crypto/hash/sha256.hpp\nproject" as n409d62873203b [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/hash/sha256.hpp]]
+component "core/crypto/hash_provider.cpp\nproject" as ndaebe9748d287 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/hash_provider.cpp]]
+component "core/crypto/hash_provider.hpp\nproject" as n1ee7c0b9b8320 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/hash_provider.hpp]]
+component "core/crypto/impl.hpp\nproject" as ne228db4aa8d53 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/impl.hpp]]
+component "core/crypto/kdf/argon2id.cpp\nproject" as n2a08287ccc207 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/kdf/argon2id.cpp]]
+component "core/crypto/kdf/argon2id.hpp\nproject" as n0e60bcbab0c8a [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/kdf/argon2id.hpp]]
+component "core/crypto/kdf/hkdf.cpp\nproject" as n23a4fc77f33f3 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/kdf/hkdf.cpp]]
+component "core/crypto/kdf/hkdf.hpp\nproject" as n31eb52ae7c3bd [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/kdf/hkdf.hpp]]
+component "core/crypto/kem/mlkem_provider.cpp\nproject" as n0ae424148376b [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/kem/mlkem_provider.cpp]]
+component "core/crypto/kem/mlkem_provider.hpp\nproject" as n8db5ddec33a23 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/kem/mlkem_provider.hpp]]
+component "core/crypto/kem/x25519_provider.cpp\nproject" as nd78eb1e8016f3 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/kem/x25519_provider.cpp]]
+component "core/crypto/kem/x25519_provider.hpp\nproject" as n4fe72ef6c00eb [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/kem/x25519_provider.hpp]]
+package "core / other files" as n829a60803dc88 #F1F3F7
+package "core/errors / other files" as n843876b1829a9 #F1F3F7
+package "core/crypto / other files" as n7bdbec3df43cd #F1F3F7
+n0ae424148376b ..> n8db5ddec33a23 : include
+n0e60bcbab0c8a ..> ne228db4aa8d53 : include
+n0e60bcbab0c8a ..> ne5a801bf923bd : include
+n1ee7c0b9b8320 ..> n829a60803dc88 : include
+n23a4fc77f33f3 ..> n31eb52ae7c3bd : include
+n23a4fc77f33f3 ..> n409d62873203b : include
+n2a08287ccc207 ..> n0e60bcbab0c8a : include
+n2a08287ccc207 ..> n7bdbec3df43cd : include
+n31eb52ae7c3bd ..> ne5a801bf923bd : include
+n409d62873203b ..> n1ee7c0b9b8320 : include
+n4fe72ef6c00eb ..> ne228db4aa8d53 : include
+n6640999172b29 ..> n409d62873203b : include
+n6ee01b1497778 ..> ne228db4aa8d53 : include
+n775f054826aa5 ..> ne228db4aa8d53 : include
+n8db5ddec33a23 ..> ne228db4aa8d53 : include
+nadcb50f526999 ..> n775f054826aa5 : include
+nd78eb1e8016f3 ..> n4fe72ef6c00eb : include
+ndaebe9748d287 ..> n1ee7c0b9b8320 : include
+ne228db4aa8d53 ..> n843876b1829a9 : include
+ne228db4aa8d53 ..> ne5a801bf923bd : include
+ne5a801bf923bd ..> n829a60803dc88 : include
+nf67b9e27a375f ..> n6ee01b1497778 : include
+@enduml

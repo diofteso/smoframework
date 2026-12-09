@@ -1,0 +1,62 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/trust / C++ type declarations 1-6
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::TrustLevel\ncore/trust/trust.hpp:42" as c390d47832ffc6717 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/trust/trust.hpp#L42]] {
+  + None = 0
+  + Low = 1
+  + Medium = 2
+  + High = 3
+  + Absolute = 4
+}
+class "smo::TrustComponents\ncore/trust/trust.hpp:56" as c4b11ed0a2e6fb91e <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/trust/trust.hpp#L56]] {
+  + double citizen
+  + double execution
+  + double witness
+  + double consistency
+}
+class "smo::TrustConfig\ncore/trust/trust.hpp:71" as c56e1c64e3ad9adac <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/trust/trust.hpp#L71]] {
+  + double weight_citizen
+  + double weight_execution
+  + double weight_witness
+  + double weight_consistency
+  + double decay_half_life_days
+  + double citizen_penalty_offline
+  + double requester_penalty_rejected
+  + double requester_penalty_no_authority
+}
+class "smo::TrustScore\ncore/trust/trust.hpp:86" as c084fe16d9df52e33 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/trust/trust.hpp#L86]] {
+  + NodeID node_id;
+  + TrustComponents components;
+  + double composite
+  + int64_t last_updated
+  + TrustLevel level() const noexcept;
+  + Bytes serialize() const;
+  + static Result<TrustScore> deserialize(BytesView data);
+}
+class "smo::Attestation\ncore/trust/trust.hpp:102" as c2e9d56190e358f3f <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/trust/trust.hpp#L102]] {
+  + NodeID witness_id;
+  + NodeID subject_id;
+  + double claimed_score
+  + int64_t timestamp
+  + Bytes signature;
+  + Bytes serialize() const;
+  + static Result<Attestation> deserialize(BytesView data);
+}
+class "smo::TrustAnchor\ncore/trust/trust.hpp:117" as cff2b6b7e9636c653 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/trust/trust.hpp#L117]] {
+  + NodeID node_id;
+  + Bytes public_key;
+  + int64_t added_at
+  + bool operator==(const TrustAnchor& o) const noexcept
+}
+@enduml

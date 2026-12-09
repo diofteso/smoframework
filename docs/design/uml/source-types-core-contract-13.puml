@@ -1,0 +1,50 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/contract / C++ type declarations 73-78
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::contract::native::WorkflowDefinition::WorkflowConfig\ncore/contract/native/workflow_contracts.hpp:53" as c25ace977e1a5b76c <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/workflow_contracts.hpp#L53]] {
+  + int32_t max_parallel = 4;
+  + int32_t timeout_ms = 3600000;
+  + bool rollback_on_failure = true;
+  + std::string on_success;
+  + std::string on_failure;
+}
+class "smo::contract::native::WorkflowDeployRequest\ncore/contract/native/workflow_contracts.hpp:63" as c9757f818a4126a66 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/workflow_contracts.hpp#L63]] {
+  + std::string workflow_id;
+  + std::string workflow_definition;
+  + std::unordered_map<std::string, std::string> parameters;
+  + bool dry_run = false;
+  + std::string target_mesh;
+}
+class "smo::contract::native::WorkflowDeployResponse\ncore/contract/native/workflow_contracts.hpp:72" as c248864c43ffc047c <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/workflow_contracts.hpp#L72]] {
+  + std::string workflow_instance_id;
+  + std::string trace_id;
+  + bool deployed = false;
+  + std::vector<std::string> step_ids;
+}
+class "smo::contract::native::WorkflowStartRequest\ncore/contract/native/workflow_contracts.hpp:80" as c182f2de866985f17 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/workflow_contracts.hpp#L80]] {
+  + std::string workflow_instance_id;
+  + std::unordered_map<std::string, std::string> parameters;
+  + bool async = true;
+}
+class "smo::contract::native::WorkflowStartResponse\ncore/contract/native/workflow_contracts.hpp:87" as cd2d4244dad9c93ab <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/workflow_contracts.hpp#L87]] {
+  + std::string execution_id;
+  + std::string trace_id;
+  + bool started = false;
+}
+class "smo::contract::native::WorkflowStopRequest\ncore/contract/native/workflow_contracts.hpp:94" as c7ee13a6e7fb918c6 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/workflow_contracts.hpp#L94]] {
+  + std::string workflow_instance_id;
+  + bool force = false;
+  + std::string reason;
+}
+@enduml

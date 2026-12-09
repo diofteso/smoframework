@@ -1,0 +1,107 @@
+@startuml sequence-governance
+title SMO current governance local CLI and contract invocation paths (667c5c0)
+autonumber
+hide footbox
+actor "CLI caller / remote node" as Caller
+participant "CLIApplication::handle_governance" as CLI
+database "mesh-local governance.state" as File
+participant "GovernanceContract" as Contract
+participant "runtime contract invoker" as Invoker
+participant "GovernanceEngine" as Engine
+participant "configured resolver / crypto provider" as Crypto
+participant "NextAction consumer / EventBus" as Events
+alt direct CLI governance command
+  Caller -> CLI : governance --propose / list / status branch
+  opt propose or list branch invokes load_engine()
+    CLI -> File : read bytes
+    opt file contains state
+      CLI -> Engine : load_all(bytes)
+    end
+  end
+  alt propose branch
+    CLI -> Engine : submit(proposal)
+    CLI -> Engine : serialize_all() via save_engine
+    CLI -> File : write serialized local state
+  else list branch
+    CLI -> Engine : pending()
+  else status branch
+    CLI -> CLI : print governance model summary
+  end
+  CLI --> Caller : print command result
+  note over CLI,File
+  Local command branch: cli_application.cpp:1751-1887.
+  No direct CLI vote/commit branch is added to this snapshot.
+  It is not automatically a remote quorum protocol or the
+  same lifetime as the daemon-owned GovernanceEngine.
+  end note
+else registered system.governance contract path
+  Caller -> Invoker : ordinary remote routing / runtime path
+  Invoker -> Contract : execute(input, ctx)
+  Contract -> Contract : method-specific requester / typed-argument checks
+  alt required input shape / requester missing
+    Contract --> Invoker : denied ContractResult before engine operation
+  else source body reaches operation branch
+  alt method == propose
+    Contract -> Contract : handle_propose(input,ctx); construct proposal
+    Contract -> Engine : submit(proposal)
+    Engine -> Engine : validate level/payload; allocate ProposalID;\ntier/state/expiry/threshold; proposals_[id]=proposal
+    Engine --> Contract : ProposalID or Error
+    Contract --> Invoker : ContractResult + governance.proposal_created action on success
+  else method == vote
+    Contract -> Contract : handle_vote(input,ctx); prepare local signature
+    Contract -> Engine : sign(proposal_id, authority_id, signature, now)
+    Engine -> Engine : check Signing state, expiry, duplicate authority
+    Engine -> Crypto : resolver_(authority); signer.verify(serialized proposal,signature,key)
+    alt any check fails
+      Engine --> Contract : Error
+      Contract --> Invoker : denied ContractResult
+    else accepted
+      Engine -> Engine : append GovernanceSignature
+      Engine --> Contract : success
+      Contract --> Invoker : ContractResult + governance.vote_cast action
+    end
+  else method == commit
+    Contract -> Engine : commit(proposal_id, now)
+    alt missing / wrong state / expired / threshold not met
+      Engine --> Contract : Error
+      Contract --> Invoker : denied ContractResult
+    else local checks accept
+      Engine -> Engine : proposal.state = Committed
+      Engine --> Contract : success
+      Contract -> Engine : get(proposal_id)
+      alt CertificateRevocation
+        Contract --> Invoker : ContractResult + RecoveryApproved action
+      else other action
+        Contract --> Invoker : ContractResult + governance.proposal_committed action
+      end
+      note over Engine,Events #FFF4DB
+      State assignment is not proof that every proposed domain action
+      is atomically enacted/persisted/replicated across authorities.
+      Do not draw a generic apply-to-all-nodes operation.
+      end note
+    end
+  else list / status / info
+    Contract -> Engine : pending() / get(id) as method requires
+    Contract --> Invoker : serialized summary / metadata
+  end
+  end
+  opt returned EmitEvent reaches a NextAction consumer
+    Invoker -> Events : NextAction processing (inner/outer paths differ)
+    note right of Events
+    RecoveryApproved has existing local subscription effects.
+    Publication alone is not a committed mesh-state broadcast.
+    See observation sequence and action ownership gap.
+    end note
+  end
+end
+note over Contract,Crypto
+Source: contracts/governance_contract.cpp:49-205;
+core/governance/governance.cpp:302-435,482-524.
+Current submit threshold setup still uses a fixed total_authorities=3.
+Bridge supplies a string map, while propose/commit expect Bytes/int64.
+Vote reads requester, int64 and Bytes from its current argument carrier.
+No missing conversion or successful remote traversal is fabricated here.
+This source map does not accept it as the intended governance policy,
+certify signer authority validation, or infer a working RaftEngine.
+end note
+@enduml

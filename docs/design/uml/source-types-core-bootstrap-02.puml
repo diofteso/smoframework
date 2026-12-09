@@ -1,0 +1,75 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/bootstrap / C++ type declarations 7-10
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::bootstrap::HealthInfo\ncore/bootstrap/bootstrap_snapshot.hpp:25" as cb4b1e72a163dedbd <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/bootstrap/bootstrap_snapshot.hpp#L25]] {
+  + std::string level;
+  + bool operational = false;
+  + void encode_cbor(cbor::Encoder& enc) const;
+  + static Result<HealthInfo> decode_cbor(cbor::Decoder& dec);
+}
+class "smo::bootstrap::BootstrapSnapshot\ncore/bootstrap/bootstrap_snapshot.hpp:34" as cc389e15da61e374d <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/bootstrap/bootstrap_snapshot.hpp#L34]] {
+  + uint8_t schema_version = 1;
+  + std::string mesh_id;
+  + std::string mesh_state;
+  + int64_t epoch = 1;
+  + Bytes genesis_manifest_cbor;
+  + std::vector<AuthorityInfo> authorities;
+  + std::vector<SeedInfo> seeds;
+  + int64_t policy_version = 1;
+  + int64_t governance_version = 1;
+  + std::array<uint8_t, 32> crl_digest
+  + uint32_t crl_count = 0;
+  + HealthInfo health;
+  + uint8_t cipher_suite = 3;
+  + std::vector<uint8_t> opcodes;
+  + uint32_t active_proposals = 0;
+  + Bytes encode_cbor() const;
+  + static Result<BootstrapSnapshot> decode_cbor(BytesView data);
+  + std::string to_json() const;
+}
+class "smo::cbor::Encoder\ncore/bootstrap/cbor.hpp:22" as cffc7400ac0a3995f <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/bootstrap/cbor.hpp#L22]] {
+  + Encoder() = default;
+  + Bytes take()
+  + void encode_uint(uint64_t val);
+  + void encode_int(int64_t val);
+  + void encode_bytes(BytesView data);
+  + void encode_string(const std::string& s);
+  + void encode_array(size_t count);
+  + void encode_map(size_t count);
+  + void push_byte(uint8_t b)
+  + void push_bytes(const uint8_t* data, size_t len)
+  + size_t size() const
+  - void encode_head(uint8_t major, uint64_t val);
+  - Bytes buf_;
+}
+class "smo::cbor::Decoder\ncore/bootstrap/cbor.hpp:50" as cb7143a7ac4860b3f <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/bootstrap/cbor.hpp#L50]] {
+  + explicit Decoder(BytesView data) : data_(data), pos_(0)
+  + bool done() const
+  + size_t remaining() const
+  + size_t offset() const
+  + uint8_t peek_major() const;
+  + Result<uint64_t> decode_uint();
+  + Result<int64_t> decode_int();
+  + Result<BytesView> decode_bytes();
+  + Result<std::string> decode_string();
+  + Result<size_t> decode_array_size();
+  + Result<size_t> decode_map_size();
+  + Result<void> skip();
+  + void advance(size_t n)
+  + BytesView current_view() const
+  - Result<uint64_t> decode_head(uint8_t& major_out);
+  - BytesView data_;
+  - size_t pos_ = 0;
+}
+@enduml

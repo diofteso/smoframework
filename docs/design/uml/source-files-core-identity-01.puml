@@ -1,0 +1,24 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/identity / source paths 1-2
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "core/identity/identity.cpp\nproject" as n345e07b1e3ccb [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/identity/identity.cpp]]
+component "core/identity/identity.hpp\nproject" as ne7b89a2389754 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/identity/identity.hpp]]
+package "core/crypto / other files" as n7bdbec3df43cd #F1F3F7
+package "core/errors / other files" as n843876b1829a9 #F1F3F7
+package "core / other files" as n829a60803dc88 #F1F3F7
+n345e07b1e3ccb ..> ne7b89a2389754 : include
+ne7b89a2389754 ..> n7bdbec3df43cd : include
+ne7b89a2389754 ..> n829a60803dc88 : include
+ne7b89a2389754 ..> n843876b1829a9 : include
+@enduml

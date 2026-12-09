@@ -1,0 +1,81 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/contract / C++ type declarations 7-12
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::ContractDefinition\ncore/contract/contract_definition.hpp:29" as c8be3aa90c2e2c2ec <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/contract_definition.hpp#L29]] {
+  + std::string contract_version;
+  + std::string category;
+  + std::string opcode;
+  + std::string name;
+  + std::string description;
+  + std::string publisher;
+  + std::string semver;
+  + std::vector<ContractParameter> parameters;
+  + std::map<std::string, uint32_t> capabilities_required;
+  + CompilerHints compiler_hints;
+  + std::string signature;
+  + ContractID contract_id;
+  + static Result<ContractDefinition> from_canonical_json(std::string_view json);
+  + std::string to_canonical_json() const;
+  + ContractID compute_id() const;
+}
+class "smo::ContractID\ncore/contract/contract_id.hpp:26" as ccd3c9260e7a058d6 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/contract_id.hpp#L26]] {
+  + std::array<uint8_t, 32> bytes
+  + ContractID() = default;
+  + explicit ContractID(const std::array<uint8_t, 32>& b) : bytes(b)
+  + bool operator==(const ContractID& other) const noexcept = default;
+  + bool operator!=(const ContractID& other) const noexcept = default;
+  + auto operator<=>(const ContractID& other) const noexcept = default;
+  + std::string to_hex() const
+  + const uint8_t* data() const noexcept
+  + const uint8_t* begin() const noexcept
+  + const uint8_t* end() const noexcept
+  + bool empty() const noexcept
+  + explicit operator bool() const noexcept
+  + const std::array<uint8_t, 32>& value() const noexcept
+  + static ContractID compute(std::string_view data)
+  + static Result<ContractID> compute_result(std::string_view data)
+  + static ContractID from_hex(std::string_view hex)
+  + static Result<ContractID> from_hex_checked(std::string_view hex)
+  + static bool is_valid_hex(std::string_view h) noexcept
+}
+class "smo::ExecutionID\ncore/contract/contract_id.hpp:138" as cca248e02d98b7239 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/contract_id.hpp#L138]] {
+  + std::array<uint8_t, 32> bytes
+  + ExecutionID() = default;
+  + explicit ExecutionID(const std::array<uint8_t, 32>& b) : bytes(b)
+  + bool operator==(const ExecutionID& other) const noexcept = default;
+  + bool operator!=(const ExecutionID& other) const noexcept = default;
+  + auto operator<=>(const ExecutionID& other) const noexcept = default;
+  + std::string to_hex() const
+  + static ExecutionID generate(const ContractID& contract_id, const std::string& requester_id, const std::vector<std::string>& selected_nodes, int64_t timestamp_ns)
+}
+class "smo::TraceID\ncore/contract/contract_id.hpp:184" as c43ab4594fe644d67 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/contract_id.hpp#L184]] {
+  + std::array<uint8_t, 32> bytes
+  + TraceID() = default;
+  + explicit TraceID(const std::array<uint8_t, 32>& b) : bytes(b)
+  + bool operator==(const TraceID& other) const noexcept = default;
+  + bool operator!=(const TraceID& other) const noexcept = default;
+  + auto operator<=>(const TraceID& other) const noexcept = default;
+  + std::string to_hex() const
+  + static TraceID generate()
+}
+class "std::hash<smo::ContractID>\ncore/contract/contract_id.hpp:225" as c919455511fb0a8ee <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/contract_id.hpp#L225]] {
+  + size_t operator()(const smo::ContractID& id) const noexcept
+}
+class "smo::ContractCategory\ncore/contract/contract_interface.hpp:10" as cba8a81deb85ceafb <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/contract_interface.hpp#L10]] {
+  + Kernel = 0
+  + Native = 1
+  + Mesh = 2
+  + Private = 3
+}
+@enduml

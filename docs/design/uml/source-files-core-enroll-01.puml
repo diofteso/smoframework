@@ -1,0 +1,44 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/enroll / source paths 1-4
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "core/enroll/auto_enroll.cpp\nproject" as n807d88fb59ed3 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/enroll/auto_enroll.cpp]]
+component "core/enroll/auto_enroll.hpp\nproject" as n93b63662f2b71 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/enroll/auto_enroll.hpp]]
+component "core/enroll/join_token.cpp\nproject" as n6d5ca707fe38d [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/enroll/join_token.cpp]]
+component "core/enroll/join_token.hpp\nproject" as n4a15ff5375588 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/enroll/join_token.hpp]]
+package "core/crypto / other files" as n7bdbec3df43cd #F1F3F7
+package "core/join / other files" as naee42863b67b4 #F1F3F7
+package "core/fsm / other files" as n7d171d7681807 #F1F3F7
+package "core/errors / other files" as n843876b1829a9 #F1F3F7
+package "core / other files" as n829a60803dc88 #F1F3F7
+package "core/identity / other files" as nfeadd9843227d #F1F3F7
+package "core/certificate / other files" as n566fb779d3c5f #F1F3F7
+package "core/transport / other files" as nd335feea04fbe #F1F3F7
+n4a15ff5375588 ..> n7bdbec3df43cd : include
+n4a15ff5375588 ..> n829a60803dc88 : include
+n4a15ff5375588 ..> n843876b1829a9 : include
+n6d5ca707fe38d ..> n4a15ff5375588 : include
+n6d5ca707fe38d ..> n829a60803dc88 : include
+n807d88fb59ed3 ..> n4a15ff5375588 : include
+n807d88fb59ed3 ..> n566fb779d3c5f : include
+n807d88fb59ed3 ..> n7bdbec3df43cd : include
+n807d88fb59ed3 ..> n7d171d7681807 : include
+n807d88fb59ed3 ..> n829a60803dc88 : include
+n807d88fb59ed3 ..> n843876b1829a9 : include
+n807d88fb59ed3 ..> n93b63662f2b71 : include
+n807d88fb59ed3 ..> naee42863b67b4 : include
+n807d88fb59ed3 ..> nd335feea04fbe : include
+n807d88fb59ed3 ..> nfeadd9843227d : include
+n93b63662f2b71 ..> n829a60803dc88 : include
+n93b63662f2b71 ..> n843876b1829a9 : include
+@enduml

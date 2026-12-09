@@ -1,0 +1,116 @@
+@startuml sequence-runtime-plan
+title SMO synchronous embedded/kernel plan path (667c5c0)
+autonumber
+hide footbox
+actor "native embedding host\nor RuntimeBridge" as Caller
+participant "RuntimeKernel" as Kernel
+participant "runtime::Dispatcher" as Dispatcher
+participant "PlanResolver" as Resolver
+participant "inline PlanExecutor" as Executor
+participant "registered ContractInterface" as Contract
+participant "EventBus / supplied services" as Effects
+participant "OutputManager" as Output
+Caller -> Kernel : execute(RuntimeRequest)
+Kernel -> Kernel : create/copy RuntimeContext; generate local execution ID
+Kernel -> Dispatcher : has_contract(id); get_contract(id)
+Kernel -> Contract : validate(req.input)
+alt validation error
+  Kernel --> Caller : Error; later stages not reached
+else validation succeeds
+  Kernel -> Resolver : resolve(req.contract_id) [resolve stage]
+  Resolver --> Kernel : ExecutionPlan or Error
+  note right of Resolver
+  resolve() uses a matching registered prefix provider;
+  otherwise builds one sequential step whose contract_id=plan_id.
+  runtime_types.hpp:751-784. This is not compiler lowering or a Job ID.
+  end note
+  Kernel -> Kernel : copy plan.context; ExecutionPlan::validate()
+  alt resolve/plan validation failure
+    Kernel --> Caller : Error
+  else validated
+    Kernel -> Resolver : resolve(req.contract_id) AGAIN [execute_plan]
+    Resolver --> Kernel : ExecutionPlan or Error
+    note over Resolver,Kernel
+    Validated plan object is not passed into execute_plan.
+    This second resolution is an observed gap, not a proposed design.
+    runtime_kernel.cpp:321-360.
+    end note
+    Kernel -> Kernel : build PlanContext(request/plan/local execution IDs,\ndeadline, event bus, dispatcher, output, services)
+    Kernel -> Executor : construct(plan, step-executor lambda); execute(plan_ctx)
+    Executor -> Executor : initialize states; build adjacency/indegree + ready queue
+    loop while ready not empty and not aborted
+      Executor -> Executor : take batch; step Running; attempt++
+      note right of Executor
+      Parallel mode changes batch formation here.
+      This for-loop invokes callbacks synchronously;
+      no new concurrent worker dispatch is inferred.
+      plan_executor.hpp:79-105.
+      end note
+      Executor -> Kernel : invoke supplied step-executor(step, plan_ctx)
+      Kernel -> Dispatcher : get_contract(step.contract_id)
+      alt contract missing
+        Kernel --> Executor : StepResult{success=false, error}
+      else contract exists
+        Kernel -> Contract : execute(request method or "invoke", request arguments, ctx)
+        Contract --> Kernel : Result<ContractResult>
+        alt Result error
+          Kernel --> Executor : StepResult{success=false, error}
+        else result value exists
+          Kernel -> Kernel : last_plan_output_ = returned value
+          Kernel --> Executor : StepResult{success=true, output=value}
+        end
+      end
+      alt StepResult.success == false
+        alt retry condition accepts
+          Executor -> Executor : WaitingRetry; ready.push(step_id)
+          note right of Executor : Source branch requeues; no timer wait shown here.
+        else non-optional step + rollback_policy != BestEffort
+          Executor -> Executor : trigger_compensation(plan_ctx)
+          Executor -> Dispatcher : get_contract(compensation_id) for completed steps
+          opt compensation contract exists
+            Executor -> Contract : execute(method="compensate", dummy context)
+          end
+          Executor --> Kernel : failed Result("plan compensated")
+        else non-optional failure / optional skip
+          Executor -> Executor : fail + return, or mark optional step Skipped
+        end
+      else successful StepResult (including completed business Error value)
+        Executor -> Executor : Completed; save output; optional output_binding
+        loop each step NextAction
+          Executor -> Executor : process_action(variant, step_id, plan_ctx)
+          opt EmitEvent or supplied transport / contract action
+            Executor -> Effects : publish / send_message / Dispatcher::execute as variant allows
+          end
+          note right of Executor
+          SpawnPlan/Notify handlers are future/no-op here;
+          Retry/StoreContext/Abort/Compensate have their own local paths.
+          See plan_executor.hpp:232-292, not a universal deferred-action queue.
+          end note
+        end
+      end
+      Executor -> Executor : update dependency indegrees / enqueue newly ready steps
+    end
+    Executor --> Kernel : success outputs, or failure/aborted Result
+    alt executor failure
+      Kernel --> Caller : Error before aggregate/audit/complete
+    else executor success
+      Kernel -> Kernel : copy outputs to vars; dispatch(); collect()
+      note right of Kernel : dispatch/collect are current placeholder stage bodies.
+      Kernel -> Output : add_result(node, contract, local execution ID,\nsuccess/error according to last_plan_output_)
+      Kernel -> Kernel : audit(...); complete(...)
+      note right of Kernel : audit/complete currently return without persistence effects.
+      Kernel --> Caller : RuntimeResult(local execution_id, elapsed,\nlast output/actions/metrics; mapped Success/Error)
+    end
+  end
+end
+note over Caller,Output
+Source: runtime_kernel.cpp:33-84,295-453; plan_executor.hpp:41-292.
+Example native consumer: examples/runtime_embedding.cpp:131-147.
+Primary contract callback calls ContractInterface::execute directly;
+Dispatcher::execute telemetry is not automatically on that path.
+Result value containing a business Error status differs from Result<T> failure.
+No compiler ExecutionGraph, scheduler Job or distributed identity mapping is added.
+Error-return arrows terminate that invocation; subsequent normal-path messages
+in the overview are conditional on the enclosing stage succeeding.
+end note
+@enduml

@@ -1,0 +1,89 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/runtime / C++ type declarations 7-12
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::runtime::ContractInterface\ncore/runtime/contract_interface.hpp:57" as c5961d24234db595d <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/contract_interface.hpp#L57]] {
+  + virtual ~ContractInterface() = default;
+  + virtual std::string id() const = 0;
+  + virtual const ContractMetadata& metadata() const = 0;
+  + virtual ContractCapabilities required_capabilities() const = 0;
+  + virtual Result<void> initialize(const ContractConfig& config)
+  + virtual Result<void> shutdown()
+  + virtual Result<ContractResult> execute(const ContractInput& input, const RuntimeContext& ctx) = 0;
+  + virtual Result<void> validate(const ContractInput& input) const
+}
+class "smo::runtime::NativeContract\ncore/runtime/contract_interface.hpp:87" as cb9f9e284d8fd9aeb <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/contract_interface.hpp#L87]] {
+  + NativeContract(const ContractMetadata& meta) : metadata_(meta)
+  + virtual ~NativeContract() = default;
+  + std::string id() const override
+  + const ContractMetadata& metadata() const override
+  + ContractCapabilities required_capabilities() const override
+  # ContractMetadata metadata_;
+}
+class "base: ContractInterface" as cb9f9e284d8fd9aebb0 <<unresolved expression>> #F1F3F7
+cb9f9e284d8fd9aeb --|> cb9f9e284d8fd9aebb0
+class "smo::runtime::ContractRegistry\ncore/runtime/contract_registry.hpp:16" as c870444bf2f2d18c6 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/contract_registry.hpp#L16]] {
+  + ContractRegistry() = default;
+  + ~ContractRegistry() = default;
+  + Result<void> register_contract(std::unique_ptr<ContractInterface> contract);
+  + Result<void> unregister_contract(const std::string& id);
+  + ContractInterface* get_contract(const std::string& id);
+  + const ContractInterface* get_contract(const std::string& id) const;
+  + const ContractMetadata* get_metadata(const std::string& id) const;
+  + bool has_contract(const std::string& id) const;
+  + std::vector<std::string> list_contracts() const;
+  + std::vector<const ContractMetadata*> discover(const std::string& tag = "") const;
+  + std::vector<const ContractMetadata*> discover_by_capability(ContractCapability cap) const;
+  - std::unordered_map<std::string, std::unique_ptr<ContractInterface>> contracts_;
+}
+class "smo::runtime::ContractManager\ncore/runtime/contract_registry.hpp:44" as c899459492aa9be0b <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/contract_registry.hpp#L44]] {
+  + explicit ContractManager(ContractRegistry& registry) : registry_(registry)
+  + Result<void> load(const std::string& id);
+  + Result<void> initialize(const std::string& id, const ContractConfig& config);
+  + Result<void> shutdown(const std::string& id);
+  + Result<void> unload(const std::string& id);
+  + ContractLifecycleState get_state(const std::string& id) const;
+  + bool is_ready(const std::string& id) const;
+  + bool is_faulted(const std::string& id) const;
+  + std::vector<std::string> get_faulted_contracts() const;
+  + Result<void> recover(const std::string& id);
+  + Result<void> ensure_ready(const std::string& id);
+  - ContractRegistry& registry_;
+  - std::unordered_map<std::string, ContractLifecycle> lifecycle_;
+}
+class "smo::runtime::ContractRegistryService\ncore/runtime/contract_registry_service.hpp:43" as c3757158ea2b3639b <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/contract_registry_service.hpp#L43]] {
+  + struct Config
+  + struct Dependencies
+  + explicit ContractRegistryService(const Config& config, const Dependencies& deps);
+  + ~ContractRegistryService() = default;
+  + ContractRegistryService(const ContractRegistryService&) = delete;
+  + ContractRegistryService& operator=(const ContractRegistryService&) = delete;
+  + ContractRegistryService(ContractRegistryService&&) = default;
+  + ContractRegistryService& operator=(ContractRegistryService&&) = default;
+  + void register_all();
+  + using RuntimeHandler = std::function<Result<void>(Packet&&, const Endpoint&, network::hl::Transport&)>;
+  + RuntimeHandler make_runtime_handler();
+  - void register_contracts();
+  - void register_routes();
+  - void register_packet_handlers(RuntimeHandler handler);
+  - Result<void> handle_session_open(Packet&& pkt, const Endpoint& remote, network::hl::Transport& t);
+  - Result<void> handle_session_close(Packet&& pkt, const Endpoint& remote, network::hl::Transport& t);
+  - Result<void> handle_session_renew(Packet&& pkt, const Endpoint& remote, network::hl::Transport& t);
+  - Result<void> handle_channel_opcode(Packet&& pkt, const Endpoint& remote, network::hl::Transport& t);
+  - Config config_;
+  - Dependencies deps_;
+}
+class "smo::runtime::ContractRegistryService::Config\ncore/runtime/contract_registry_service.hpp:46" as c675b286799d7d59b <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/contract_registry_service.hpp#L46]] {
+  + std::string data_dir;
+}
+@enduml

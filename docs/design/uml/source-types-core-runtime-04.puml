@@ -1,0 +1,123 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/runtime / C++ type declarations 19-24
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::runtime::GovernanceContract\ncore/runtime/contracts/governance_contract.hpp:19" as c10bbcc56f200f6e6 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/contracts/governance_contract.hpp#L19]] {
+  + GovernanceContract(smo::GovernanceEngine& engine, smo::authority::MeshAuthority& authority);
+  + ContractCapabilities required_capabilities() const override
+  + Result<ContractResult> execute(const ContractInput& input, const RuntimeContext& ctx) override;
+  + static ContractMetadata default_metadata();
+  - smo::GovernanceEngine& engine_;
+  - smo::authority::MeshAuthority& authority_;
+  - Result<ContractResult> handle_propose(const ContractInput& input, const RuntimeContext& ctx);
+  - Result<ContractResult> handle_vote(const ContractInput& input, const RuntimeContext& ctx);
+  - Result<ContractResult> handle_commit(const ContractInput& input, const RuntimeContext& ctx);
+  - Result<ContractResult> handle_list(const ContractInput& input, const RuntimeContext& ctx);
+  - Result<ContractResult> handle_status(const ContractInput& input, const RuntimeContext& ctx);
+  - Result<ContractResult> handle_info(const ContractInput& input, const RuntimeContext& ctx);
+}
+class "base: NativeContract" as c10bbcc56f200f6e6b0 <<unresolved expression>> #F1F3F7
+c10bbcc56f200f6e6 --|> c10bbcc56f200f6e6b0
+class "smo::runtime::JoinContract\ncore/runtime/contracts/join_contract.hpp:22" as c6addc41c83abe4fd <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/contracts/join_contract.hpp#L22]] {
+  + JoinContract(const HashImpl& hash, const SignerImpl& signer, RngRef& rng);
+  + ContractCapabilities required_capabilities() const override
+  + Result<ContractResult> execute(const ContractInput& input, const RuntimeContext& ctx) override;
+  + static ContractMetadata default_metadata();
+  - const HashImpl& hash_;
+  - const SignerImpl& signer_;
+  - RngRef& rng_;
+  - Result<ContractResult> handle_join(const ContractInput& input, const RuntimeContext& ctx);
+  - Result<ContractResult> handle_leave(const ContractInput& input, const RuntimeContext& ctx);
+  - Result<ContractResult> handle_info(const ContractInput& input, const RuntimeContext& ctx);
+}
+class "base: NativeContract" as c6addc41c83abe4fdb0 <<unresolved expression>> #F1F3F7
+c6addc41c83abe4fd --|> c6addc41c83abe4fdb0
+class "smo::runtime::ProcessContract\ncore/runtime/contracts/process_contract.hpp:10" as c6744fc690d4e19d8 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/contracts/process_contract.hpp#L10]] {
+  + ProcessContract();
+  + Result<ContractResult> execute(const ContractInput& input, const RuntimeContext& ctx) override;
+  + ContractCapabilities required_capabilities() const override;
+  - static ContractMetadata default_metadata();
+  - Result<ContractResult> handle_exec(const ContractInput& input, const RuntimeContext& ctx);
+  - Result<ContractResult> handle_kill(const ContractInput& input, const RuntimeContext& ctx);
+  - Result<ContractResult> handle_ps(const ContractInput& input, const RuntimeContext& ctx);
+  - Result<ContractResult> handle_top(const ContractInput& input, const RuntimeContext& ctx);
+  - Result<ContractResult> handle_systemctl(const ContractInput& input, const RuntimeContext& ctx);
+  - Result<ContractResult> handle_service(const ContractInput& input, const RuntimeContext& ctx);
+  - Result<ContractResult> handle_info(const ContractInput& input, const RuntimeContext& ctx);
+}
+class "base: NativeContract" as c6744fc690d4e19d8b0 <<unresolved expression>> #F1F3F7
+c6744fc690d4e19d8 --|> c6744fc690d4e19d8b0
+class "smo::runtime::RecoveryContract\ncore/runtime/contracts/recovery_contract.hpp:14" as c7fb9e7196e2fa8e7 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/contracts/recovery_contract.hpp#L14]] {
+  + RecoveryContract(smo::recovery::RecoveryEngine& engine, smo::recovery::CRL* crl, smo::GovernanceEngine& governance_engine);
+  + Result<ContractResult> execute(const ContractInput& input, const RuntimeContext& ctx) override;
+  - smo::recovery::RecoveryEngine& engine_;
+  - smo::recovery::CRL* crl_;
+  - smo::GovernanceEngine& governance_engine_;
+  - static ContractMetadata default_metadata();
+  - Result<ContractResult> handle_assess(const ContractInput& input, const RuntimeContext& ctx);
+  - Result<ContractResult> handle_start(const ContractInput& input, const RuntimeContext& ctx);
+  - Result<ContractResult> handle_sign(const ContractInput& input, const RuntimeContext& ctx);
+  - Result<ContractResult> handle_execute(const ContractInput& input, const RuntimeContext& ctx);
+  - Result<ContractResult> handle_cancel(const ContractInput& input, const RuntimeContext& ctx);
+  - Result<ContractResult> handle_crl_revoke(const ContractInput& input, const RuntimeContext& ctx);
+  - Result<ContractResult> handle_crl_check(const ContractInput& input, const RuntimeContext& ctx);
+  - Result<ContractResult> handle_crl_sync(const ContractInput& input, const RuntimeContext& ctx);
+  - Result<ContractResult> handle_info(const ContractInput& input, const RuntimeContext& ctx);
+}
+class "base: NativeContract" as c7fb9e7196e2fa8e7b0 <<unresolved expression>> #F1F3F7
+c7fb9e7196e2fa8e7 --|> c7fb9e7196e2fa8e7b0
+class "smo::runtime::TrustContract\ncore/runtime/contracts/trust_contract.hpp:31" as c97f675c8b6e54011 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/contracts/trust_contract.hpp#L31]] {
+  + using Signer = std::function<Bytes(BytesView)>;
+  + explicit TrustContract(smo::TrustManager* tm, std::string data_dir);
+  + Result<ContractResult> execute(const ContractInput& input, const RuntimeContext& ctx) override;
+  + ContractCapabilities required_capabilities() const override;
+  + static ContractMetadata default_metadata();
+  + void set_signer(Signer signer)
+  + void set_witness_selector(smo::trust::WitnessSelector selector)
+  + void set_membership_provider(std::function<std::pair<std::vector<NodeID>, std::vector<NodeID>>()> provider)
+  - Result<ContractResult> handle_score(const ContractInput& input);
+  - Result<ContractResult> handle_status(const ContractInput& input);
+  - Result<ContractResult> handle_record(const ContractInput& input);
+  - Result<ContractResult> handle_attest(const ContractInput& input);
+  - Result<ContractResult> handle_select(const ContractInput& input);
+  - Result<ContractResult> handle_anchors(const ContractInput& input);
+  - Result<ContractResult> handle_digest(const ContractInput& input);
+  - void load_state();
+  - void persist_state();
+  - static std::string json_escape(const std::string& s);
+  - static std::string hex(BytesView data);
+  - static Result<NodeID> parse_node_id(const std::string& hexstr);
+  - smo::TrustManager* tm_;
+  - std::string data_dir_;
+  - Signer signer_;
+  - smo::trust::WitnessSelector selector_;
+  - std::function<std::pair<std::vector<NodeID>, std::vector<NodeID>>()> membership_provider_;
+}
+class "base: NativeContract" as c97f675c8b6e54011b0 <<unresolved expression>> #F1F3F7
+c97f675c8b6e54011 --|> c97f675c8b6e54011b0
+class "smo::runtime::Dispatcher\ncore/runtime/dispatcher.hpp:17" as c834d2407f5f8ea95 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/dispatcher.hpp#L17]] {
+  + Dispatcher() = default;
+  + virtual ~Dispatcher() = default;
+  + void set_telemetry(Telemetry* telemetry)
+  + void register_contract(const std::string& id, std::unique_ptr<ContractInterface> impl);
+  + ContractInterface* get_contract(const std::string& id);
+  + const ContractInterface* get_contract(const std::string& id) const;
+  + bool has_contract(const std::string& id) const;
+  + std::vector<std::string> list_contracts() const;
+  + bool unregister_contract(const std::string& id);
+  + const ContractMetadata* get_metadata(const std::string& id) const;
+  + virtual Result<ContractResult> execute(const std::string& contract_id, const ContractInput& input, const RuntimeContext& ctx);
+  - std::unordered_map<std::string, std::unique_ptr<ContractInterface>> contracts_;
+  - Telemetry* telemetry_ = nullptr;
+}
+@enduml

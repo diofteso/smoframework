@@ -1,0 +1,24 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title tests/integration/runtime_package_consumer / C++ type declarations 1-1
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "(anonymous@14)::ConsumerEcho\ntests/integration/runtime_package_consumer/main.cpp:18" as cd8a9a62f24ddc5cc <<class / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/integration/runtime_package_consumer/main.cpp#L18]] {
+  + ConsumerEcho(Telemetry& telemetry, int& calls) : NativeContract(make_metadata()), telemetry_(telemetry), calls_(calls)
+  + smo::Result<ContractResult> execute(const ContractInput& input, const RuntimeContext&) override
+  - static ContractMetadata make_metadata()
+  - Telemetry& telemetry_;
+  - int& calls_;
+}
+class "base: NativeContract" as cd8a9a62f24ddc5ccb0 <<unresolved expression>> #F1F3F7
+cd8a9a62f24ddc5cc --|> cd8a9a62f24ddc5ccb0
+@enduml

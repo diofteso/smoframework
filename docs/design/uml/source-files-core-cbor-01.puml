@@ -1,0 +1,24 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/cbor / source paths 1-2
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "core/cbor/context_value.cpp\nproject" as nbbeff2c7fa798 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/cbor/context_value.cpp]]
+component "core/cbor/context_value.hpp\nproject" as nce0be303e0d64 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/cbor/context_value.hpp]]
+package "core / other files" as n829a60803dc88 #F1F3F7
+package "core/errors / other files" as n843876b1829a9 #F1F3F7
+package "core/bootstrap / other files" as n8083b28bcdc47 #F1F3F7
+nbbeff2c7fa798 ..> nce0be303e0d64 : include
+nce0be303e0d64 ..> n8083b28bcdc47 : include
+nce0be303e0d64 ..> n829a60803dc88 : include
+nce0be303e0d64 ..> n843876b1829a9 : include
+@enduml

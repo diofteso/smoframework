@@ -1,0 +1,56 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/identity / C++ type declarations 1-4
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::NodeID\ncore/identity/identity.hpp:19" as c2f393bd5aa0fe076 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/identity/identity.hpp#L19]] {
+  + std::array<uint8_t, 32> value
+  + bool operator==(const NodeID& other) const noexcept = default;
+  + bool operator!=(const NodeID& other) const noexcept = default;
+  + auto operator<=>(const NodeID& other) const noexcept = default;
+  + std::string to_string() const
+}
+class "smo::NodeIdentity\ncore/identity/identity.hpp:48" as cbb2395ff45922ad6 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/identity/identity.hpp#L48]] {
+  + NodeID id;
+  + std::string display_name;
+  + std::vector<std::string> aliases;
+}
+class "smo::IdentityState\ncore/identity/identity.hpp:62" as c995024bebfd2ba8f <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/identity/identity.hpp#L62]] {
+  + Uninitialized = 0
+  + KeypairReady = 1
+  + CertificatePending = 2
+  + Enrolled = 3
+  + Active = 4
+  + Suspended = 5
+  + Retired = 6
+}
+class "smo::Identity\ncore/identity/identity.hpp:81" as c8919f5ed64e61cc3 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/identity/identity.hpp#L81]] {
+  + Identity() = default;
+  + static Result<Identity> create(const CryptoProvider& crypto, RngRef& rng);
+  + static Result<Identity> load(BytesView public_key, BytesView secret_key, CryptoSuiteID suite_id);
+  + static Result<Identity> load_from_file(const std::string& path, const CryptoProvider& crypto);
+  + const NodeID& node_id() const noexcept
+  + CryptoSuiteID suite_id() const noexcept
+  + IdentityState state() const noexcept
+  + BytesView public_key() const noexcept
+  + BytesView secret_key() const noexcept
+  + std::string to_json() const;
+  + Result<void> save_to_file(const std::string& path) const;
+  + Result<void> transition_to(IdentityState new_state) noexcept;
+  - Identity(NodeID node_id, CryptoSuiteID suite_id, Bytes public_key, Bytes secret_key, IdentityState state) noexcept : node_id_(node_id), suite_id_(suite_id), public_key_(std::move(public_key)), secret_key_(std::move(secret_key)), state_(state)
+  - NodeID node_id_
+  - CryptoSuiteID suite_id_ = 0;
+  - Bytes public_key_;
+  - Bytes secret_key_;
+  - IdentityState state_ = IdentityState::Uninitialized;
+}
+@enduml

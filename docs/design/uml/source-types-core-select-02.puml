@@ -1,0 +1,61 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/select / C++ type declarations 7-11
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::select::SelectMode\ncore/select/selector.hpp:21" as cf4dabc4ba8e4aa08 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/select/selector.hpp#L21]] {
+  + ALL = 0
+  + NEAREST = 1
+  + TOP_N = 2
+  + RANDOM = 3
+}
+class "smo::select::SelectQuery\ncore/select/selector.hpp:32" as c2fa4eecbd724cc21 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/select/selector.hpp#L32]] {
+  + std::optional<NodeID> node_id;
+  + std::optional<std::string> name;
+  + std::optional<Role> role;
+  + std::vector<std::string> tags;
+  + std::optional<std::string> cap_mask;
+  + std::optional<double> trust_min;
+  + std::optional<double> trust_max;
+  + std::optional<std::string> os;
+  + std::optional<std::string> arch;
+  + std::optional<std::string> version_constraint;
+  + std::optional<std::string> mesh_name;
+  + std::optional<PeerState> state;
+  + std::optional<std::string> where_expr;
+  + SelectMode mode = SelectMode::ALL;
+  + int limit = 0;
+}
+class "smo::select::NodeSet\ncore/select/selector.hpp:54" as ca1a3f6c83882cc35 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/select/selector.hpp#L54]] {
+  + struct Entry
+  + std::vector<Entry> entries;
+  + bool empty() const noexcept
+  + size_t size() const noexcept
+  + NodeID pick_one() const noexcept;
+}
+class "smo::select::NodeSet::Entry\ncore/select/selector.hpp:56" as c5a3b461fbf2515e1 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/select/selector.hpp#L56]] {
+  + NodeID id;
+  + std::string display_name;
+  + Role role = Role::Reader;
+  + std::vector<std::string> tags;
+  + double trust_score = 0.0;
+  + double rtt_ms = 0.0;
+  + std::string os;
+  + std::string arch;
+  + std::string version;
+}
+class "smo::select::Selector\ncore/select/selector.hpp:86" as c6b04abcabe3b9ec7 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/select/selector.hpp#L86]] {
+  + explicit Selector(const MembershipTable& table) noexcept : table_(table)
+  + Result<NodeSet> select(const SelectQuery& query) const;
+  - const MembershipTable& table_;
+}
+@enduml

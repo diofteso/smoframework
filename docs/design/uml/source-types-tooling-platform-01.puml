@@ -1,0 +1,75 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title tooling/platform / C++ type declarations 1-6
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::(anonymous@41)::Window\ntooling/platform/clipboard.cpp:88" as cb063d1ad4688a111 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tooling/platform/clipboard.cpp#L88]] {
+  + Window() : handle_(CreateWindowExW(0, L"STATIC", L"", 0, 0, 0, 0, 0, HWND_MESSAGE, nullptr, GetModuleHandleW(nullptr), nullptr))
+  + ~Window()
+  + HWND get() const
+  - HWND handle_;
+}
+class "smo::(anonymous@41)::ClipboardLock\ntooling/platform/clipboard.cpp:107" as c40a2487381e48068 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tooling/platform/clipboard.cpp#L107]] {
+  + explicit ClipboardLock(HWND owner)
+  + ~ClipboardLock()
+  + explicit operator bool() const
+  - bool opened_ = false;
+}
+class "smo::(anonymous@41)::XApi\ntooling/platform/clipboard.cpp:209" as c53109b0dbb331f9b <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tooling/platform/clipboard.cpp#L209]] {
+  + void* library = nullptr;
+  + SMO_X_FUNCTIONS(SMO_X_MEMBER)
+  + bool load()
+  + ~XApi()
+}
+class "smo::(anonymous@41)::XClipboard\ntooling/platform/clipboard.cpp:255" as c9e2ea9a09ec3328e <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tooling/platform/clipboard.cpp#L255]] {
+  - struct Request
+  - XApi api_;
+  - Display* display_ = nullptr;
+  - Window window_ = 0;
+  - Atom clipboard_ = 0, utf8_ = 0, targets_ = 0, property_ = 0, mime_ = 0;
+  - std::string owned_text_;
+  - std::mutex queue_mutex_;
+  - std::condition_variable initialized_;
+  - std::deque<std::shared_ptr<Request>> queue_;
+  - bool initialized = false;
+  - bool available_ = false;
+  - static inline std::atomic<Display*> error_display_
+  - static inline std::atomic<XErrorHandler> previous_handler_
+  - static int on_error(Display* display, XErrorEvent* error)
+  - void put_text(Window requestor, Atom property, Atom type, const std::string& text)
+  - void respond(const XSelectionRequestEvent& request)
+  - bool next_event(XEvent& event, std::chrono::steady_clock::time_point deadline)
+  - bool convert(Atom target, std::string& output, const Request& request)
+  - void execute(const std::shared_ptr<Request>& request)
+  - void run()
+  + XClipboard()
+  + bool available()
+  + bool submit(bool copy, std::string& text)
+}
+class "smo::(anonymous@41)::XClipboard::Request\ntooling/platform/clipboard.cpp:257" as cd17097f905d2a8ce <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tooling/platform/clipboard.cpp#L257]] {
+  + bool copy = false;
+  + std::string text;
+  + std::mutex mutex;
+  + std::condition_variable ready;
+  + bool done = false;
+  + bool success = false;
+  + std::atomic<bool> cancelled
+}
+class "smo::ClipboardBackend\ntooling/platform/clipboard.hpp:14" as c8404165829fbfab9 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tooling/platform/clipboard.hpp#L14]] {
+  + None = 0
+  + Win32 = 1
+  + Cocoa = 2
+  + X11 = 3
+  + OSC52 = 4
+  + Stdout = 5
+}
+@enduml

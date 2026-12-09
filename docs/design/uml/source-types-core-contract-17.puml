@@ -1,0 +1,50 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/contract / C++ type declarations 97-100
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::ContractDefinition::ResourceRequirements\ncore/contract/registry.hpp:34" as c8b2c9f9d10866e3e <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/registry.hpp#L34]] {
+  + int64_t max_cpu_millis = 0;
+  + int64_t max_memory_bytes = 0;
+  + int64_t max_disk_bytes = 0;
+  + int64_t timeout_ns = 30'000'000'000;
+}
+class "smo::ContractEntry\ncore/contract/registry.hpp:71" as c0a4b2b02c6cfaf37 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/registry.hpp#L71]] {
+  + ContractDefinition definition;
+  + ContractID id;
+  + int64_t registered_at = 0;
+  + std::string registered_by;
+  + std::string signature;
+}
+class "smo::ContractRegistry\ncore/contract/registry.hpp:80" as c0bc6bcaddb71abe0 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/registry.hpp#L80]] {
+  + struct Config
+  + ContractRegistry();
+  + explicit ContractRegistry(const Config& config);
+  + ~ContractRegistry();
+  + ContractRegistry(const ContractRegistry&) = delete;
+  + ContractRegistry& operator=(const ContractRegistry&) = delete;
+  + ContractRegistry(ContractRegistry&&) = default;
+  + ContractRegistry& operator=(ContractRegistry&&) = default;
+  + Result<void> open();
+  + void close();
+  + Result<void> register_contract(const ContractDefinition& def, const std::string& registered_by, const HashImpl& hash);
+  + Result<ContractEntry> get_contract(const ContractID& id) const;
+  + Result<std::vector<ContractEntry>> list_contracts() const;
+  + Result<void> unregister_contract(const ContractID& id, const std::string& unregistered_by);
+  - class Impl;
+  - std::unique_ptr<Impl> impl_;
+}
+class "smo::ContractRegistry::Config\ncore/contract/registry.hpp:83" as c943ca9a3c2ea4c4a <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/registry.hpp#L83]] {
+  + std::string db_path;
+  + size_t max_contracts = 10000;
+}
+@enduml

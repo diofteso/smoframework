@@ -1,0 +1,64 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/genesis / source paths 1-12
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "core/genesis/bootstrap_slot.cpp\nproject" as nc089a92f5b6ec [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/genesis/bootstrap_slot.cpp]]
+component "core/genesis/bootstrap_slot.hpp\nproject" as n27b10f5bee334 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/genesis/bootstrap_slot.hpp]]
+component "core/genesis/genesis.cpp\nproject" as n57239bb23c8ca [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/genesis/genesis.cpp]]
+component "core/genesis/genesis.hpp\nproject" as ne2f123600b76a [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/genesis/genesis.hpp]]
+component "core/genesis/genesis_manifest.cpp\nproject" as nc6117903ab573 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/genesis/genesis_manifest.cpp]]
+component "core/genesis/genesis_manifest.hpp\nproject" as n7c6bde97531c3 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/genesis/genesis_manifest.hpp]]
+component "core/genesis/recovery_engine.cpp\nproject" as ncc0fa8ef83166 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/genesis/recovery_engine.cpp]]
+component "core/genesis/recovery_engine.hpp\nproject" as n505f2cfc90f04 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/genesis/recovery_engine.hpp]]
+component "core/genesis/recovery_package.cpp\nproject" as ne67cb06ad3a40 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/genesis/recovery_package.cpp]]
+component "core/genesis/recovery_package.hpp\nproject" as nbd6cf79c132b5 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/genesis/recovery_package.hpp]]
+component "core/genesis/root_session.cpp\nproject" as nef778bcc04e58 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/genesis/root_session.cpp]]
+component "core/genesis/root_session.hpp\nproject" as nd0415ffa8a4d3 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/genesis/root_session.hpp]]
+package "core/errors / other files" as n843876b1829a9 #F1F3F7
+package "core / other files" as n829a60803dc88 #F1F3F7
+package "core/crypto / other files" as n7bdbec3df43cd #F1F3F7
+package "core/governance / other files" as n3f6f3de1c3b05 #F1F3F7
+package "core/certificate / other files" as n566fb779d3c5f #F1F3F7
+n27b10f5bee334 ..> n829a60803dc88 : include
+n27b10f5bee334 ..> n843876b1829a9 : include
+n505f2cfc90f04 ..> n3f6f3de1c3b05 : include
+n505f2cfc90f04 ..> n829a60803dc88 : include
+n505f2cfc90f04 ..> n843876b1829a9 : include
+n505f2cfc90f04 ..> nbd6cf79c132b5 : include
+n57239bb23c8ca ..> ne2f123600b76a : include
+n7c6bde97531c3 ..> n7bdbec3df43cd : include
+n7c6bde97531c3 ..> n829a60803dc88 : include
+n7c6bde97531c3 ..> n843876b1829a9 : include
+nbd6cf79c132b5 ..> n566fb779d3c5f : include
+nbd6cf79c132b5 ..> n7bdbec3df43cd : include
+nbd6cf79c132b5 ..> n829a60803dc88 : include
+nbd6cf79c132b5 ..> n843876b1829a9 : include
+nbd6cf79c132b5 ..> nd0415ffa8a4d3 : include
+nc089a92f5b6ec ..> n27b10f5bee334 : include
+nc6117903ab573 ..> n7c6bde97531c3 : include
+ncc0fa8ef83166 ..> n505f2cfc90f04 : include
+ncc0fa8ef83166 ..> n7bdbec3df43cd : include
+ncc0fa8ef83166 ..> nbd6cf79c132b5 : include
+nd0415ffa8a4d3 ..> n7bdbec3df43cd : include
+nd0415ffa8a4d3 ..> n829a60803dc88 : include
+nd0415ffa8a4d3 ..> n843876b1829a9 : include
+ne2f123600b76a ..> n27b10f5bee334 : include
+ne2f123600b76a ..> n7bdbec3df43cd : include
+ne2f123600b76a ..> n7c6bde97531c3 : include
+ne2f123600b76a ..> n829a60803dc88 : include
+ne2f123600b76a ..> n843876b1829a9 : include
+ne2f123600b76a ..> nbd6cf79c132b5 : include
+ne2f123600b76a ..> nd0415ffa8a4d3 : include
+ne67cb06ad3a40 ..> nbd6cf79c132b5 : include
+nef778bcc04e58 ..> nd0415ffa8a4d3 : include
+@enduml

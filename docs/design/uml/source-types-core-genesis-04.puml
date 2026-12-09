@@ -1,0 +1,74 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/genesis / C++ type declarations 19-24
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::genesis::UnlockedKeypair\ncore/genesis/recovery_package.hpp:20" as c301f42bdf3907ab9 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/genesis/recovery_package.hpp#L20]] {
+  + Bytes public_key;
+  + Bytes secret_key;
+}
+class "smo::genesis::RecoveryPackageV1\ncore/genesis/recovery_package.hpp:30" as c9226ae2c764ca1b1 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/genesis/recovery_package.hpp#L30]] {
+  + std::string mesh_id;
+  + std::string root_public_key;
+  + Bytes root_keypair_encrypted;
+  + uint32_t manifest_revision = 1;
+  + uint32_t manifest_schema = 1;
+  + std::string genesis_manifest_json;
+  + uint64_t created_at = 0;
+  + smo::kdf::Argon2idParams recovery_params;
+  + Result<Bytes> serialize() const;
+  + static Result<RecoveryPackageV1> deserialize(BytesView data);
+  + bool verify_passphrase(const std::string& passphrase) const;
+  + Result<RootSession> unlock(const std::string& passphrase, const SignerImpl& signer, RngRef& rng) const;
+  + Result<UnlockedKeypair> unlock_keypair(const std::string& passphrase) const;
+}
+class "smo::genesis::ShamirSharePackage\ncore/genesis/recovery_package.hpp:51" as c40cf8de5b24386ea <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/genesis/recovery_package.hpp#L51]] {
+  + uint8_t shareholder_index;
+  + Bytes encrypted_share;
+  + smo::kdf::Argon2idParams kdf_params;
+  + Result<Bytes> serialize() const;
+  + static Result<ShamirSharePackage> deserialize(BytesView data);
+  + Result<crypto::ShamirShare> unlock_share(const std::string& passphrase) const;
+}
+class "smo::genesis::RecoveryPackageV2\ncore/genesis/recovery_package.hpp:65" as c0e5b243a39822833 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/genesis/recovery_package.hpp#L65]] {
+  + static constexpr uint8_t kVersion = 2;
+  + std::string mesh_id;
+  + std::string root_public_key;
+  + uint32_t manifest_revision = 1;
+  + uint32_t manifest_schema = 2;
+  + std::string genesis_manifest_json;
+  + uint64_t created_at = 0;
+  + uint8_t threshold = 0;
+  + uint8_t total_shares = 0;
+  + std::vector<ShamirSharePackage> shares;
+  + smo::kdf::Argon2idParams default_kdf_params;
+  + Result<Bytes> serialize() const;
+  + static Result<RecoveryPackageV2> deserialize(BytesView data);
+  + Result<crypto::ShamirShare> verify_and_unlock_share(uint8_t shareholder_index, const std::string& passphrase) const;
+  + Result<UnlockedKeypair> recover(const std::vector<std::pair<uint8_t, std::string>>& passphrases) const;
+  + static Result<RecoveryPackageV2> create(const std::string& mesh_id, const UnlockedKeypair& keypair, uint8_t threshold, uint8_t total_shares, const smo::kdf::Argon2idParams& default_kdf_params, const std::vector<std::string>& shareholder_passphrases, RngRef& rng);
+}
+class "smo::genesis::EmergencyRecoveryToken\ncore/genesis/recovery_package.hpp:104" as c355dd632408bbfd1 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/genesis/recovery_package.hpp#L104]] {
+  + Bytes token_blob;
+  + std::string authorized_by;
+  + uint64_t created_at = 0;
+  + uint64_t expires_at = 0;
+  + uint32_t target_epoch = 0;
+  + bool is_valid(uint64_t now_ns) const
+}
+class "smo::genesis::RootSessionState\ncore/genesis/root_session.hpp:18" as cdcb34fe8e28dcddc <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/genesis/root_session.hpp#L18]] {
+  + Inactive = 0
+  + Active = 1
+  + Expired = 2
+  + Consumed = 3
+}
+@enduml

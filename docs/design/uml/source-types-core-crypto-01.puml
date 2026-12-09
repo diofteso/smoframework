@@ -1,0 +1,57 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/crypto / C++ type declarations 1-6
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::aead::AES256GCMProvider\ncore/crypto/aead/aes256_gcm_provider.hpp:23" as c87e26d84c622cfd5 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/aead/aes256_gcm_provider.hpp#L23]] {
+  + static constexpr size_t kKeySize = 32;
+  + static constexpr size_t kNonceSize = 12;
+  + static constexpr size_t kMacSize = 16;
+  + static Bytes encrypt(BytesView plaintext, BytesView aad, BytesView key, BytesView nonce);
+  + static Bytes decrypt(BytesView ciphertext, BytesView aad, BytesView key, BytesView nonce);
+}
+class "smo::aead::XChaCha20Provider\ncore/crypto/aead/xchacha20_provider.hpp:11" as cbc260f0969c3edd7 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/aead/xchacha20_provider.hpp#L11]] {
+  + static constexpr size_t kKeySize = 32;
+  + static constexpr size_t kNonceSize = 24;
+  + static constexpr size_t kMacSize = 16;
+  + static Bytes encrypt(BytesView plaintext, BytesView aad, BytesView key, BytesView nonce);
+  + static Bytes decrypt(BytesView ciphertext, BytesView aad, BytesView key, BytesView nonce);
+}
+class "smo::HashSuite\ncore/crypto/fwd.hpp:12" as c1b37ed459763ef85 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/fwd.hpp#L12]] {
+  + Blake3 = 1
+  + Sha256 = 2
+  + Sha3_256 = 3
+  + XxHash3 = 101
+  + Crc32C = 102
+  + CityHash = 103
+}
+class "smo::EncapsResult\ncore/crypto/fwd.hpp:33" as c563c9710ca70efb8 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/fwd.hpp#L33]] {
+  + Bytes ciphertext;
+  + Bytes shared_secret;
+}
+class "smo::KeypairResult\ncore/crypto/fwd.hpp:39" as c2e1a116c3717c7f7 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/fwd.hpp#L39]] {
+  + Bytes public_key;
+  + Bytes secret_key;
+}
+class "smo::hash::Sha256Provider\ncore/crypto/hash/sha256.hpp:11" as cc4c0c152255aabfc <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/hash/sha256.hpp#L11]] {
+  + static void register_as_default();
+  + Bytes hash(BytesView data) override;
+  + static constexpr size_t kDigestSize = 32;
+  + struct Context
+  + static void init(Context& ctx) noexcept;
+  + static void update(Context& ctx, BytesView data) noexcept;
+  + static void finalize(Context& ctx, BytesMutView out) noexcept;
+  - static void compress(Context& ctx) noexcept;
+}
+class "base: HashProvider" as cc4c0c152255aabfcb0 <<unresolved expression>> #F1F3F7
+cc4c0c152255aabfc --|> cc4c0c152255aabfcb0
+@enduml

@@ -1,0 +1,23 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title contract/kernel / C++ type declarations 7-7
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::KernelIdentityRotateContract\ncontract/kernel/kernel_contracts.hpp:63" as c70738f355f3adcb5 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/contract/kernel/kernel_contracts.hpp#L63]] {
+  + ContractID id() const override;
+  + ContractCategory category() const override
+  + ContractABI abi() const override;
+  + Result<ExecutionResult> execute(const std::string& dag_json, const ExecutionContext& ctx) override;
+}
+class "base: Contract" as c70738f355f3adcb5b0 <<unresolved expression>> #F1F3F7
+c70738f355f3adcb5 --|> c70738f355f3adcb5b0
+@enduml

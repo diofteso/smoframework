@@ -1,0 +1,62 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/consensus / C++ type declarations 1-6
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::consensus::RaftRole\ncore/consensus/raft_log.hpp:14" as cdd0382b3a59459c9 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/consensus/raft_log.hpp#L14]] {
+  + Follower = 0
+  + Candidate = 1
+  + Leader = 2
+}
+class "smo::consensus::RaftLogEntry\ncore/consensus/raft_log.hpp:21" as cb4fc52327864672c <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/consensus/raft_log.hpp#L21]] {
+  + uint64_t term = 0;
+  + uint64_t index = 0;
+  + Bytes data;
+  + bool is_noop = false;
+}
+class "smo::consensus::RaftState\ncore/consensus/raft_log.hpp:29" as cb2688d75b5b9d70a <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/consensus/raft_log.hpp#L29]] {
+  + RaftRole role = RaftRole::Follower;
+  + uint64_t current_term = 0;
+  + uint64_t commit_index = 0;
+  + uint64_t last_applied = 0;
+  + std::string leader_id;
+  + uint64_t log_size = 0;
+}
+class "smo::consensus::RaftConfig\ncore/consensus/raft_log.hpp:39" as ca4a08bf2786dbe52 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/consensus/raft_log.hpp#L39]] {
+  + std::string node_id;
+  + std::vector<std::string> peer_ids;
+  + uint64_t heartbeat_interval_ms = 100;
+  + uint64_t election_timeout_min_ms = 300;
+  + uint64_t election_timeout_max_ms = 500;
+  + uint64_t max_log_entries_per_append = 100;
+}
+class "smo::consensus::RaftLog\ncore/consensus/raft_log.hpp:49" as c90ce078d436ce26b <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/consensus/raft_log.hpp#L49]] {
+  + virtual ~RaftLog() = default;
+  + virtual Result<uint64_t> append(const RaftLogEntry& entry) = 0;
+  + virtual Result<RaftLogEntry> get(uint64_t index) const = 0;
+  + virtual Result<void> truncate(uint64_t from_index) = 0;
+  + virtual Result<std::vector<RaftLogEntry>> range(uint64_t start, uint64_t end) const = 0;
+  + virtual uint64_t last_index() const noexcept = 0;
+  + virtual uint64_t last_term() const noexcept = 0;
+  + virtual uint64_t size() const noexcept = 0;
+}
+class "smo::consensus::RaftEngine\ncore/consensus/raft_log.hpp:63" as c56abfa2f756c077e <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/consensus/raft_log.hpp#L63]] {
+  + virtual ~RaftEngine() = default;
+  + virtual void start() = 0;
+  + virtual void stop() = 0;
+  + virtual RaftState state() const = 0;
+  + virtual Result<uint64_t> propose(const Bytes& data) = 0;
+  + virtual Result<Bytes> read_quorum(const std::string& key) = 0;
+  + using CommitCallback = std::function<void(uint64_t index, const Bytes& data)>;
+  + virtual void on_commit(CommitCallback cb) = 0;
+}
+@enduml

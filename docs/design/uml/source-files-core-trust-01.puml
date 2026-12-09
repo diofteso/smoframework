@@ -1,0 +1,32 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/trust / source paths 1-4
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "core/trust/trust.cpp\nproject" as nc56bd477d76d5 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/trust/trust.cpp]]
+component "core/trust/trust.hpp\nproject" as n5faa6d3fd3fe7 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/trust/trust.hpp]]
+component "core/trust/witness.cpp\nproject" as n3cd1ed4220247 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/trust/witness.cpp]]
+component "core/trust/witness.hpp\nproject" as nca7a3609f7c3d [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/trust/witness.hpp]]
+package "core/crypto / other files" as n7bdbec3df43cd #F1F3F7
+package "core/errors / other files" as n843876b1829a9 #F1F3F7
+package "core/identity / other files" as nfeadd9843227d #F1F3F7
+package "core / other files" as n829a60803dc88 #F1F3F7
+n3cd1ed4220247 ..> nca7a3609f7c3d : include
+n5faa6d3fd3fe7 ..> n829a60803dc88 : include
+n5faa6d3fd3fe7 ..> n843876b1829a9 : include
+n5faa6d3fd3fe7 ..> nfeadd9843227d : include
+nc56bd477d76d5 ..> n5faa6d3fd3fe7 : include
+nc56bd477d76d5 ..> n7bdbec3df43cd : include
+nca7a3609f7c3d ..> n5faa6d3fd3fe7 : include
+nca7a3609f7c3d ..> n829a60803dc88 : include
+nca7a3609f7c3d ..> nfeadd9843227d : include
+@enduml

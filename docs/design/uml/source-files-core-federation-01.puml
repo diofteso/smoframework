@@ -1,0 +1,74 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/federation / source paths 1-8
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "core/federation/cross_mesh_router.cpp\nproject" as ne51d1efe15c87 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/federation/cross_mesh_router.cpp]]
+component "core/federation/cross_mesh_router.hpp\nproject" as neb669e5a7a809 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/federation/cross_mesh_router.hpp]]
+component "core/federation/federation_handshake.cpp\nproject" as na05af88837222 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/federation/federation_handshake.cpp]]
+component "core/federation/federation_handshake.hpp\nproject" as nfa52bce5b2308 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/federation/federation_handshake.hpp]]
+component "core/federation/gateway.cpp\nproject" as n4ff2fba081ef2 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/federation/gateway.cpp]]
+component "core/federation/gateway.hpp\nproject" as n36580ef48ec2e [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/federation/gateway.hpp]]
+component "core/federation/policy_federation.cpp\nproject" as nf0467beae8539 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/federation/policy_federation.cpp]]
+component "core/federation/policy_federation.hpp\nproject" as nf03de75040b90 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/federation/policy_federation.hpp]]
+package "core/runtime / other files" as n21736609ff6de #F1F3F7
+package "core/crypto / other files" as n7bdbec3df43cd #F1F3F7
+package "core/errors / other files" as n843876b1829a9 #F1F3F7
+package "core / other files" as n829a60803dc88 #F1F3F7
+package "core/session / other files" as ne5a02060d2423 #F1F3F7
+package "core/identity / other files" as nfeadd9843227d #F1F3F7
+package "core/certificate / other files" as n566fb779d3c5f #F1F3F7
+package "core/acl / other files" as nf63af80e7a6ca #F1F3F7
+package "core/discovery / other files" as n2dcabe3ab938f #F1F3F7
+package "core/mesh / other files" as n1d89559a41247 #F1F3F7
+package "core/authority / other files" as n9eb7ab59a592c #F1F3F7
+package "core/trust / other files" as nba77a0d5a8c56 #F1F3F7
+package "storage/policy_store / other files" as n5ba31cf07b170 #F1F3F7
+n36580ef48ec2e ..> n1d89559a41247 : include
+n36580ef48ec2e ..> n2dcabe3ab938f : include
+n36580ef48ec2e ..> n7bdbec3df43cd : include
+n36580ef48ec2e ..> n829a60803dc88 : include
+n36580ef48ec2e ..> n843876b1829a9 : include
+n36580ef48ec2e ..> n9eb7ab59a592c : include
+n36580ef48ec2e ..> nba77a0d5a8c56 : include
+n36580ef48ec2e ..> ne5a02060d2423 : include
+n36580ef48ec2e ..> nf03de75040b90 : include
+n36580ef48ec2e ..> nf63af80e7a6ca : include
+n4ff2fba081ef2 ..> n21736609ff6de : include
+n4ff2fba081ef2 ..> n36580ef48ec2e : include
+n4ff2fba081ef2 ..> n566fb779d3c5f : include
+n4ff2fba081ef2 ..> n7bdbec3df43cd : include
+n4ff2fba081ef2 ..> nf03de75040b90 : include
+n4ff2fba081ef2 ..> nfeadd9843227d : include
+na05af88837222 ..> n21736609ff6de : include
+na05af88837222 ..> n7bdbec3df43cd : include
+na05af88837222 ..> nfa52bce5b2308 : include
+na05af88837222 ..> nfeadd9843227d : include
+ne51d1efe15c87 ..> n21736609ff6de : include
+ne51d1efe15c87 ..> n7bdbec3df43cd : include
+ne51d1efe15c87 ..> neb669e5a7a809 : include
+neb669e5a7a809 ..> n21736609ff6de : include
+neb669e5a7a809 ..> n829a60803dc88 : include
+neb669e5a7a809 ..> n843876b1829a9 : include
+neb669e5a7a809 ..> ne5a02060d2423 : include
+nf03de75040b90 ..> n566fb779d3c5f : include
+nf03de75040b90 ..> n829a60803dc88 : include
+nf03de75040b90 ..> n843876b1829a9 : include
+nf03de75040b90 ..> nf63af80e7a6ca : include
+nf0467beae8539 ..> n21736609ff6de : include
+nf0467beae8539 ..> n5ba31cf07b170 : include
+nf0467beae8539 ..> nf03de75040b90 : include
+nfa52bce5b2308 ..> n566fb779d3c5f : include
+nfa52bce5b2308 ..> n829a60803dc88 : include
+nfa52bce5b2308 ..> n843876b1829a9 : include
+nfa52bce5b2308 ..> ne5a02060d2423 : include
+@enduml

@@ -1,0 +1,46 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/contract / C++ type declarations 85-90
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::contract::native::WorkflowLogResponse\ncore/contract/native/workflow_contracts.hpp:155" as ce6ba383801db7310 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/workflow_contracts.hpp#L155]] {
+  + struct LogEntry
+  + std::vector<LogEntry> logs;
+  + bool has_more = false;
+}
+class "smo::contract::native::WorkflowLogResponse::LogEntry\ncore/contract/native/workflow_contracts.hpp:157" as c4997177cb1d8cacf <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/workflow_contracts.hpp#L157]] {
+  + int64_t timestamp_ns;
+  + std::string level;
+  + std::string step_id;
+  + std::string message;
+}
+class "smo::contract::native::WorkflowScaleRequest\ncore/contract/native/workflow_contracts.hpp:168" as cdb774b514ff250d6 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/workflow_contracts.hpp#L168]] {
+  + std::string workflow_instance_id;
+  + std::string step_name;
+  + int32_t replicas;
+}
+class "smo::contract::native::WorkflowScaleResponse\ncore/contract/native/workflow_contracts.hpp:175" as cfccd82b09798e83e <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/workflow_contracts.hpp#L175]] {
+  + bool scaled = false;
+  + int32_t old_replicas = 0;
+  + int32_t new_replicas = 0;
+}
+class "smo::contract::native::WorkflowRollbackRequest\ncore/contract/native/workflow_contracts.hpp:182" as c5d869d7c010719aa <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/workflow_contracts.hpp#L182]] {
+  + std::string workflow_instance_id;
+  + std::optional<std::string> step_id;
+  + bool force = false;
+}
+class "smo::contract::native::WorkflowRollbackResponse\ncore/contract/native/workflow_contracts.hpp:189" as c5701d2a90aaafcec <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/workflow_contracts.hpp#L189]] {
+  + bool rolled_back = false;
+  + std::vector<std::string> rolled_back_steps;
+  + std::string message;
+}
+@enduml

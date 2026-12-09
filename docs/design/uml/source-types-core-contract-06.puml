@@ -1,0 +1,51 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/contract / C++ type declarations 31-36
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::contract::native::FSReadResponse\ncore/contract/native/fs_contracts.hpp:150" as c2610f5ccf3dcabc8 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/fs_contracts.hpp#L150]] {
+  + std::string path;
+  + std::vector<uint8_t> data;
+  + int64_t offset = 0;
+  + int64_t length = 0;
+  + bool eof = false;
+}
+class "smo::contract::native::FSWriteRequest\ncore/contract/native/fs_contracts.hpp:159" as c4e1f7d1cab72fbc4 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/fs_contracts.hpp#L159]] {
+  + std::string path;
+  + std::vector<uint8_t> data;
+  + int64_t offset = 0;
+  + bool append = false;
+  + bool create = true;
+  + uint32_t mode = 0644;
+}
+class "smo::contract::native::FSWriteResponse\ncore/contract/native/fs_contracts.hpp:169" as ce6ae53621f43cc81 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/fs_contracts.hpp#L169]] {
+  + std::string path;
+  + int64_t bytes_written = 0;
+  + int64_t offset = 0;
+}
+class "smo::contract::native::FSChmodRequest\ncore/contract/native/fs_contracts.hpp:176" as c58d755c88540c79b <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/fs_contracts.hpp#L176]] {
+  + std::string path;
+  + uint32_t mode;
+  + bool recursive = false;
+}
+class "smo::contract::native::FSChmodResponse\ncore/contract/native/fs_contracts.hpp:183" as c0cbeac3e04b5a1f9 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/fs_contracts.hpp#L183]] {
+  + std::string path;
+  + uint32_t old_mode = 0;
+  + uint32_t new_mode = 0;
+}
+class "smo::contract::native::FSChownRequest\ncore/contract/native/fs_contracts.hpp:190" as ccb65bac304e10370 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/fs_contracts.hpp#L190]] {
+  + std::string path;
+  + std::string owner;
+  + std::string group;
+  + bool recursive = false;
+}
+@enduml

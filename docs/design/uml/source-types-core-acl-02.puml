@@ -1,0 +1,71 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/acl / C++ type declarations 7-10
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::acl::PolicyEvaluationContext\ncore/acl/policy_engine.hpp:93" as c049581d5c3f90ac7 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/acl/policy_engine.hpp#L93]] {
+  + std::string session_id;
+  + std::vector<std::string> session_roles;
+  + std::vector<std::string> session_caps;
+  + double session_trust_score = 0.0;
+  + std::string session_mesh_id;
+  + int64_t session_created_at = 0;
+  + std::string request_contract_id;
+  + std::string request_method;
+  + std::string request_params;
+  + std::string node_state;
+  + std::string node_version;
+  + uint64_t node_uptime_ns = 0;
+  + int64_t system_time_ns = 0;
+  + double system_load = 0.0;
+  + int64_t system_mesh_policy_version = 0;
+  + std::string actor_id;
+  + std::string contract_id;
+  + std::unordered_map<std::string, std::string> custom_attributes;
+}
+class "smo::acl::PolicyResult\ncore/acl/policy_engine.hpp:124" as c02100625200dd643 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/acl/policy_engine.hpp#L124]] {
+  + PolicyDecision decision = PolicyDecision::Deny;
+  + std::string reason;
+  + std::vector<std::string> matched_rules;
+  + std::vector<std::string> required_capabilities;
+  + std::vector<std::string> missing_capabilities;
+  + std::vector<std::string> matched_conditions;
+  + std::unordered_map<std::string, std::string> metadata;
+}
+class "smo::acl::PolicyEngine\ncore/acl/policy_engine.hpp:135" as c1f0286bb525bf010 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/acl/policy_engine.hpp#L135]] {
+  + struct Config
+  + PolicyEngine();
+  + explicit PolicyEngine(const Config& config);
+  + ~PolicyEngine();
+  + PolicyEngine(const PolicyEngine&) = delete;
+  + PolicyEngine& operator=(const PolicyEngine&) = delete;
+  + PolicyEngine(PolicyEngine&&) = default;
+  + PolicyEngine& operator=(PolicyEngine&&) = default;
+  + Result<void> load_policies(const std::string& path);
+  + Result<void> load_policy_set(const PolicySet& policy_set);
+  + Result<PolicyResult> evaluate(const PolicyEvaluationContext& context);
+  + Result<bool> check_capability(const std::string& actor_id, const std::string& capability, const std::string& target_id = "");
+  + Result<std::vector<std::string>> get_effective_capabilities(const std::string& actor_id, const std::string& target_id = "");
+  + Result<std::vector<std::string>> list_policies() const;
+  + Result<PolicySet> get_policy(const std::string& name) const;
+  + Result<void> reload();
+  + Result<void> clear_policies();
+  - class Impl;
+  - std::unique_ptr<Impl> impl_;
+}
+class "smo::acl::PolicyEngine::Config\ncore/acl/policy_engine.hpp:138" as c84e50d1065e5d2c5 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/acl/policy_engine.hpp#L138]] {
+  + std::string policy_dir;
+  + bool enable_caching = true;
+  + size_t cache_size = 10000;
+  + int64_t cache_ttl_ns = 5'000'000'000;
+}
+@enduml

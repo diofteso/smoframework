@@ -1,0 +1,105 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/authority / C++ type declarations 1-6
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::authority::MeshAuthority::Impl\ncore/authority/authority.cpp:60" as c6d5a1c09d464e95c <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/authority/authority.cpp#L60]] {
+  + const CryptoProvider* crypto_ = nullptr;
+  + RngRef rng_;
+  + Bytes authority_public_key_;
+  + Bytes authority_secret_key_;
+  + Bytes root_public_key_;
+  + uint64_t epoch_ = 1;
+  + AuthorityKeyRotation rotation_state_;
+  + Bytes pending_authority_secret_key_;
+  + std::unique_ptr<crypto::SignerContext> authority_signer_ctx_;
+  + std::vector<IntermediateCA> intermediate_cas_;
+  + bool has_authority_key() const
+  + bool has_root_public_key() const
+  + Result<void> sign_certificate(Certificate& cert, RngRef& rng)
+  + Result<Certificate> issue_certificate(const CertificateSigningRequest& csr, const std::string& mesh_id)
+  + Result<void> load_intermediate_cas()
+  + Config config_;
+  + std::unique_ptr<NodeRegistry> registry_;
+  + Result<Certificate> sign_with_root_key(Certificate& cert, BytesView root_secret_key, RngRef& rng)
+}
+class "smo::authority::AuthorityKeyRotation\ncore/authority/authority.hpp:20" as c4bcecd752a375055 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/authority/authority.hpp#L20]] {
+  + uint64_t epoch = 1;
+  + Bytes previous_authority_pubkey;
+  + Bytes current_authority_pubkey;
+  + int64_t rotated_at = 0;
+  + std::string rotation_reason;
+  + bool rotation_pending = false;
+}
+class "smo::authority::IntermediateCA\ncore/authority/authority.hpp:33" as c90ee6d2d8b44c4b3 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/authority/authority.hpp#L33]] {
+  + std::string ca_id;
+  + Bytes subject_pubkey;
+  + Bytes issuer_pubkey;
+  + Certificate certificate;
+  + uint64_t epoch = 1;
+  + int64_t created_at = 0;
+  + int64_t expires_at = 0;
+  + std::string status;
+}
+class "smo::authority::MeshAuthority\ncore/authority/authority.hpp:55" as ce2c27580474bc43a <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/authority/authority.hpp#L55]] {
+  + struct Config
+  + MeshAuthority();
+  + ~MeshAuthority();
+  + MeshAuthority(const MeshAuthority&) = delete;
+  + MeshAuthority& operator=(const MeshAuthority&) = delete;
+  + MeshAuthority(MeshAuthority&&) = default;
+  + MeshAuthority& operator=(MeshAuthority&&) = default;
+  + Result<void> init(const CryptoProvider& crypto, RngRef& rng);
+  + Result<void> open(const Config& config);
+  + [[deprecated("Use genesis flow: smo genesis create")]] Result<void> create_mesh_keys(const Config& config, const CryptoProvider& crypto, RngRef& rng, std::string& root_pubkey_out);
+  + Result<void> load_authority_key(const Config& config, std::unique_ptr<crypto::SignerContext> signer_ctx = nullptr);
+  + crypto::SignerContext* authority_signer() const;
+  + Result<std::string> initiate_key_rotation(const std::string& reason = "scheduled", RngRef* rng = nullptr);
+  + Result<void> complete_key_rotation(const Certificate& root_signed_auth_cert, const std::string& recovery_passphrase);
+  + AuthorityKeyRotation get_rotation_state() const;
+  + struct BootstrapSignRequest
+  + Result<Certificate> sign_bootstrap_csr(const BootstrapSignRequest& req);
+  + Result<Certificate> sign_csr(BytesView csr_blob, const std::string& mesh_id);
+  + Result<Bytes> sign_data(BytesView data, RngRef& rng);
+  + Result<void> verify_chain(const CertificateChain& chain) const;
+  + Result<void> revoke_certificate(const std::string& cert_fingerprint, const std::string& reason);
+  + Result<void> add_intermediate_ca(const IntermediateCA& ca);
+  + Result<std::vector<IntermediateCA>> list_intermediate_cas() const;
+  + Result<std::optional<IntermediateCA>> get_intermediate_ca(const std::string& ca_id) const;
+  + Result<void> revoke_intermediate_ca(const std::string& ca_id, const std::string& reason);
+  + NodeRegistry& registry();
+  + const NodeRegistry& registry() const;
+  + bool is_initialized() const
+  + std::string mesh_id() const
+  + uint64_t current_epoch() const;
+  + const Bytes& authority_public_key() const;
+  + const Bytes& root_public_key() const;
+  + RngRef& rng();
+  + const crypto::SignerMetadata& authority_key_metadata() const;
+  - class Impl;
+  - std::unique_ptr<Impl> impl_;
+  - Config config_;
+  - bool initialized_ = false;
+}
+class "smo::authority::MeshAuthority::Config\ncore/authority/authority.hpp:58" as c828bd5333f0ba3d7 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/authority/authority.hpp#L58]] {
+  + std::string mesh_id;
+  + std::string data_dir;
+  + std::string registry_path;
+  + bool hsm_enabled = false;
+}
+class "smo::authority::MeshAuthority::BootstrapSignRequest\ncore/authority/authority.hpp:119" as c3da5f577edc5be57 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/authority/authority.hpp#L119]] {
+  + Bytes csr_blob;
+  + std::string mesh_id;
+  + std::string slot_token;
+  + uint32_t slot_index;
+}
+@enduml

@@ -1,0 +1,96 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/mesh / C++ type declarations 1-6
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::mesh::MeshEvent\ncore/mesh/mesh_fsm.hpp:14" as c884b1556d1d32ce3 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/mesh/mesh_fsm.hpp#L14]] {
+  + StartGenesis = 100
+  + BootstrapReady = 101
+  + AllSlotsFulfilled = 102
+  + EnterMaintenance = 103
+  + ExitMaintenance = 104
+  + TriggerRecovery = 105
+  + RecoveryComplete = 106
+  + Archive = 107
+  + Timeout = -1
+}
+class "smo::mesh::MeshFsm\ncore/mesh/mesh_fsm.hpp:27" as c71b45133d9834e63 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/mesh/mesh_fsm.hpp#L27]] {
+  + FsmInstance fsm;
+  + smo::authority::MeshAuthority* authority_ = nullptr;
+  + MeshFsm();
+  + explicit MeshFsm(smo::authority::MeshAuthority* authority);
+  + Result<void> on_event(MeshEvent event);
+  + MeshState current_state() const;
+  + bool is_online() const;
+  + bool is_bootstrapping() const;
+  + bool is_terminal() const;
+  + std::vector<TransitionRecord> recent_history(size_t n) const;
+  + Result<smo::Certificate> sign_bootstrap_csr(const smo::authority::MeshAuthority::BootstrapSignRequest& req);
+  + static std::vector<TransitionRule> default_rules();
+  + static std::vector<StateTimeout> default_timeouts();
+}
+class "smo::MeshManager::Impl\ncore/mesh/mesh_manager.cpp:179" as cdcdfa3b36d6706a8 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/mesh/mesh_manager.cpp#L179]] {
+  + Config config_;
+  + sqlite3* db_ = nullptr;
+  + std::string current_mesh_id_;
+  + std::unordered_map<std::string, std::shared_ptr<MeshContext>> cache_;
+  + Impl(const Config& config) : config_(config)
+  + ~Impl()
+  + Result<void> open()
+  + void close()
+  + Result<void> create_mesh(const MeshConfig& config, const std::string& name)
+  + Result<void> switch_mesh(const std::string& id_or_name)
+  + std::vector<std::string> list_meshes() const
+  + std::string get_current_mesh_id() const
+  + std::string get_current_mesh_name() const
+  + Result<std::shared_ptr<MeshContext>> get_mesh(const std::string& mesh_id)
+  + std::shared_ptr<MeshContext> load_mesh_context(const std::string& mesh_id) const
+  + Result<std::shared_ptr<MeshContext>> get_mesh_by_name(const std::string& display_name)
+  - std::optional<std::string> find_mesh(const std::string& id, const std::string& name) const
+  - void ensure_default_mesh()
+}
+class "smo::MeshConfig\ncore/mesh/mesh_manager.hpp:35" as cebc82034cbe90960 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/mesh/mesh_manager.hpp#L35]] {
+  + std::string mesh_id;
+  + std::string display_name;
+  + std::string authority_pubkey;
+  + std::string root_pubkey;
+  + std::string hmac_secret;
+  + CryptoSuiteID cipher_suite_id = kSuitePurePQC;
+  + int64_t epoch = 1;
+  + int64_t created_at = 0;
+  + std::string listen_address = "0.0.0.0:7777";
+  + std::vector<std::string> advertise_addresses;
+  + std::vector<std::string> bootstrap_endpoints;
+  + bool bootstrap_configured = false;
+  + std::string mesh_state = "Draft";
+}
+class "smo::MeshPaths\ncore/mesh/mesh_manager.hpp:56" as cee4edd58cef9d410 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/mesh/mesh_manager.hpp#L56]] {
+  + std::string mesh_dir;
+  + std::string mesh_json;
+  + std::string cert_path;
+  + std::string identity_json;
+  + std::string peers_db;
+  + std::string audit_db;
+  + std::string contract_db;
+  + std::string policy_dir;
+  + std::string contracts_dir;
+  + std::string cache_dir;
+  + std::string dumps_dir;
+  + std::string workflow_dir;
+}
+class "smo::MeshContext\ncore/mesh/mesh_manager.hpp:72" as c5af42e63ad10b470 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/mesh/mesh_manager.hpp#L72]] {
+  + MeshConfig config;
+  + std::string display_name;
+  + MeshPaths paths;
+  + MeshContext() = default;
+}
+@enduml

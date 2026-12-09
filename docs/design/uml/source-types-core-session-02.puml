@@ -1,0 +1,117 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/session / C++ type declarations 7-12
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::SessionEvent\ncore/session/session.hpp:62" as c67c152710e007e2f <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/session/session.hpp#L62]] {
+  + OpenRequest = 0
+  + Established = 1
+  + Activate = 2
+  + CompleteContract = 3
+  + Renew = 4
+  + Close = 5
+  + Timeout = 6
+  + Error = 7
+}
+class "smo::Session\ncore/session/session.hpp:81" as c0d8005f111ec7065 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/session/session.hpp#L81]] {
+  + Session() = default;
+  + static Result<Session> create(SessionId id, NodeID peer_id, Certificate peer_cert, CapabilitySet capabilities, int64_t now, uint64_t ttl_ns);
+  + const SessionId& id() const noexcept
+  + SessionState state() const noexcept
+  + const NodeID& peer_id() const noexcept
+  + const Certificate& peer_cert() const noexcept
+  + const CapabilitySet& capabilities() const noexcept
+  + int64_t created_at() const noexcept
+  + int64_t expires_at() const noexcept
+  + int64_t last_active() const noexcept
+  + Result<void> on_event(SessionEvent event, int64_t now) noexcept;
+  + Result<void> renew(int64_t now, uint64_t ttl_ns) noexcept;
+  + bool is_valid_at(int64_t now) const noexcept
+  + bool has_capability(Capability cap) const noexcept
+  + void set_cert_fingerprint(std::string fp)
+  + const std::string& cert_fingerprint() const
+  + SessionSecurityState& security_state() noexcept
+  + const SessionSecurityState& security_state() const noexcept
+  + Result<Channel*> get_or_create_channel(uint16_t channel_id, int64_t now_ns);
+  + Channel* get_channel(uint16_t channel_id);
+  + Result<void> close_channel(uint16_t channel_id, int64_t now_ns);
+  + std::vector<Channel*> list_channels();
+  + bool has_open_channels() const noexcept;
+  + void tick_channels(int64_t now_ns);
+  + Bytes serialize() const;
+  + static Result<Session> deserialize(BytesView data);
+  - SessionId id_
+  - SessionState state_ = SessionState::Closed;
+  - NodeID peer_id_
+  - Certificate peer_cert_;
+  - CapabilitySet capabilities_;
+  - std::string cert_fingerprint_;
+  - int64_t created_at_ = 0;
+  - int64_t expires_at_ = 0;
+  - int64_t last_active_ = 0;
+  - SessionSecurityState security_state_
+  - std::unordered_map<uint16_t, Channel> channels_;
+}
+class "smo::SessionManager\ncore/session/session.hpp:163" as c7b2a4630c93b9e58 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/session/session.hpp#L163]] {
+  + SessionManager() = default;
+  + void set_crl(recovery::CRL* crl)
+  + void set_telemetry(runtime::Telemetry* telemetry)
+  + Result<Session*> open(Session session);
+  + Session* lookup(const SessionId& id);
+  + Result<void> close(const SessionId& id, int64_t now);
+  + size_t invalidate(const NodeID& peer_id);
+  + void on_recovery_approved(const runtime::Event& ev);
+  + Result<void> transition(const SessionId& id, SessionEvent event, int64_t now);
+  + void tick(int64_t now);
+  + void tick_channels(int64_t now);
+  + size_t active_count() const noexcept
+  + void collect_garbage();
+  + Bytes serialize_all() const;
+  + Result<Channel*> get_or_create_channel(const SessionId& session_id, uint16_t channel_id, int64_t now_ns);
+  + Channel* lookup_channel(const SessionId& session_id, uint16_t channel_id);
+  + Result<void> close_channel(const SessionId& session_id, uint16_t channel_id, int64_t now_ns);
+  + std::vector<Channel*> list_channels(const SessionId& session_id);
+  + Result<void> persist(const std::string& path) const;
+  + Result<size_t> recover(const std::string& path, int64_t now);
+  - std::unordered_map<uint64_t, Session> sessions_;
+  - recovery::CRL* crl_ = nullptr;
+  - runtime::Telemetry* telemetry_ = nullptr;
+  - static uint64_t to_key(const SessionId& id);
+}
+class "smo::SessionOpenMsg\ncore/session/session.hpp:250" as cd06f8c268fdf2262 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/session/session.hpp#L250]] {
+  + Bytes nonce;
+  + Bytes signature;
+  + Bytes cert_data;
+  + Bytes serialize() const;
+  + static Result<SessionOpenMsg> deserialize(BytesView data);
+}
+class "smo::SessionCloseMsg\ncore/session/session.hpp:261" as c86e877db4206cd16 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/session/session.hpp#L261]] {
+  + uint8_t reason
+  + Bytes signature;
+  + Bytes serialize() const;
+  + static Result<SessionCloseMsg> deserialize(BytesView data);
+}
+class "smo::PacketTxKey\ncore/session/session_crypto_context.hpp:29" as c567fce90b87f59cb <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/session/session_crypto_context.hpp#L29]] {
+  + PacketTxKey() = default;
+  + PacketTxKey(PacketTxKey&&) noexcept = default;
+  + PacketTxKey& operator=(PacketTxKey&&) noexcept = default;
+  + PacketTxKey(const PacketTxKey&) = delete;
+  + PacketTxKey& operator=(const PacketTxKey&) = delete;
+  + bool valid() const noexcept
+  + bool matches(const PacketRxKey& other) const noexcept;
+  - explicit PacketTxKey(Bytes material) : material_(std::move(material))
+  - Bytes material_;
+  - friend class SessionCryptoContext;
+  - friend class PacketRxKey;
+  - friend Result<void> packet_seal_data(Packet& packet, const PacketTxKey& key, uint64_t sequence);
+}
+@enduml

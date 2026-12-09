@@ -1,0 +1,59 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/contract / C++ type declarations 79-84
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::contract::native::WorkflowStopResponse\ncore/contract/native/workflow_contracts.hpp:101" as c4999927895d49676 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/workflow_contracts.hpp#L101]] {
+  + bool stopped = false;
+  + std::string message;
+  + std::vector<std::string> stopped_steps;
+}
+class "smo::contract::native::WorkflowStatusRequest\ncore/contract/native/workflow_contracts.hpp:108" as c4f868945c35ebe34 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/workflow_contracts.hpp#L108]] {
+  + std::string workflow_instance_id;
+  + bool include_logs = false;
+  + int log_lines = 100;
+}
+class "smo::contract::native::WorkflowStatusResponse\ncore/contract/native/workflow_contracts.hpp:115" as ca11a42e167409b37 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/workflow_contracts.hpp#L115]] {
+  + std::string workflow_instance_id;
+  + std::string status;
+  + std::string current_step;
+  + int32_t progress_percent = 0;
+  + int64_t started_ns = 0;
+  + int64_t estimated_completion_ns = 0;
+  + struct StepStatus
+  + std::vector<StepStatus> steps;
+  + struct WorkflowMetrics
+}
+class "smo::contract::native::WorkflowStatusResponse::StepStatus\ncore/contract/native/workflow_contracts.hpp:124" as ccaf2f0064d7574f9 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/workflow_contracts.hpp#L124]] {
+  + std::string step_id;
+  + std::string name;
+  + std::string status;
+  + int64_t started_ns = 0;
+  + int64_t completed_ns = 0;
+  + int32_t retry_count = 0;
+  + std::string error;
+  + std::string output;
+}
+class "smo::contract::native::WorkflowStatusResponse::WorkflowMetrics\ncore/contract/native/workflow_contracts.hpp:137" as c52ce4e5b3e8675e7 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/workflow_contracts.hpp#L137]] {
+  + int64_t elapsed_ms = 0;
+  + int32_t steps_completed = 0;
+  + int32_t steps_total = 0;
+  + int32_t steps_failed = 0;
+  + int32_t retries = 0;
+}
+class "smo::contract::native::WorkflowLogRequest\ncore/contract/native/workflow_contracts.hpp:147" as c965c1a5475bf4b4a <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/workflow_contracts.hpp#L147]] {
+  + std::string workflow_instance_id;
+  + std::optional<std::string> step_id;
+  + int32_t lines = 100;
+  + bool follow = false;
+}
+@enduml

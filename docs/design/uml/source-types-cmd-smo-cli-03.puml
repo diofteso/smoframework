@@ -1,0 +1,89 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title cmd/smo-cli / C++ type declarations 13-16
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::IntentType\ncmd/smo-cli/intent_parser.hpp:18" as caa24127c5353f974 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/cmd/smo-cli/intent_parser.hpp#L18]] {
+  + Unknown = 0
+  + Execute
+  + Transfer
+  + Filesystem
+  + Process
+  + Deploy
+  + Undeploy
+  + Status
+  + History
+  + Select
+  + Policy
+  + Control
+  + Mesh
+  + Connect
+  + Disconnect
+  + Context
+  + Help
+  + Exit
+  + Discover
+  + Export
+  + Session
+  + Trace
+  + Genesis
+  + Governance
+  + Recovery
+  + Trust
+}
+class "smo::Intent\ncmd/smo-cli/intent_parser.hpp:48" as c2611b701a7b0555c <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/cmd/smo-cli/intent_parser.hpp#L48]] {
+  + IntentType type = IntentType::Unknown;
+  + std::string opcode;
+  + std::vector<std::string> args;
+  + std::unordered_map<std::string, std::string> flags;
+  + std::vector<std::string> node_names;
+  + std::vector<std::string> node_ids;
+  + std::vector<std::string> roles;
+  + std::vector<std::string> tags;
+  + std::string where_expression;
+  + std::string os_filter;
+  + std::string arch_filter;
+  + std::string version_filter;
+  + std::string mesh_filter;
+  + std::optional<std::string> trust_min;
+  + std::optional<std::string> trust_max;
+  + bool nearest = false;
+  + int random_n = 0;
+  + int top_n = 0;
+  + std::string scope;
+  + std::string control;
+  + int timeout_ms = 30000;
+  + int retry_count = 0;
+  + bool dry_run = false;
+  + std::unordered_map<std::string, std::string> kwargs;
+  + std::string selection_name;
+  + bool save_selection = false;
+}
+class "smo::ParsedCommand\ncmd/smo-cli/intent_parser.hpp:86" as ce1a535921aaada5c <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/cmd/smo-cli/intent_parser.hpp#L86]] {
+  + Intent intent;
+  + std::string raw_command;
+  + std::vector<std::string> positional_args;
+}
+class "smo::IntentParser\ncmd/smo-cli/intent_parser.hpp:93" as c94264a65fb8887d0 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/cmd/smo-cli/intent_parser.hpp#L93]] {
+  + explicit IntentParser();
+  + ~IntentParser();
+  + IntentParser(const IntentParser&) = delete;
+  + IntentParser& operator=(const IntentParser&) = delete;
+  + Result<ParsedCommand> parse(const std::vector<std::string>& args) const;
+  + Result<ParsedCommand> parse(const std::string& command_line) const;
+  + Result<void> validate(const Intent& intent) const;
+  + std::string generate_help() const;
+  + std::string generate_usage(const std::string& command) const;
+  - class Impl;
+  - std::unique_ptr<Impl> impl_;
+}
+@enduml

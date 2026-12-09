@@ -1,0 +1,32 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/fsm / C++ type declarations 7-8
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::BootstrapOpcode\ncore/fsm/node_lifecycle_fsm.hpp:55" as c5eab0a0957c6c2ce <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/fsm/node_lifecycle_fsm.hpp#L55]] {
+  + uint32_t value;
+  + const char* name;
+}
+class "smo::NodeLifecycleFSM\ncore/fsm/node_lifecycle_fsm.hpp:84" as cc4a4acdb288c5759 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/fsm/node_lifecycle_fsm.hpp#L84]] {
+  + NodeLifecycleFSM();
+  + Result<void> on_event(NodeLifecycleEvent event);
+  + Result<void> on_timeout();
+  + NodeLifecycleState get_state() const;
+  + std::string state_name() const;
+  + Result<void> check_opcode_allowed(uint32_t opcode) const;
+  + bool is_active() const
+  + void reset();
+  - static std::vector<TransitionRule> build_transitions();
+  - static std::vector<StateTimeout> build_timeouts();
+  - FsmInstance fsm_;
+}
+@enduml

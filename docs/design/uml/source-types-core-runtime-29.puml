@@ -1,0 +1,85 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/runtime / C++ type declarations 169-174
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::runtime::LogLevel\ncore/runtime/structured_logger.hpp:11" as c0d008b75bdced7a6 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/structured_logger.hpp#L11]] {
+  + Debug
+  + Info
+  + Warn
+  + Error
+  + Fatal
+}
+class "smo::runtime::LogEntry\ncore/runtime/structured_logger.hpp:20" as ce1b5ce43f801ad0d <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/structured_logger.hpp#L20]] {
+  + std::string timestamp;
+  + std::string node_id;
+  + std::string mesh_id;
+  + std::string trace_id;
+  + std::string span_id;
+  + std::string session_id;
+  + std::string component;
+  + LogLevel level;
+  + std::string message;
+  + std::unordered_map<std::string, std::string> fields;
+  + std::string level_str() const noexcept;
+  + std::string to_json() const;
+  + std::string to_plaintext() const;
+  + static LogEntry make(std::string component, LogLevel level, std::string message, std::string trace_id = "", std::string span_id = "");
+}
+class "smo::runtime::StructuredLogger\ncore/runtime/structured_logger.hpp:41" as cfa6bc99e3dce11c1 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/structured_logger.hpp#L41]] {
+  + enum class Format
+  + explicit StructuredLogger(Format fmt = Format::Plaintext);
+  + ~StructuredLogger();
+  + void set_format(Format fmt);
+  + void set_node_id(std::string node_id);
+  + void set_mesh_id(std::string mesh_id);
+  + void set_component(std::string component);
+  + void enable_trace_id(bool enable);
+  + void log(LogLevel level, std::string_view message);
+  + void log_with_fields(LogLevel level, std::string_view message, std::unordered_map<std::string, std::string> fields);
+  + void debug(std::string_view msg);
+  + void info(std::string_view msg);
+  + void warn(std::string_view msg);
+  + void error(std::string_view msg);
+  + std::string node_id() const noexcept;
+  + struct Impl;
+  - std::unique_ptr<Impl> impl_;
+}
+class "smo::runtime::StructuredLogger::Format\ncore/runtime/structured_logger.hpp:44" as ce675ccfe33b38a18 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/structured_logger.hpp#L44]] {
+  + Plaintext
+  + Json
+}
+class "smo::runtime::SyncDeltaService\ncore/runtime/sync_delta_service.hpp:23" as ca9635e727bdce678 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/sync_delta_service.hpp#L23]] {
+  + struct Config
+  + using EpochGetter = std::function<uint64_t()>;
+  + using EpochSetter = std::function<void(uint64_t)>;
+  + SyncDeltaService(Config config, smo::sync::SyncService& sync_service, smo::GossipEngine& gossip, smo::recovery::CRL& crl, smo::ManifestStore& manifest_store, smo::PolicyStore& policy_store);
+  + ~SyncDeltaService();
+  + SyncDeltaService(const SyncDeltaService&) = delete;
+  + SyncDeltaService& operator=(const SyncDeltaService&) = delete;
+  + SyncDeltaService(SyncDeltaService&&) noexcept;
+  + SyncDeltaService& operator=(SyncDeltaService&&) = delete;
+  + void register_delta_handlers();
+  - Config config_;
+  - smo::sync::SyncService& sync_service_;
+  - smo::GossipEngine& gossip_;
+  - smo::recovery::CRL& crl_;
+  - smo::ManifestStore& manifest_store_;
+  - smo::PolicyStore& policy_store_;
+  - uint64_t last_crl_epoch_ = 0;
+  - uint64_t last_policy_version_ = 0;
+  - uint64_t last_manifest_epoch_ = 0;
+}
+class "smo::runtime::SyncDeltaService::Config\ncore/runtime/sync_delta_service.hpp:26" as cc5addfda714e8786 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/sync_delta_service.hpp#L26]] {
+  + std::string data_dir;
+}
+@enduml

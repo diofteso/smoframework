@@ -1,0 +1,53 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title tests / C++ type declarations 25-30
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::runtime::MockNetworkService\ntests/unit/core/runtime/test_runtime_context.cpp:83" as c3df30b83a474b876 <<class / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/runtime/test_runtime_context.cpp#L83]] {
+  + Result<void> send(const std::string&, const std::vector<uint8_t>&) override
+  + Result<std::vector<uint8_t>> request(const std::string&, const std::vector<uint8_t>&, uint64_t) override
+}
+class "base: NetworkService" as c3df30b83a474b876b0 <<unresolved expression>> #F1F3F7
+c3df30b83a474b876 --|> c3df30b83a474b876b0
+class "smo::runtime::MockTransportService\ntests/unit/core/runtime/test_runtime_context.cpp:93" as c72a6fdfb6a3d047b <<class / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/runtime/test_runtime_context.cpp#L93]] {
+  + Result<void> send_message(const std::string&, const std::string&, const std::vector<uint8_t>&) override
+  + Result<std::vector<uint8_t>> send_request(const std::string&, const std::string&, const std::vector<uint8_t>&, uint64_t) override
+  + Result<void> broadcast(const std::string&, const std::vector<uint8_t>&) override
+}
+class "base: TransportService" as c72a6fdfb6a3d047bb0 <<unresolved expression>> #F1F3F7
+c72a6fdfb6a3d047b --|> c72a6fdfb6a3d047bb0
+class "smo::runtime::MockSchedulerService\ntests/unit/core/runtime/test_runtime_context.cpp:108" as c4483b8082473d54f <<class / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/runtime/test_runtime_context.cpp#L108]] {
+  + Result<void> schedule_retry(const std::string&, const std::string&, uint64_t) override
+  + Result<void> cancel_scheduled(const std::string&) override
+}
+class "base: SchedulerService" as c4483b8082473d54fb0 <<unresolved expression>> #F1F3F7
+c4483b8082473d54f --|> c4483b8082473d54fb0
+class "smo::runtime::MockAuditService\ntests/unit/core/runtime/test_runtime_context.cpp:115" as c64fc19c87aad3d71 <<class / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/runtime/test_runtime_context.cpp#L115]] {
+  + void emit(const AuditEvent&) override
+}
+class "base: AuditService" as c64fc19c87aad3d71b0 <<unresolved expression>> #F1F3F7
+c64fc19c87aad3d71 --|> c64fc19c87aad3d71b0
+class "smo::runtime::MockHistoryService\ntests/unit/core/runtime/test_runtime_context.cpp:121" as c3e45a016251cff1b <<class / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/runtime/test_runtime_context.cpp#L121]] {
+  + Result<void> record_execution(const std::string&, const std::string&, bool, const std::string&) override
+  + Result<std::vector<std::string>> get_history(const std::string&, size_t) override
+}
+class "base: HistoryService" as c3e45a016251cff1bb0 <<unresolved expression>> #F1F3F7
+c3e45a016251cff1b --|> c3e45a016251cff1bb0
+class "smo::runtime::MockMetricsService\ntests/unit/core/runtime/test_runtime_context.cpp:134" as c3e92b771c593e634 <<class / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/runtime/test_runtime_context.cpp#L134]] {
+  + void increment(const std::string&, int64_t) override
+  + void gauge(const std::string&, double) override
+  + void histogram(const std::string&, double) override
+  + void timing(const std::string&, uint64_t) override
+}
+class "base: MetricsService" as c3e92b771c593e634b0 <<unresolved expression>> #F1F3F7
+c3e92b771c593e634 --|> c3e92b771c593e634b0
+@enduml

@@ -1,0 +1,96 @@
+@startuml sequence-sync-anti-entropy
+title SMO scheduled deltas and anti-entropy stopping points (667c5c0)
+autonumber
+hide footbox
+participant "NodeRuntime::run" as Node
+participant "SyncService" as Sync
+participant "SyncDeltaService callbacks" as Delta
+participant "CRL / PolicyStore / ManifestStore" as Stores
+participant "GossipEngine" as Gossip
+participant "AntiEntropyService" as AE
+participant "DaemonSyncBackend" as Backend
+participant "MembershipTable / Telemetry" as Views
+Node -> Delta : register_delta_handlers() during wire_runtime
+Delta -> Sync : on_delta("crl"/"policy"/"manifest"/"routing"/"contracts", callback)
+Delta -> Gossip : set_delta_handler(Manifest, callback); set_delta_handler(Policy, callback)
+loop each daemon main-loop iteration
+  Node -> Sync : tick(now)
+  alt running_ false
+    Sync --> Node : 0
+  else running
+    loop heartbeat,membership,policy,crl,manifest,routing,contracts in that order
+      Sync -> Sync : due if interval=0, first tick, or interval elapsed
+      opt due and named callback registered
+        Sync -> Delta : callback(name)
+        alt crl
+          Delta -> Stores : entries_since(last_crl_epoch_)
+          opt entries nonempty
+            Delta -> Gossip : queue_delta(CRL, serialized entries)
+          end
+        else policy
+          Delta -> Stores : store_version(); list(); get(name)
+          opt changed version and records
+            Delta -> Gossip : queue_delta(Policy, serialized records)
+          end
+        else manifest
+          Delta -> Stores : latest_epoch(); list_epochs()
+          opt new epochs
+            Delta -> Gossip : queue_delta(Manifest, epoch list)
+          end
+        else routing / contracts
+          Delta --> Sync : success; current callback has no work (stub)
+        end
+      end
+    end
+    opt flags & (1 << 5)
+      Sync -> Gossip : tick(now)
+      note right of Sync
+      The literal mask is source behavior. Given the check order,
+      bit 5 is routing; source comment calls it membership.
+      No corrected schedule is silently substituted.
+      end note
+    end
+  end
+end
+group when incoming registered delta handlers are invoked
+  Gossip -> Delta : Manifest callback(payload)
+  Delta -> Delta : parse count; log received epoch count; return
+  note right of Delta : This branch does not apply a received manifest.
+  Gossip -> Delta : Policy callback(payload)
+  loop bounded records decoded by current parser
+    Delta -> Stores : PolicyStore::deserialize_record(); put(record) if decoded
+  end
+end
+Node -> AE : tick(now) in periodic block
+alt stopped / exchange not due / no peers
+  AE --> Node : return or schedule next exchange
+else exchange due with peers
+  loop TreeID Membership, CRL, Policy, Contract
+    AE -> Backend : compute_tree(id)
+    Backend --> AE : empty MerkleTree(id), epoch=1, rebuilt
+  end
+  AE -> Views : membership.peers(); shuffle / select fanout
+  loop selected nonempty peer NodeID
+    AE -> AE : serialize four tree payloads
+    AE -> AE : printf("Exchange ... 4 trees")
+    AE -> Views : update exchange/payload metrics if supplied
+    note right of AE #FFF4DB
+      STOP: current body does not send this payload or
+      receive/apply peer repair; comments defer integration.
+      No imaginary network arrow or repair acknowledgment.
+    end note
+  end
+  AE -> AE : repairs_done_ += selected fanout; schedule next exchange
+  AE -> Views : publish current repair/fanout gauges if supplied
+end
+note over Backend
+DaemonSyncBackend get_*_delta/get_full_snapshot return empty values.
+Its retained membership/CRL pointers do not populate those methods.
+Source: node_runtime.cpp:255-295.
+end note
+note over Node,Views
+Source: sync_service.cpp:26-77; sync_delta_service.cpp:26-169;
+anti_entropy.cpp:29-129. No runtime tests here.
+Counters/logs/interfaces are not proof of real convergence or consensus.
+end note
+@enduml

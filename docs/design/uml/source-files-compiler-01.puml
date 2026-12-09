@@ -1,0 +1,38 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title compiler / source paths 1-3
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "compiler/compiler.cpp\nproject" as n68dc7955cc7cd [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/compiler/compiler.cpp]]
+component "compiler/compiler.h\nproject" as ne369215eccff3 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/compiler/compiler.h]]
+component "compiler/wasm/wasm_emitter.cpp\nproject" as ndfd016f3d6cd2 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/compiler/wasm/wasm_emitter.cpp]]
+package "compiler/ast / other files" as n3a6c10b280174 #F1F3F7
+package "compiler/parser / other files" as n017b4872b10a4 #F1F3F7
+package "compiler/planner / other files" as nbf74a9db93b50 #F1F3F7
+package "compiler/graph / other files" as ne1bd9671b3715 #F1F3F7
+package "compiler/optimizer / other files" as nf25cb59b108e4 #F1F3F7
+package "compiler/validator / other files" as ncec15590f3463 #F1F3F7
+package "compiler/smir / other files" as ne08b62e1365ce #F1F3F7
+package "core/crypto / other files" as n7bdbec3df43cd #F1F3F7
+package "core/intent / other files" as ndbae13f45eae7 #F1F3F7
+n68dc7955cc7cd ..> n017b4872b10a4 : include
+n68dc7955cc7cd ..> n3a6c10b280174 : include
+n68dc7955cc7cd ..> n7bdbec3df43cd : include
+n68dc7955cc7cd ..> nbf74a9db93b50 : include
+n68dc7955cc7cd ..> ncec15590f3463 : include
+n68dc7955cc7cd ..> ne08b62e1365ce : include
+n68dc7955cc7cd ..> ne1bd9671b3715 : include
+n68dc7955cc7cd ..> ne369215eccff3 : include
+n68dc7955cc7cd ..> nf25cb59b108e4 : include
+ne369215eccff3 ..> ndbae13f45eae7 : include
+ne369215eccff3 ..> ne1bd9671b3715 : include
+@enduml

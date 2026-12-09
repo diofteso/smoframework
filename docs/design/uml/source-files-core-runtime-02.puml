@@ -1,0 +1,95 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/runtime / source paths 19-36
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "core/runtime/contracts/join_contract.cpp\nproject" as n0d828d8d2dd91 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/contracts/join_contract.cpp]]
+component "core/runtime/contracts/join_contract.hpp\nproject" as nf7ef1e0f1ecec [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/contracts/join_contract.hpp]]
+component "core/runtime/contracts/process_contract.cpp\nproject" as n8e0c66f662d37 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/contracts/process_contract.cpp]]
+component "core/runtime/contracts/process_contract.hpp\nproject" as nb40a7fd60bfac [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/contracts/process_contract.hpp]]
+component "core/runtime/contracts/recovery_contract.cpp\nproject" as n1ad41c9970fb9 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/contracts/recovery_contract.cpp]]
+component "core/runtime/contracts/recovery_contract.hpp\nproject" as nfa48895557975 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/contracts/recovery_contract.hpp]]
+component "core/runtime/contracts/trust_contract.cpp\nproject" as n49d5730361da5 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/contracts/trust_contract.cpp]]
+component "core/runtime/contracts/trust_contract.hpp\nproject" as n4bc877e0a74d7 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/contracts/trust_contract.hpp]]
+component "core/runtime/dispatcher.cpp\nproject" as n03d31520d989c [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/dispatcher.cpp]]
+component "core/runtime/dispatcher.hpp\nproject" as n7b7f1b6fd5733 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/dispatcher.hpp]]
+component "core/runtime/event_bus.cpp\nproject" as n857543a24509f [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/event_bus.cpp]]
+component "core/runtime/event_bus.hpp\nproject" as nb8754bc41d45b [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/event_bus.hpp]]
+component "core/runtime/event_registry_service.cpp\nproject" as naf7f6d1ffd7c3 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/event_registry_service.cpp]]
+component "core/runtime/event_registry_service.hpp\nproject" as n118efb2042c35 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/event_registry_service.hpp]]
+component "core/runtime/event_store.cpp\nproject" as nae100d464dba4 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/event_store.cpp]]
+component "core/runtime/event_store.hpp\nproject" as n24db3dbb7d618 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/event_store.hpp]]
+component "core/runtime/execution_engine.cpp\nproject" as n48b55ed54c335 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/execution_engine.cpp]]
+component "core/runtime/execution_engine.hpp\nproject" as n34779c42783f3 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/execution_engine.hpp]]
+package "core/enroll / other files" as n8dbee5c6f8f68 #F1F3F7
+package "core/join / other files" as naee42863b67b4 #F1F3F7
+package "core/bootstrap / other files" as n8083b28bcdc47 #F1F3F7
+package "core/runtime / other files" as n21736609ff6de #F1F3F7
+package "core/crypto / other files" as n7bdbec3df43cd #F1F3F7
+package "core/genesis / other files" as n4ed79a634258e #F1F3F7
+package "core/recovery / other files" as nbc12491657577 #F1F3F7
+package "core/governance / other files" as n3f6f3de1c3b05 #F1F3F7
+package "core/trust / other files" as nba77a0d5a8c56 #F1F3F7
+package "core / other files" as n829a60803dc88 #F1F3F7
+package "core/errors / other files" as n843876b1829a9 #F1F3F7
+package "core/session / other files" as ne5a02060d2423 #F1F3F7
+package "core/discovery / other files" as n2dcabe3ab938f #F1F3F7
+package "core/mesh / other files" as n1d89559a41247 #F1F3F7
+package "core/authority / other files" as n9eb7ab59a592c #F1F3F7
+package "core/network / other files" as n3b842c0fb8b57 #F1F3F7
+package "core/contract / other files" as nad8a249d2827f #F1F3F7
+n03d31520d989c ..> n21736609ff6de : include
+n03d31520d989c ..> n7b7f1b6fd5733 : include
+n0d828d8d2dd91 ..> n21736609ff6de : include
+n0d828d8d2dd91 ..> n8083b28bcdc47 : include
+n0d828d8d2dd91 ..> n8dbee5c6f8f68 : include
+n0d828d8d2dd91 ..> naee42863b67b4 : include
+n0d828d8d2dd91 ..> nf7ef1e0f1ecec : include
+n118efb2042c35 ..> n1d89559a41247 : include
+n118efb2042c35 ..> n21736609ff6de : include
+n118efb2042c35 ..> n2dcabe3ab938f : include
+n118efb2042c35 ..> n3b842c0fb8b57 : include
+n118efb2042c35 ..> n3f6f3de1c3b05 : include
+n118efb2042c35 ..> n9eb7ab59a592c : include
+n118efb2042c35 ..> nb8754bc41d45b : include
+n118efb2042c35 ..> nba77a0d5a8c56 : include
+n118efb2042c35 ..> nbc12491657577 : include
+n118efb2042c35 ..> ne5a02060d2423 : include
+n1ad41c9970fb9 ..> nfa48895557975 : include
+n24db3dbb7d618 ..> n8083b28bcdc47 : include
+n24db3dbb7d618 ..> n829a60803dc88 : include
+n24db3dbb7d618 ..> n843876b1829a9 : include
+n24db3dbb7d618 ..> nad8a249d2827f : include
+n34779c42783f3 ..> n829a60803dc88 : include
+n34779c42783f3 ..> n843876b1829a9 : include
+n34779c42783f3 ..> nad8a249d2827f : include
+n48b55ed54c335 ..> n34779c42783f3 : include
+n49d5730361da5 ..> n4bc877e0a74d7 : include
+n4bc877e0a74d7 ..> n21736609ff6de : include
+n4bc877e0a74d7 ..> nba77a0d5a8c56 : include
+n7b7f1b6fd5733 ..> n21736609ff6de : include
+n857543a24509f ..> nb8754bc41d45b : include
+n8e0c66f662d37 ..> nb40a7fd60bfac : include
+nae100d464dba4 ..> n24db3dbb7d618 : include
+naf7f6d1ffd7c3 ..> n118efb2042c35 : include
+naf7f6d1ffd7c3 ..> n21736609ff6de : include
+nb40a7fd60bfac ..> n21736609ff6de : include
+nb8754bc41d45b ..> n829a60803dc88 : include
+nb8754bc41d45b ..> n843876b1829a9 : include
+nf7ef1e0f1ecec ..> n21736609ff6de : include
+nf7ef1e0f1ecec ..> n7bdbec3df43cd : include
+nf7ef1e0f1ecec ..> n8dbee5c6f8f68 : include
+nfa48895557975 ..> n21736609ff6de : include
+nfa48895557975 ..> n3f6f3de1c3b05 : include
+nfa48895557975 ..> n4ed79a634258e : include
+nfa48895557975 ..> nbc12491657577 : include
+@enduml

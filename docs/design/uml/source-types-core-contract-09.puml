@@ -1,0 +1,71 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/contract / C++ type declarations 49-54
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::contract::native::SyncResponse\ncore/contract/native/transfer_contracts.hpp:69" as c2301559ad7499405 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/transfer_contracts.hpp#L69]] {
+  + bool synced = false;
+  + uint64_t files_copied = 0;
+  + uint64_t files_skipped = 0;
+  + uint64_t files_deleted = 0;
+  + uint64_t bytes_transferred = 0;
+  + double duration_ms = 0;
+  + std::vector<std::string> errors;
+}
+class "smo::contract::native::TransferProgress\ncore/contract/native/transfer_contracts.hpp:80" as ca893984d96ebb6a2 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/transfer_contracts.hpp#L80]] {
+  + std::string file;
+  + uint64_t bytes_transferred = 0;
+  + uint64_t total_size = 0;
+  + double progress = 0.0;
+  + double speed_bps = 0;
+  + double eta_seconds = 0;
+  + std::string status;
+  + std::string error;
+}
+class "smo::contract::native::ProcOpcode\ncore/contract/native/transfer_contracts.hpp:96" as c4dd6b51e8965b797 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/transfer_contracts.hpp#L96]] {
+  + EXEC = 0x01
+  + KILL = 0x02
+  + PS = 0x03
+  + TOP = 0x04
+  + SYSTEMDCTL = 0x05
+  + SERVICE = 0x06
+}
+class "smo::contract::native::ProcExecRequest\ncore/contract/native/transfer_contracts.hpp:106" as c400732e3d5088b21 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/transfer_contracts.hpp#L106]] {
+  + std::string command;
+  + std::vector<std::string> args;
+  + std::string working_dir;
+  + std::unordered_map<std::string, std::string> env;
+  + int64_t timeout_ns = 30'000'000'000;
+  + bool capture_output = true;
+  + bool shell = false;
+  + std::string stdin_data;
+  + uint32_t stdin_fd = 0;
+  + uint32_t stdout_fd = 1;
+  + uint32_t stderr_fd = 2;
+}
+class "smo::contract::native::ProcExecResponse\ncore/contract/native/transfer_contracts.hpp:121" as c8fe57eb5a6beb589 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/transfer_contracts.hpp#L121]] {
+  + int exit_code = -1;
+  + std::string stdout_data;
+  + std::string stderr_data;
+  + int64_t duration_ns = 0;
+  + bool timed_out = false;
+  + bool signalled = false;
+  + int signal = 0;
+  + uint64_t peak_memory_bytes = 0;
+  + uint64_t peak_cpu_ns = 0;
+}
+class "smo::contract::native::ProcKillRequest\ncore/contract/native/transfer_contracts.hpp:134" as c4cfbbf8aca4abf23 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/transfer_contracts.hpp#L134]] {
+  + pid_t pid;
+  + int signal = SIGTERM;
+  + bool force = false;
+}
+@enduml

@@ -1,0 +1,24 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/opcode / source paths 1-3
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "core/opcode/opcode.h\nproject" as n7647d08106d06 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/opcode/opcode.h]]
+component "core/opcode/opcode_registry.cpp\nproject" as n8f9017d24b6d7 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/opcode/opcode_registry.cpp]]
+component "core/opcode/opcode_registry.hpp\nproject" as nee54ce8e26c4e [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/opcode/opcode_registry.hpp]]
+package "core/capability / other files" as nb4445bf45fc16 #F1F3F7
+package "core/errors / other files" as n843876b1829a9 #F1F3F7
+n8f9017d24b6d7 ..> nb4445bf45fc16 : include
+n8f9017d24b6d7 ..> nee54ce8e26c4e : include
+nee54ce8e26c4e ..> n7647d08106d06 : include
+nee54ce8e26c4e ..> n843876b1829a9 : include
+@enduml

@@ -1,0 +1,105 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title cmd/smo-cli / C++ type declarations 7-12
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::ExecutionContext\ncmd/smo-cli/cli_context.hpp:39" as cc1a8f9f95dcff956 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/cmd/smo-cli/cli_context.hpp#L39]] {
+  + ControlLevel control = ControlLevel::Safe;
+  + ExecutionScope scope = ExecutionScope::Single;
+  + int timeout_ms = 30000;
+  + int retry_count = 3;
+  + bool dry_run = false;
+  + std::string policy_name;
+}
+class "smo::SessionContext\ncmd/smo-cli/cli_context.hpp:49" as c0486e6b404bdeb00 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/cmd/smo-cli/cli_context.hpp#L49]] {
+  + std::string node_address;
+  + std::string node_name;
+  + std::string mesh_name;
+  + std::chrono::steady_clock::time_point connected_at;
+  + bool is_active = false;
+}
+class "smo::CLIContext\ncmd/smo-cli/cli_context.hpp:58" as cc4ce0ad89896c2dd <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/cmd/smo-cli/cli_context.hpp#L58]] {
+  + std::string current_mesh;
+  + SelectionContext selection;
+  + ExecutionContext execution;
+  + std::optional<SessionContext> session;
+  + std::string prompt;
+  + std::vector<std::string> history;
+  + std::unordered_map<std::string, SelectionContext> saved_selections;
+  + std::unordered_map<std::string, ExecutionContext> saved_execution_contexts;
+  + std::vector<std::string> context_stack;
+  + std::string data_dir;
+  + std::string node_name;
+  + int port = 5454;
+}
+class "smo::CLIContextManager\ncmd/smo-cli/cli_context.hpp:74" as c5c16bf2ef5775c9e <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/cmd/smo-cli/cli_context.hpp#L74]] {
+  + explicit CLIContextManager();
+  + ~CLIContextManager();
+  + CLIContextManager(const CLIContextManager&) = delete;
+  + CLIContextManager& operator=(const CLIContextManager&) = delete;
+  + Result<void> set_mesh(const std::string& mesh_name);
+  + Result<std::string> get_current_mesh() const;
+  + Result<void> set_selection(const SelectionContext& ctx);
+  + Result<void> clear_selection();
+  + Result<SelectionContext> get_selection() const;
+  + Result<void> save_selection(const std::string& name);
+  + Result<void> load_selection(const std::string& name);
+  + void clear_saved_selections();
+  + Result<void> set_execution_context(const ExecutionContext& ctx);
+  + Result<ExecutionContext> get_execution_context() const;
+  + void set_control_level(ControlLevel level);
+  + ControlLevel get_control_level() const;
+  + void set_scope(ExecutionScope scope);
+  + ExecutionScope get_scope() const;
+  + void set_timeout(int ms);
+  + int get_timeout() const;
+  + void set_retry(int count);
+  + int get_retry() const;
+  + void set_dry_run(bool dry);
+  + bool get_dry_run() const;
+  + Result<void> connect(const std::string& node_address);
+  + Result<void> disconnect();
+  + bool is_connected() const;
+  + std::string get_connected_node() const;
+  + void push_context();
+  + Result<void> pop_context();
+  + std::string get_prompt() const;
+  + void add_history(const std::string& command);
+  + const std::vector<std::string>& get_history() const;
+  + void set_port(int port);
+  + std::optional<int> get_port() const;
+  + void set_data_dir(const std::string& dir);
+  + std::string get_data_dir() const;
+  + void set_node_name(const std::string& name);
+  + std::string get_node_name() const;
+  + Result<void> save_execution_context(const std::string& name);
+  + Result<void> load_execution_context(const std::string& name);
+  + Result<void> initialize(const std::string& data_dir);
+  + Result<std::string> network_execute(const std::string& node_address, uint32_t opcode, const std::string& method, const std::unordered_map<std::string, std::string>& args);
+  - class Impl;
+  - std::unique_ptr<Impl> impl_;
+}
+class "smo::IntentParser::Impl\ncmd/smo-cli/intent_parser.cpp:10" as c505473ca914a955a <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/cmd/smo-cli/intent_parser.cpp#L10]] {
+  + struct CommandDef
+  + Impl()
+  + std::unordered_map<std::string, CommandDef> commands_;
+}
+class "smo::IntentParser::Impl::CommandDef\ncmd/smo-cli/intent_parser.cpp:13" as cee511816ed182fb5 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/cmd/smo-cli/intent_parser.cpp#L13]] {
+  + std::string name;
+  + std::string description;
+  + IntentType type;
+  + std::vector<std::string> aliases;
+  + std::vector<std::string> required_args;
+  + std::vector<std::pair<std::string, std::string>> optional_flags;
+  + bool two_level = false;
+}
+@enduml

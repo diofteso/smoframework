@@ -1,0 +1,56 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/enroll / C++ type declarations 1-5
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::enroll::AutoEnrollConfig\ncore/enroll/auto_enroll.hpp:13" as c1986f84c153bb042 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/enroll/auto_enroll.hpp#L13]] {
+  + std::string data_dir;
+  + std::string mesh_dir;
+  + std::string node_name;
+  + uint16_t port = 5454;
+  + bool daemon_mode = true;
+}
+class "smo::enroll::JoinResult\ncore/enroll/auto_enroll.hpp:22" as ca88948b0d6df8559 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/enroll/auto_enroll.hpp#L22]] {
+  + std::string mesh_id;
+  + std::string role;
+  + std::string profile;
+  + std::vector<std::string> bootstrap_endpoints;
+  + std::string node_name;
+}
+class "smo::enroll::cbor::Major\ncore/enroll/join_token.cpp:17" as ca42e2d7814c384f8 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/enroll/join_token.cpp#L17]] {
+  + Uint = 0 << 5
+  + Bstr = 2 << 5
+  + Text = 3 << 5
+  + Array = 4 << 5
+  + Map = 5 << 5
+}
+class "smo::enroll::Admission\ncore/enroll/join_token.hpp:15" as c0c73b1b698d87aeb <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/enroll/join_token.hpp#L15]] {
+  + std::string role;
+  + std::string profile;
+  + int slot = -1;
+}
+class "smo::enroll::JoinToken\ncore/enroll/join_token.hpp:43" as c1d1cfbe8b78cfaa9 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/enroll/join_token.hpp#L43]] {
+  + uint8_t version = 1;
+  + std::string mesh_id;
+  + int64_t mesh_epoch = 0;
+  + int cipher_suite_id = 0;
+  + std::vector<std::string> bootstrap_endpoints;
+  + Admission admission;
+  + int64_t expiry_unix_sec = 0;
+  + std::string nonce;
+  + std::string issuer;
+  + Bytes signature;
+  + const std::string& token_id() const noexcept
+  + Bytes serialize_payload() const;
+  + static Result<JoinToken> deserialize_payload(BytesView data);
+}
+@enduml

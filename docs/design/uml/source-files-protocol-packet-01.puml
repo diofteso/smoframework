@@ -1,0 +1,37 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title protocol/packet / source paths 1-6
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "protocol/packet/packet.cpp\nproject" as n899451a8c706b [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/protocol/packet/packet.cpp]]
+component "protocol/packet/packet.h\nproject" as n1c84c5ab92601 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/protocol/packet/packet.h]]
+component "protocol/packet/packet_crypto.cpp\nproject" as ndc75be7653c3a [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/protocol/packet/packet_crypto.cpp]]
+component "protocol/packet/packet_crypto.hpp\nproject" as n8621cc11f65c4 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/protocol/packet/packet_crypto.hpp]]
+component "protocol/packet/packet_route.cpp\nproject" as n0c770862c7815 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/protocol/packet/packet_route.cpp]]
+component "protocol/packet/packet_route.hpp\nproject" as ne9a04753a7279 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/protocol/packet/packet_route.hpp]]
+package "core/opcode / other files" as nda07fcf3558b0 #F1F3F7
+package "core/errors / other files" as n843876b1829a9 #F1F3F7
+package "core/crypto / other files" as n7bdbec3df43cd #F1F3F7
+package "core/session / other files" as ne5a02060d2423 #F1F3F7
+n0c770862c7815 ..> nda07fcf3558b0 : include
+n0c770862c7815 ..> ne9a04753a7279 : include
+n1c84c5ab92601 ..> n843876b1829a9 : include
+n1c84c5ab92601 ..> nda07fcf3558b0 : include
+n8621cc11f65c4 ..> n1c84c5ab92601 : include
+n8621cc11f65c4 ..> ne5a02060d2423 : include
+n899451a8c706b ..> n1c84c5ab92601 : include
+n899451a8c706b ..> nda07fcf3558b0 : include
+n899451a8c706b ..> ne9a04753a7279 : include
+ndc75be7653c3a ..> n7bdbec3df43cd : include
+ndc75be7653c3a ..> n8621cc11f65c4 : include
+ne9a04753a7279 ..> nda07fcf3558b0 : include
+@enduml

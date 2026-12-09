@@ -1,0 +1,29 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title storage/session_store / C++ type declarations 1-1
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::SessionStore\nstorage/session_store/session_store.h:14" as c1088f5343cdccf4a <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/storage/session_store/session_store.h#L14]] {
+  + explicit SessionStore(std::string base_path) : base_path_(std::move(base_path))
+  + std::error_code open() noexcept override;
+  + void close() noexcept override;
+  + std::error_code flush() noexcept override;
+  + std::error_code put(const Session& session);
+  + std::optional<Session> get(const SessionId& id);
+  + std::error_code remove(const SessionId& id);
+  + std::error_code expire_before(int64_t timestamp);
+  - std::string base_path_;
+  - std::unique_ptr<SqliteStore> store_;
+}
+class "base: Store" as c1088f5343cdccf4ab0 <<unresolved expression>> #F1F3F7
+c1088f5343cdccf4a --|> c1088f5343cdccf4ab0
+@enduml

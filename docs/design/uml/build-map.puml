@@ -1,0 +1,174 @@
+@startuml
+title SMO tracked build targets — 667c5c0
+left to right direction
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam linetype ortho
+skinparam defaultFontName SansSerif
+
+package "Root-reachable production targets (all syntactic branches)" {
+  component "smo\ncmd/smo/CMakeLists.txt" as T0
+  component "smo-admin\ncmd/smo-admin/CMakeLists.txt" as T1
+  component "smo-cli\ncmd/smo-cli/CMakeLists.txt" as T2
+  component "smo-debug\ncmd/smo-debug/CMakeLists.txt" as T3
+  component "smo-node\ncmd/smo-node/CMakeLists.txt" as T4
+  component "smo_acl\ncore/acl/CMakeLists.txt" as T5
+  component "smo_blake3\nthird_party/blake3/CMakeLists.txt" as T6
+  component "smo_blake3_provider\nproviders/blake3_provider/CMakeLists.txt" as T7
+  component "smo_clipboard\ntooling/platform/CMakeLists.txt" as T8
+  component "smo_compiler\ncompiler/CMakeLists.txt" as T9
+  component "smo_contract\ncontract/CMakeLists.txt" as T10
+  component "smo_core\ncore/CMakeLists.txt" as T11
+  component "smo_federation\ncore/federation/CMakeLists.txt" as T12
+  component "smo_foundation\ncore/runtime/engine/CMakeLists.txt" as T13
+  component "smo_genesis\ncore/genesis/CMakeLists.txt" as T14
+  component "smo_line_editor\ntooling/platform/CMakeLists.txt" as T15
+  component "smo_listener_bindings\ncore/runtime/engine/CMakeLists.txt" as T16
+  component "smo_monocypher\nthird_party/monocypher/CMakeLists.txt" as T17
+  component "smo_observability\ncore/observability/CMakeLists.txt" as T18
+  component "smo_protocol\nprotocol/CMakeLists.txt" as T19
+  component "smo_runtime\ncore/runtime/CMakeLists.txt" as T20
+  component "smo_runtime_engine\ncore/runtime/engine/CMakeLists.txt" as T21
+  component "smo_sqlite3\nthird_party/sqlite3/CMakeLists.txt" as T22
+  component "smo_storage\nstorage/CMakeLists.txt" as T23
+  component "smo_suite1_classical\nproviders/suite1_classical/CMakeLists.txt" as T24
+  component "smo_suite2_modern\nproviders/suite2_modern/CMakeLists.txt" as T25
+  component "smo_suite3_purepqc\nproviders/suite3_purepqc/CMakeLists.txt" as T26
+  component "smo_tcp_transport\ncore/transport/portable/CMakeLists.txt" as T27
+  component "smo_telemetry\ncore/runtime/engine/CMakeLists.txt" as T28
+  component "smo_transport\ntransport/CMakeLists.txt" as T29
+  component "smo_trust\ntrust/CMakeLists.txt" as T30
+}
+package "Fetched / system / imported link items (internals not inventoried)" {
+  component "OpenSSL::Crypto" as T31
+  component "Threads::Threads" as T32
+  component "fmt::fmt" as T33
+  component "oqs" as T34
+  component "simdjson::simdjson" as T35
+  component "spdlog::spdlog" as T36
+  component "user32" as T37
+  component "ws2_32" as T38
+  component "yaml-cpp" as T39
+}
+
+T0 --> T14 : PRIVATE
+T0 --> T15 : PRIVATE
+T0 --> T24 : PRIVATE
+T0 --> T25 : PRIVATE
+T0 --> T26 : PRIVATE [conditional]
+T0 --> T11 : PRIVATE [conditional]
+T0 --> T19 : PRIVATE [conditional]
+T0 --> T30 : PRIVATE [conditional]
+T0 --> T5 : PRIVATE [conditional]
+T0 --> T33 : PRIVATE [conditional]
+T0 --> T36 : PRIVATE [conditional]
+T1 --> T11 : PRIVATE
+T1 --> T14 : PRIVATE
+T1 --> T24 : PRIVATE
+T1 --> T25 : PRIVATE
+T1 --> T26 : PRIVATE [conditional]
+T1 --> T11 : PRIVATE [conditional]
+T1 --> T19 : PRIVATE [conditional]
+T1 --> T30 : PRIVATE [conditional]
+T1 --> T5 : PRIVATE [conditional]
+T1 --> T33 : PRIVATE [conditional]
+T1 --> T36 : PRIVATE [conditional]
+T2 --> T14 : PRIVATE
+T2 --> T15 : PRIVATE
+T2 --> T24 : PRIVATE
+T2 --> T25 : PRIVATE
+T2 --> T26 : PRIVATE [conditional]
+T2 --> T11 : PRIVATE [conditional]
+T2 --> T19 : PRIVATE [conditional]
+T2 --> T30 : PRIVATE [conditional]
+T2 --> T5 : PRIVATE [conditional]
+T2 --> T33 : PRIVATE [conditional]
+T2 --> T36 : PRIVATE [conditional]
+T3 --> T11 : PRIVATE [conditional]
+T3 --> T19 : PRIVATE [conditional]
+T3 --> T30 : PRIVATE [conditional]
+T3 --> T5 : PRIVATE [conditional]
+T3 --> T33 : PRIVATE [conditional]
+T3 --> T36 : PRIVATE [conditional]
+T4 --> T20 : PRIVATE
+T4 --> T11 : PRIVATE
+T4 --> T23 : PRIVATE
+T4 --> T10 : PRIVATE
+T4 --> T24 : PRIVATE
+T4 --> T25 : PRIVATE
+T4 --> T26 : PRIVATE [conditional]
+T4 --> T11 : PRIVATE [conditional]
+T4 --> T19 : PRIVATE [conditional]
+T4 --> T30 : PRIVATE [conditional]
+T4 --> T5 : PRIVATE [conditional]
+T4 --> T33 : PRIVATE [conditional]
+T4 --> T36 : PRIVATE [conditional]
+T5 --> T11 : PUBLIC
+T5 --> T39 : PUBLIC
+T7 --> T11 : PUBLIC
+T7 --> T6 : PRIVATE
+T8 --> T32 : PRIVATE
+T8 --> T37 : PRIVATE [conditional]
+T9 --> T11 : PUBLIC
+T9 --> T35 : PUBLIC
+T10 --> T11 : PUBLIC
+T10 --> T23 : PUBLIC
+T10 --> T7 : PUBLIC
+T11 --> T33 : PUBLIC
+T11 --> T13 : PUBLIC
+T11 --> T28 : PUBLIC
+T11 --> T16 : PUBLIC
+T11 --> T27 : PUBLIC
+T11 --> T7 : PUBLIC
+T11 --> T22 : PUBLIC
+T11 --> T17 : PUBLIC
+T11 --> T31 : PUBLIC
+T11 --> T34 : PUBLIC [conditional]
+T12 --> T11 : PRIVATE
+T12 --> T5 : PRIVATE
+T12 --> T10 : PRIVATE
+T12 --> T23 : PRIVATE
+T12 --> T33 : PRIVATE
+T14 --> T11 : PUBLIC
+T16 --> T13 : PUBLIC
+T18 --> T28 : PUBLIC
+T19 --> T11 : PUBLIC
+T19 --> T35 : PUBLIC
+T20 --> T21 : PUBLIC
+T20 --> T11 : PUBLIC
+T20 --> T23 : PUBLIC
+T20 --> T10 : PUBLIC
+T20 --> T5 : PUBLIC
+T20 --> T18 : PUBLIC
+T20 --> T14 : PUBLIC
+T21 --> T13 : PUBLIC
+T21 --> T28 : PUBLIC
+T21 --> T32 : PUBLIC
+T23 --> T11 : PUBLIC
+T23 --> T19 : PUBLIC
+T23 --> T35 : PUBLIC
+T24 --> T11 : PUBLIC
+T25 --> T11 : PUBLIC
+T25 --> T7 : PUBLIC
+T25 --> T17 : PUBLIC
+T26 --> T11 : PUBLIC
+T26 --> T7 : PUBLIC
+T26 --> T34 : PUBLIC
+T27 --> T13 : PUBLIC
+T27 --> T38 : PUBLIC [conditional]
+T28 --> T13 : PUBLIC
+T28 --> T32 : PUBLIC
+T29 --> T11 : PUBLIC
+T29 --> T19 : PUBLIC
+T30 --> T11 : PUBLIC
+T30 --> T23 : PUBLIC
+
+legend bottom
+Arrows = direct target_link_libraries declarations, not runtime calls.
+Aliases are resolved only when their literal/finite-loop target is known.
+Conditional alternatives are shown together; no CMake predicate was evaluated.
+INTERFACE placeholders, test/benchmark targets and every source file are in build-map.json/md.
+Standalone/package entry points and dormant CMake are distinguished in the inventory.
+No configure, download, build or runtime test was executed.
+endlegend
+@enduml

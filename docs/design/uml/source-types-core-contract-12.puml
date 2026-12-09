@@ -1,0 +1,74 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/contract / C++ type declarations 67-72
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::contract::native::ServiceResponse\ncore/contract/native/transfer_contracts.hpp:248" as c2aeda3596369247d <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/transfer_contracts.hpp#L248]] {
+  + bool success = false;
+  + std::string status;
+  + std::string output;
+  + bool running = false;
+}
+class "smo::contract::native::WorkflowEngine\ncore/contract/native/workflow_contracts.cpp:20" as c5bd2b2c9ecc765ce <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/workflow_contracts.cpp#L20]] {
+  + struct Config
+  + explicit WorkflowEngine(const Config& config =
+  + Result<std::string> deploy(const WorkflowDeployRequest& req)
+  + Result<void> validate(const YAML::Node& doc)
+  + Result<std::string> start(const WorkflowStartRequest& req)
+  + Result<std::string> stop(const WorkflowStopRequest& req)
+  + Result<std::string> status(const WorkflowStatusRequest& req)
+  + Result<std::string> logs(const WorkflowLogRequest& req)
+  + Result<std::string> scale(const WorkflowScaleRequest& req)
+  + Result<std::string> rollback(const WorkflowRollbackRequest& req)
+  + Result<std::string> upgrade(const WorkflowUpgradeRequest& req)
+  + Result<std::string> validate(const WorkflowValidateRequest& req)
+  - Config config_;
+  - std::unordered_set<std::string> step_names;
+}
+class "smo::contract::native::WorkflowEngine::Config\ncore/contract/native/workflow_contracts.cpp:23" as c2dad8ffa67a5dfcf <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/workflow_contracts.cpp#L23]] {
+  + size_t max_parallel_workflows = 10;
+  + size_t max_parallel_steps = 4;
+  + int64_t default_timeout_ms = 3600000;
+  + bool auto_rollback_on_failure = true;
+}
+class "smo::contract::native::WorkflowOpcode\ncore/contract/native/workflow_contracts.hpp:18" as c435e83184cb133e3 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/workflow_contracts.hpp#L18]] {
+  + DEPLOY = 0x01
+  + UNDEPLOY = 0x02
+  + START = 0x03
+  + STOP = 0x04
+  + STATUS = 0x05
+  + LOG = 0x06
+  + SCALE = 0x07
+  + ROLLBACK = 0x08
+  + UPGRADE = 0x09
+  + VALIDATE = 0x0A
+}
+class "smo::contract::native::WorkflowDefinition\ncore/contract/native/workflow_contracts.hpp:32" as cd18b1a9dd3fbf14d <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/workflow_contracts.hpp#L32]] {
+  + std::string name;
+  + std::string version;
+  + std::string description;
+  + struct Step
+  + std::vector<Step> steps;
+  + struct WorkflowConfig
+}
+class "smo::contract::native::WorkflowDefinition::Step\ncore/contract/native/workflow_contracts.hpp:38" as cb5e1293acc6ecdbe <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/workflow_contracts.hpp#L38]] {
+  + std::string name;
+  + std::string contract_id;
+  + std::unordered_map<std::string, std::string> params;
+  + std::vector<std::string> depends_on;
+  + bool required = true;
+  + int32_t timeout_ms = 30000;
+  + int32_t retry_count = 3;
+  + std::string on_failure;
+  + std::unordered_map<std::string, std::string> env;
+}
+@enduml

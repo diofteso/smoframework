@@ -1,0 +1,68 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/runtime / C++ type declarations 145-150
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::runtime::Scheduler::Config\ncore/runtime/scheduler.hpp:85" as cd1a8a9a529fb8544 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/scheduler.hpp#L85]] {
+  + size_t max_concurrent_tasks = 100;
+  + size_t worker_threads = 4;
+  + int64_t scheduling_interval_ns = 100'000'000;
+  + bool enable_preemption = true;
+  + bool enable_priority_boost = true;
+}
+class "smo::runtime::Scheduler::Stats\ncore/runtime/scheduler.hpp:131" as c454c9805994a0535 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/scheduler.hpp#L131]] {
+  + size_t pending_tasks = 0;
+  + size_t running_tasks = 0;
+  + size_t completed_tasks = 0;
+  + size_t failed_tasks = 0;
+  + size_t registered_nodes = 0;
+  + size_t healthy_nodes = 0;
+  + int64_t avg_queue_time_ns = 0;
+  + int64_t avg_execution_time_ns = 0;
+}
+class "smo::runtime::RetryPolicy\ncore/runtime/scheduler.hpp:153" as cce8b39e03b1b57c5 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/scheduler.hpp#L153]] {
+  + int32_t max_attempts = 3;
+  + int64_t base_delay_ns = 1'000'000'000;
+  + int64_t max_delay_ns = 60'000'000'000;
+  + double backoff_multiplier = 2.0;
+  + double jitter_factor = 0.1;
+  + std::vector<int> retryable_errors;
+  + std::function<bool(uint16_t error_code, const std::string& error)> is_retryable;
+}
+class "smo::runtime::RetryEngine\ncore/runtime/scheduler.hpp:164" as c1956c71b3f7e0338 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/scheduler.hpp#L164]] {
+  + explicit RetryEngine(const RetryPolicy& policy =
+  + ~RetryEngine() = default;
+  + bool is_retryable(uint16_t error_code, const std::string& error_msg) const;
+  + int64_t next_delay(int attempt, uint16_t error_code) const;
+  + template <typename Func> Result<std::string> execute_with_retry(Func&& func, const std::string& context = "")
+  - RetryPolicy policy_;
+}
+class "smo::runtime::ServiceRegistry\ncore/runtime/service_registry.hpp:17" as cf971012d19ad2665 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/service_registry.hpp#L17]] {
+  + ServiceRegistry() = default;
+  + ~ServiceRegistry() = default;
+  + template <typename T> void register_service(const std::string& name, std::shared_ptr<T> instance)
+  + template <typename T> std::shared_ptr<T> get_service(const std::string& name) const
+  + bool has_service(const std::string& name) const
+  + void unregister_service(const std::string& name)
+  + std::vector<std::string> list_services() const
+  - mutable std::mutex mutex_;
+  - std::unordered_map<std::string, std::shared_ptr<void>> services_;
+}
+class "smo::runtime::AuditEvent\ncore/runtime/services/audit_service.hpp:13" as c7a05736a050a7b81 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/services/audit_service.hpp#L13]] {
+  + std::string event_type;
+  + std::string source_id;
+  + std::string correlation_id;
+  + std::string details;
+  + uint64_t timestamp_ns = 0;
+  + std::map<std::string, std::string> tags;
+}
+@enduml

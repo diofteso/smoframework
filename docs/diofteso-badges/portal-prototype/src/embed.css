@@ -1,0 +1,46 @@
+.embed-sample-face {
+  position: relative;
+  display: block;
+}
+.embed-sample-inactive {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: #101828a6;
+  font: 700 12px/1.3 sans-serif;
+  border-radius: 5px;
+}
+.embed-sample-shield .embed-sample-inactive {
+  clip-path: polygon(9% 0, 91% 0, 100% 9%, 100% 66%, 50% 100%, 0 66%, 0 9%);
+}
+.embed-sample-static .diofteso-embed__turn {
+  transform: none !important;
+}
+.embed-options input[type="url"] {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+}
+.embed-options select {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+}
+.embed-panel .panel-note {
+  overflow-wrap: anywhere;
+}
+.embed-code pre {
+  max-height: 320px;
+  overflow: auto;
+}
+@media (max-width: 680px) {
+  .embed-panel .embed-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .embed-panel .embed-options > .button {
+    min-height: 36px;
+    white-space: normal;
+  }
+}

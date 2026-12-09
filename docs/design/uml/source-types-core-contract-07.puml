@@ -1,0 +1,41 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/contract / C++ type declarations 37-42
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::contract::native::FSChownResponse\ncore/contract/native/fs_contracts.hpp:198" as c11f5a7509f2e6895 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/fs_contracts.hpp#L198]] {
+  + std::string path;
+  + std::string old_owner;
+  + std::string old_group;
+  + std::string new_owner;
+  + std::string new_group;
+}
+class "smo::contract::native::FSSymlinkRequest\ncore/contract/native/fs_contracts.hpp:207" as cee5778cd8bb179e1 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/fs_contracts.hpp#L207]] {
+  + std::string target;
+  + std::string link_path;
+}
+class "smo::contract::native::FSSymlinkResponse\ncore/contract/native/fs_contracts.hpp:213" as c5464601c68035d91 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/fs_contracts.hpp#L213]] {
+  + std::string link_path;
+  + std::string target;
+  + bool created = false;
+}
+class "smo::contract::native::FSReadlinkRequest\ncore/contract/native/fs_contracts.hpp:220" as cd64969c2e61e7457 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/fs_contracts.hpp#L220]] {
+  + std::string path;
+}
+class "smo::contract::native::FSReadlinkResponse\ncore/contract/native/fs_contracts.hpp:225" as c81e22b5ead7f5a44 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/fs_contracts.hpp#L225]] {
+  + std::string path;
+  + std::string target;
+}
+class "smo::contract::native::FSRealpathRequest\ncore/contract/native/fs_contracts.hpp:231" as cd81a57e505e8624e <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/fs_contracts.hpp#L231]] {
+  + std::string path;
+}
+@enduml

@@ -1,0 +1,70 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title tests / source paths 37-45
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "tests/unit/protocol/test_packet_crypto.cpp\ntests" as n576b2532f788d [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/protocol/test_packet_crypto.cpp]]
+component "tests/unit/protocol/test_pct.cpp\ntests" as ncf0abc4e404f7 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/protocol/test_pct.cpp]]
+component "tests/unit/protocol/test_protocol.cpp\ntests" as n4a74c1e14b98b [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/protocol/test_protocol.cpp]]
+component "tests/unit/protocol/test_replay_enforcement.cpp\ntests" as n2cc76459b7dbe [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/protocol/test_replay_enforcement.cpp]]
+component "tests/unit/storage/test_storage_stores.cpp\ntests" as ne8df6053b496b [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/storage/test_storage_stores.cpp]]
+component "tests/unit/tooling/test_clipboard.cpp\ntests" as na208cd8ae0498 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/tooling/test_clipboard.cpp]]
+component "tests/unit/tooling/test_line_editor.cpp\ntests" as ne479be4f054c7 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/tooling/test_line_editor.cpp]]
+component "tests/unit/transport/test_transport_highlevel.cpp\ntests" as ndb80fba5c49aa [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/transport/test_transport_highlevel.cpp]]
+component "tests/unit/transport/test_transport_minimal.cpp\ntests" as nf91ad9f843827 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/transport/test_transport_minimal.cpp]]
+package "providers/suite1_classical / other files" as n3f3cf3fb78eb8 #F1F3F7
+package "providers/suite2_modern / other files" as nd8771f8a959c6 #F1F3F7
+package "providers/suite3_purepqc / other files" as n0d91fc717b126 #F1F3F7
+package "storage/policy_store / other files" as n5ba31cf07b170 #F1F3F7
+package "providers/blake3_provider / other files" as nda678e75b16c4 #F1F3F7
+package "core/identity / other files" as nfeadd9843227d #F1F3F7
+package "core/transport / other files" as nd335feea04fbe #F1F3F7
+package "core/session / other files" as ne5a02060d2423 #F1F3F7
+package "core/crypto / other files" as n7bdbec3df43cd #F1F3F7
+package "core/errors / other files" as n843876b1829a9 #F1F3F7
+package "core / other files" as n829a60803dc88 #F1F3F7
+package "core/storage / other files" as n890311443cb25 #F1F3F7
+package "storage/session_store / other files" as n3c82b94153c0f #F1F3F7
+package "storage/audit_store / other files" as n844210ce77470 #F1F3F7
+package "storage/node_store / other files" as ne2ec580df6b25 #F1F3F7
+package "storage/dag_store / other files" as n8c08fca488fca #F1F3F7
+package "storage/trust_store / other files" as n818ba69ff105b #F1F3F7
+package "tooling/platform / other files" as n06697ed490988 #F1F3F7
+package "transport / other files" as nef7af2c7921af #F1F3F7
+package "transport/tcp / other files" as n748f8733c6ca6 #F1F3F7
+package "transport/framing / other files" as n242a173b929af #F1F3F7
+n2cc76459b7dbe ..> n3f3cf3fb78eb8 : include
+n2cc76459b7dbe ..> n7bdbec3df43cd : include
+n2cc76459b7dbe ..> n829a60803dc88 : include
+n2cc76459b7dbe ..> n843876b1829a9 : include
+n2cc76459b7dbe ..> ne5a02060d2423 : include
+na208cd8ae0498 ..> n06697ed490988 : include
+ncf0abc4e404f7 ..> n0d91fc717b126 : include
+ncf0abc4e404f7 ..> n3f3cf3fb78eb8 : include
+ncf0abc4e404f7 ..> n5ba31cf07b170 : include
+ncf0abc4e404f7 ..> nd335feea04fbe : include
+ncf0abc4e404f7 ..> nd8771f8a959c6 : include
+ncf0abc4e404f7 ..> nda678e75b16c4 : include
+ncf0abc4e404f7 ..> nfeadd9843227d : include
+ndb80fba5c49aa ..> n242a173b929af : include
+ndb80fba5c49aa ..> n748f8733c6ca6 : include
+ndb80fba5c49aa ..> nef7af2c7921af : include
+ne479be4f054c7 ..> n06697ed490988 : include
+ne8df6053b496b ..> n3c82b94153c0f : include
+ne8df6053b496b ..> n818ba69ff105b : include
+ne8df6053b496b ..> n844210ce77470 : include
+ne8df6053b496b ..> n890311443cb25 : include
+ne8df6053b496b ..> n8c08fca488fca : include
+ne8df6053b496b ..> ne2ec580df6b25 : include
+nf91ad9f843827 ..> n748f8733c6ca6 : include
+nf91ad9f843827 ..> nef7af2c7921af : include
+@enduml

@@ -1,0 +1,77 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title cmd/smo-cli / source paths 1-7
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "cmd/smo-cli/cli_application.cpp\nproject" as nfcf88cac32538 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/cmd/smo-cli/cli_application.cpp]]
+component "cmd/smo-cli/cli_application.hpp\nproject" as n547386c6ad191 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/cmd/smo-cli/cli_application.hpp]]
+component "cmd/smo-cli/cli_context.cpp\nproject" as n6dae29946b53a [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/cmd/smo-cli/cli_context.cpp]]
+component "cmd/smo-cli/cli_context.hpp\nproject" as n7cfe71a32430d [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/cmd/smo-cli/cli_context.hpp]]
+component "cmd/smo-cli/intent_parser.cpp\nproject" as n5c4471a748517 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/cmd/smo-cli/intent_parser.cpp]]
+component "cmd/smo-cli/intent_parser.hpp\nproject" as n0b349d3489b71 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/cmd/smo-cli/intent_parser.hpp]]
+component "cmd/smo-cli/main.cpp\nproject" as n811e6841dc6a4 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/cmd/smo-cli/main.cpp]]
+package "core/genesis / other files" as n4ed79a634258e #F1F3F7
+package "core/governance / other files" as n3f6f3de1c3b05 #F1F3F7
+package "core/enroll / other files" as n8dbee5c6f8f68 #F1F3F7
+package "core/mesh / other files" as n1d89559a41247 #F1F3F7
+package "core/authority / other files" as n9eb7ab59a592c #F1F3F7
+package "core/opcode / other files" as nda07fcf3558b0 #F1F3F7
+package "providers/suite1_classical / other files" as n3f3cf3fb78eb8 #F1F3F7
+package "providers/suite2_modern / other files" as nd8771f8a959c6 #F1F3F7
+package "providers/suite3_purepqc / other files" as n0d91fc717b126 #F1F3F7
+package "core/crypto / other files" as n7bdbec3df43cd #F1F3F7
+package "tooling/platform / other files" as n06697ed490988 #F1F3F7
+package "core/errors / other files" as n843876b1829a9 #F1F3F7
+package "core/identity / other files" as nfeadd9843227d #F1F3F7
+package "core/transport / other files" as nd335feea04fbe #F1F3F7
+package "protocol/packet / other files" as n2628e8ea859d6 #F1F3F7
+package "core / other files" as n829a60803dc88 #F1F3F7
+package "core/contract / other files" as nad8a249d2827f #F1F3F7
+package "core/acl / other files" as nf63af80e7a6ca #F1F3F7
+n0b349d3489b71 ..> n829a60803dc88 : include
+n0b349d3489b71 ..> n843876b1829a9 : include
+n0b349d3489b71 ..> nad8a249d2827f : include
+n547386c6ad191 ..> n843876b1829a9 : include
+n5c4471a748517 ..> n0b349d3489b71 : include
+n6dae29946b53a ..> n0d91fc717b126 : include
+n6dae29946b53a ..> n2628e8ea859d6 : include
+n6dae29946b53a ..> n3f3cf3fb78eb8 : include
+n6dae29946b53a ..> n7bdbec3df43cd : include
+n6dae29946b53a ..> n7cfe71a32430d : include
+n6dae29946b53a ..> n843876b1829a9 : include
+n6dae29946b53a ..> n8dbee5c6f8f68 : include
+n6dae29946b53a ..> nd335feea04fbe : include
+n6dae29946b53a ..> nfeadd9843227d : include
+n7cfe71a32430d ..> n829a60803dc88 : include
+n7cfe71a32430d ..> n843876b1829a9 : include
+n7cfe71a32430d ..> nad8a249d2827f : include
+n7cfe71a32430d ..> nf63af80e7a6ca : include
+n811e6841dc6a4 ..> n0b349d3489b71 : include
+n811e6841dc6a4 ..> n0d91fc717b126 : include
+n811e6841dc6a4 ..> n3f3cf3fb78eb8 : include
+n811e6841dc6a4 ..> n547386c6ad191 : include
+n811e6841dc6a4 ..> n7cfe71a32430d : include
+nfcf88cac32538 ..> n06697ed490988 : include
+nfcf88cac32538 ..> n0b349d3489b71 : include
+nfcf88cac32538 ..> n0d91fc717b126 : include
+nfcf88cac32538 ..> n1d89559a41247 : include
+nfcf88cac32538 ..> n3f3cf3fb78eb8 : include
+nfcf88cac32538 ..> n3f6f3de1c3b05 : include
+nfcf88cac32538 ..> n4ed79a634258e : include
+nfcf88cac32538 ..> n547386c6ad191 : include
+nfcf88cac32538 ..> n7bdbec3df43cd : include
+nfcf88cac32538 ..> n7cfe71a32430d : include
+nfcf88cac32538 ..> n8dbee5c6f8f68 : include
+nfcf88cac32538 ..> n9eb7ab59a592c : include
+nfcf88cac32538 ..> nd8771f8a959c6 : include
+nfcf88cac32538 ..> nda07fcf3558b0 : include
+@enduml

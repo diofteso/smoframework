@@ -6,6 +6,10 @@
 - Yêu cầu maintainer: đọc discussion/RFC/SPEC và code bằng subagents; ghi docs
   ngay; chưa code, chưa chạy thử nghiệm runtime hay kết nối máy Linux.
 
+Đọc [bản đồ mô hình và tích hợp](./distributed-work-model.md) để xem glossary,
+mapping với Mesh Certificate, sơ đồ và các ranh giới cần bàn. Trang này giữ
+bằng chứng truy nguyên; bản đồ không thay bằng chứng bằng một schema Job mới.
+
 ## Làm rõ mô hình từ maintainer
 
 1. Node đại diện một máy. Mesh là phạm vi mạng mà các node thỏa thuận hợp tác,
@@ -141,7 +145,7 @@ reproduction bypass.
 ```text
 CLI network_execute
   -> PacketDispatcher / registered opcode handler
-  -> ContractRegistryService -> RuntimeBridge
+  -> ContractRegistryService -> middleware pipeline -> RuntimeBridge
   -> RuntimeKernel -> runtime ExecutionPlan -> inline PlanExecutor
   -> contract execution -> RuntimeResult
   -> response adapter / ActionExecutor

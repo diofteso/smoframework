@@ -1,0 +1,21 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title protocol/encryption / C++ type declarations 1-2
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::SymmetricKey\nprotocol/encryption/encryption.h:13" as c59497500c2216bfd <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/protocol/encryption/encryption.h#L13]] {
+  + std::array<uint8_t, 32> value
+}
+class "smo::Nonce\nprotocol/encryption/encryption.h:17" as c5cb26dbdcfccb59a <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/protocol/encryption/encryption.h#L17]] {
+  + std::array<uint8_t, 24> value
+}
+@enduml

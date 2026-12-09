@@ -1,0 +1,26 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/network / source paths 55-56
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "core/network/udp_server.cpp\nproject" as n97a5d0d1c247b [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/udp_server.cpp]]
+component "core/network/udp_server.hpp\nproject" as n3ed0eecf2efad [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/udp_server.hpp]]
+package "core/runtime / other files" as n21736609ff6de #F1F3F7
+package "core/errors / other files" as n843876b1829a9 #F1F3F7
+package "core/transport / other files" as nd335feea04fbe #F1F3F7
+package "core / other files" as n829a60803dc88 #F1F3F7
+n3ed0eecf2efad ..> n829a60803dc88 : include
+n3ed0eecf2efad ..> n843876b1829a9 : include
+n3ed0eecf2efad ..> nd335feea04fbe : include
+n97a5d0d1c247b ..> n21736609ff6de : include
+n97a5d0d1c247b ..> n3ed0eecf2efad : include
+@enduml

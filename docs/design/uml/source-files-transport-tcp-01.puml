@@ -1,0 +1,28 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title transport/tcp / source paths 1-2
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "transport/tcp/tcp_transport.cpp\nproject" as n09ea8e4c55c3b [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/transport/tcp/tcp_transport.cpp]]
+component "transport/tcp/tcp_transport.h\nproject" as nc250c558dc0b4 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/transport/tcp/tcp_transport.h]]
+package "core/errors / other files" as n843876b1829a9 #F1F3F7
+package "core / other files" as n829a60803dc88 #F1F3F7
+package "core/transport / other files" as nd335feea04fbe #F1F3F7
+package "protocol/packet / other files" as n2628e8ea859d6 #F1F3F7
+package "transport / other files" as nef7af2c7921af #F1F3F7
+n09ea8e4c55c3b ..> n2628e8ea859d6 : include
+n09ea8e4c55c3b ..> n829a60803dc88 : include
+n09ea8e4c55c3b ..> n843876b1829a9 : include
+n09ea8e4c55c3b ..> nc250c558dc0b4 : include
+n09ea8e4c55c3b ..> nd335feea04fbe : include
+nc250c558dc0b4 ..> nef7af2c7921af : include
+@enduml

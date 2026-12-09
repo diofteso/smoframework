@@ -1,0 +1,89 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/discovery / C++ type declarations 1-6
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::PeerState\ncore/discovery/discovery.hpp:42" as cb2382d3ef7b4f3da <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/discovery/discovery.hpp#L42]] {
+  + Unknown = 0
+  + Online = 1
+  + Suspect = 2
+  + Offline = 3
+}
+class "smo::MappedAddress\ncore/discovery/discovery.hpp:56" as c38901fdae8ae2cc0 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/discovery/discovery.hpp#L56]] {
+  + std::string ip;
+  + uint16_t port = 0;
+  + bool is_ipv6 = false;
+  + int64_t discovered_at = 0;
+  + bool empty() const noexcept
+  + std::string to_string() const
+}
+class "smo::PeerRecord\ncore/discovery/discovery.hpp:74" as cc9a72708f84ab152 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/discovery/discovery.hpp#L74]] {
+  + NodeID node_id;
+  + std::string display_name;
+  + std::string hostname;
+  + std::string mesh_name;
+  + Role role = Role::Reader;
+  + std::vector<std::string> tags;
+  + std::string platform;
+  + std::string arch;
+  + std::string version;
+  + std::string location;
+  + std::vector<std::string> aliases;
+  + Endpoint endpoint;
+  + MappedAddress mapped_address;
+  + bool relay_capable = false;
+  + PeerState state = PeerState::Unknown;
+  + int64_t last_seen = 0;
+  + int ping_misses = 0;
+  + double rtt_ms = 0.0;
+  + std::vector<network::ice::Candidate> ice_candidates;
+  + Bytes serialize() const;
+  + static Result<PeerRecord> deserialize(BytesView data);
+}
+class "smo::MembershipTable\ncore/discovery/discovery.hpp:103" as c851eb29a25b5198b <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/discovery/discovery.hpp#L103]] {
+  + MembershipTable() = default;
+  + explicit MembershipTable(size_t capacity) : capacity_(capacity)
+  + Result<void> upsert(PeerRecord record);
+  + Result<PeerRecord> lookup(const NodeID& id) const;
+  + Result<PeerRecord> lookup_by_name(const std::string& name) const;
+  + std::vector<PeerRecord> peers() const;
+  + std::vector<PeerRecord> peers_with_state(PeerState state) const;
+  + std::vector<PeerRecord> peers_by_role(Role role) const;
+  + std::vector<PeerRecord> peers_by_tag(const std::string& tag) const;
+  + std::vector<PeerRecord> peers_by_os(const std::string& os) const;
+  + std::vector<PeerRecord> peers_by_arch(const std::string& arch) const;
+  + std::vector<PeerRecord> peers_by_mesh(const std::string& mesh_name) const;
+  + Result<void> remove(const NodeID& id);
+  + size_t count() const noexcept
+  + size_t capacity() const noexcept
+  + void set_capacity(size_t cap) noexcept
+  + Bytes serialize() const;
+  + static Result<MembershipTable> deserialize(BytesView data);
+  - static uint64_t to_key(const NodeID& id);
+  - std::unordered_map<uint64_t, PeerRecord> records_;
+  - size_t capacity_ = 1000;
+}
+class "smo::HealthMonitor\ncore/discovery/discovery.hpp:140" as c78bc275bd69b5934 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/discovery/discovery.hpp#L140]] {
+  + void record_ping(const NodeID& id, int64_t now);
+  + Result<void> record_pong(const NodeID& id, int64_t now);
+  + void tick(MembershipTable& table, int64_t now, int64_t ping_timeout_ns = 5000000000LL, // 5s int max_misses = 3);
+  + PeerState state(const NodeID& id) const;
+  + int ping_misses(const NodeID& id) const;
+  - struct PingRecord
+  - static uint64_t to_key(const NodeID& id);
+  - std::unordered_map<uint64_t, PingRecord> pings_;
+}
+class "smo::HealthMonitor::PingRecord\ncore/discovery/discovery.hpp:155" as c25afe574b481aa63 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/discovery/discovery.hpp#L155]] {
+  + int64_t sent_at;
+  + int misses;
+}
+@enduml

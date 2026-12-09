@@ -1,0 +1,58 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title compiler/smir / C++ type declarations 1-6
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::SmirOpcode\ncompiler/smir/smir.hpp:12" as cfbcbb089adc3cf1c <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/compiler/smir/smir.hpp#L12]] {
+  + Nop = 0x00
+  + Call = 0x01
+  + Load = 0x02
+  + Store = 0x03
+  + Cond = 0x04
+  + Seq = 0x05
+  + Parallel = 0x06
+  + BindInput = 0x07
+  + BindOutput = 0x08
+  + Literal = 0x09
+  + Move = 0x0A
+  + Assert = 0x0B
+  + Debug = 0x0C
+}
+class "smo::SmirOperand\ncompiler/smir/smir.hpp:29" as cedf566e542088e93 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/compiler/smir/smir.hpp#L29]] {
+  + enum Type : uint8_t
+  + Type type
+  + std::string value;
+}
+class "smo::SmirOperand::Type\ncompiler/smir/smir.hpp:31" as c9644f6dcd65fe26c <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/compiler/smir/smir.hpp#L31]] {
+  + None
+  + Literal
+  + Identifier
+  + Temp
+}
+class "smo::SmirInstruction\ncompiler/smir/smir.hpp:42" as c81f22aaf6a881a51 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/compiler/smir/smir.hpp#L42]] {
+  + SmirOpcode opcode
+  + SmirOperand dst;
+  + SmirOperand lhs;
+  + SmirOperand rhs;
+  + std::string annotation;
+}
+class "smo::SmirBasicBlock\ncompiler/smir/smir.hpp:51" as cee193e11ee31cb96 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/compiler/smir/smir.hpp#L51]] {
+  + std::string label;
+  + std::vector<SmirInstruction> instructions;
+}
+class "smo::SmirModule\ncompiler/smir/smir.hpp:57" as cfbb377466b388602 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/compiler/smir/smir.hpp#L57]] {
+  + std::string name;
+  + std::vector<SmirBasicBlock> blocks;
+  + std::map<std::string, std::string> metadata;
+  + std::string to_string() const;
+}
+@enduml

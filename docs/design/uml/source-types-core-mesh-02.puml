@@ -1,0 +1,78 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/mesh / C++ type declarations 7-12
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::MeshManager\ncore/mesh/mesh_manager.hpp:80" as c2abbca72ed9bc3bc <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/mesh/mesh_manager.hpp#L80]] {
+  + struct Config
+  + explicit MeshManager(const Config& config);
+  + ~MeshManager();
+  + MeshManager(const MeshManager&) = delete;
+  + MeshManager& operator=(const MeshManager&) = delete;
+  + MeshManager(MeshManager&&) = default;
+  + MeshManager& operator=(MeshManager&&) = default;
+  + Result<void> initialize();
+  + Result<void> create_mesh(const MeshConfig& config, const std::string& name);
+  + Result<void> delete_mesh(const std::string& mesh_id);
+  + Result<void> join_mesh(const std::string& mesh_id, const std::string& seed_address);
+  + Result<void> leave_mesh(const std::string& mesh_id);
+  + Result<void> switch_mesh(const std::string& mesh_id_or_name);
+  + Result<std::shared_ptr<MeshContext>> get_mesh(const std::string& mesh_id);
+  + Result<std::shared_ptr<MeshContext>> get_mesh_by_name(const std::string& display_name);
+  + Result<std::shared_ptr<MeshContext>> get_current_mesh() const;
+  + std::vector<std::string> list_meshes() const;
+  + std::string get_current_mesh_id() const;
+  + std::string get_current_mesh_name() const;
+  + struct MeshHandle
+  + Result<MeshHandle> open_mesh(const std::string& mesh_id);
+  + Result<const CryptoProvider*> cipher_suite(const std::string& mesh_id) const;
+  + Result<std::string> generate_invite(const std::string& mesh_id, const std::string& role, const std::string& expiry_duration, const std::vector<std::string>& bootstrap_endpoints =
+  + Result<void> publish_mesh(const std::string& mesh_id, const std::string& listen_address, const std::vector<std::string>& advertise_addresses, const std::vector<std::string>& bootstrap_endpoints);
+  + static Result<MeshConfig> load_mesh_config(const std::string& mesh_dir);
+  + void set_join_service(join::JoinService* svc);
+  + void set_bootstrap_service(bootstrap::BootstrapService* svc);
+  + void set_sync_service(sync::SyncService* svc);
+  + join::JoinService* join_service()
+  + bootstrap::BootstrapService* bootstrap_service()
+  + sync::SyncService* sync_service()
+  - class Impl;
+  - std::unique_ptr<Impl> impl_;
+  - join::JoinService* join_service_ = nullptr;
+  - bootstrap::BootstrapService* bootstrap_service_ = nullptr;
+  - sync::SyncService* sync_service_ = nullptr;
+}
+class "smo::MeshManager::Config\ncore/mesh/mesh_manager.hpp:83" as c620aba702eaff587 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/mesh/mesh_manager.hpp#L83]] {
+  + std::string base_data_dir = "";
+  + std::string default_mesh_name = "default";
+}
+class "smo::MeshManager::MeshHandle\ncore/mesh/mesh_manager.hpp:114" as c5605166db2ab32c8 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/mesh/mesh_manager.hpp#L114]] {
+  + std::shared_ptr<MeshContext> context;
+  + ~MeshHandle();
+}
+class "smo::mesh::MeshResolution\ncore/mesh/mesh_resolver.hpp:94" as cccbf030f6c056d2c <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/mesh/mesh_resolver.hpp#L94]] {
+  + std::string name;
+  + std::string dir;
+}
+class "smo::mesh::MeshState\ncore/mesh/mesh_state.hpp:8" as cb6fbdb1275fb8d49 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/mesh/mesh_state.hpp#L8]] {
+  + Draft = 0
+  + Genesis = 1
+  + Bootstrap = 2
+  + Online = 3
+  + Maintenance = 4
+  + Recovery = 5
+  + Archived = 6
+}
+class "smo::mesh::MeshTransition\ncore/mesh/mesh_state.hpp:41" as c5bb757af91f69310 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/mesh/mesh_state.hpp#L41]] {
+  + MeshState from;
+  + MeshState to;
+}
+@enduml

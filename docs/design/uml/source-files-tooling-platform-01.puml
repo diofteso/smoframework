@@ -1,0 +1,24 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title tooling/platform / source paths 1-5
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "tooling/platform/clipboard.cpp\nproject" as n31acb58e246b6 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tooling/platform/clipboard.cpp]]
+component "tooling/platform/clipboard.hpp\nproject" as na4a810ef57d05 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tooling/platform/clipboard.hpp]]
+component "tooling/platform/clipboard_detail.hpp\nproject" as n3d0fdb9589c43 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tooling/platform/clipboard_detail.hpp]]
+component "tooling/platform/line_editor.cpp\nproject" as nda9d4dad663ea [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tooling/platform/line_editor.cpp]]
+component "tooling/platform/line_editor.hpp\nproject" as n6a996d1931321 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tooling/platform/line_editor.hpp]]
+n31acb58e246b6 ..> n3d0fdb9589c43 : include
+n31acb58e246b6 ..> na4a810ef57d05 : include
+n3d0fdb9589c43 ..> na4a810ef57d05 : include
+nda9d4dad663ea ..> n6a996d1931321 : include
+@enduml

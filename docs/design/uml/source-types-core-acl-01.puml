@@ -1,0 +1,87 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/acl / C++ type declarations 1-6
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::acl::PolicyEngine::Impl\ncore/acl/policy_engine.cpp:17" as c040b044590904432 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/acl/policy_engine.cpp#L17]] {
+  + Config config;
+  + std::unordered_map<std::string, PolicySet> policies_;
+  + std::unordered_map<std::string, PolicyResult> cache_;
+  + std::chrono::steady_clock::time_point cache_expiry_;
+  + std::mutex mutex_;
+  + int64_t cache_ttl_ns_;
+  + Impl(const Config& config) : config(config), cache_ttl_ns_(config.cache_ttl_ns)
+  + void load_builtin_presets()
+  + Result<void> load_policy_file(const std::filesystem::path& path)
+  + Result<PolicyResult> evaluate_impl(const PolicyEvaluationContext& context)
+  + bool matches_context(const PolicyRule& rule, const PolicyEvaluationContext& context) const
+  + bool evaluate_expression(const std::string& expr, const PolicyEvaluationContext& context) const
+  + Result<void> load_policies(const std::string& path)
+  + Result<void> load_policy_set(const PolicySet& policy_set)
+  + Result<PolicyResult> evaluate(const PolicyEvaluationContext& context)
+  + Result<bool> check_capability(const std::string& actor_id, const std::string& capability, const std::string& target_id)
+  + Result<std::vector<std::string>> get_effective_capabilities(const std::string& actor_id, const std::string& target_id)
+  + Result<std::vector<std::string>> list_policies() const
+  + Result<PolicySet> get_policy(const std::string& name) const
+  + Result<void> reload()
+  + Result<void> clear_policies()
+  - std::string make_cache_key(const PolicyEvaluationContext& context) const
+}
+class "smo::ControlLevel\ncore/acl/policy_engine.hpp:16" as c40a34c9393cdaf0b <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/acl/policy_engine.hpp#L16]] {
+  + Safe = 0
+  + Normal = 1
+  + Elevated = 2
+  + Force = 3
+  + Emergency = 4
+  + Privileged = 5
+}
+class "smo::ExecutionScope\ncore/acl/policy_engine.hpp:27" as c9eee010fb059ca73 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/acl/policy_engine.hpp#L27]] {
+  + Single = 0
+  + Mesh = 1
+  + Cluster = 2
+  + Global = 3
+  + Quorum = 4
+  + Witness = 5
+}
+class "smo::acl::PolicyDecision\ncore/acl/policy_engine.hpp:45" as c4afec373a0d22d45 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/acl/policy_engine.hpp#L45]] {
+  + Allow = 0
+  + Deny = 1
+  + Conditional = 2
+  + Audit = 3
+  + Sandbox = 4
+  + RateLimit = 5
+  + ReadOnly = 6
+}
+class "smo::acl::PolicyRule\ncore/acl/policy_engine.hpp:56" as c8a523d01b1be9567 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/acl/policy_engine.hpp#L56]] {
+  + std::string name;
+  + std::string description;
+  + int32_t priority = 0;
+  + std::vector<std::string> required_capabilities;
+  + std::vector<std::string> forbidden_capabilities;
+  + std::vector<std::string> required_roles;
+  + std::vector<std::string> forbidden_roles;
+  + PolicyDecision effect = PolicyDecision::Allow;
+  + std::optional<int32_t> min_trust_score;
+  + std::optional<int32_t> max_trust_score;
+  + std::vector<std::string> required_certifications;
+  + std::string mesh_id;
+  + std::string where_expression;
+}
+class "smo::acl::PolicySet\ncore/acl/policy_engine.hpp:83" as c766a18241be2c28d <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/acl/policy_engine.hpp#L83]] {
+  + std::string name;
+  + std::string description;
+  + std::vector<PolicyRule> rules;
+  + std::string version;
+  + int64_t created_at = 0;
+  + std::string created_by;
+}
+@enduml

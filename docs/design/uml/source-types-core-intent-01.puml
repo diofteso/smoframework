@@ -1,0 +1,32 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/intent / C++ type declarations 1-2
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::IntentId\ncore/intent/intent.h:12" as cd062442078f2ae59 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/intent/intent.h#L12]] {
+  + std::string value;
+}
+class "smo::Intent\ncore/intent/intent.h:16" as c81a4c78dd9b70c40 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/intent/intent.h#L16]] {
+  + IntentId id;
+  + Opcode opcode;
+  + std::string requester;
+  + std::string responder;
+  + std::string witness;
+  + std::string scope;
+  + std::vector<std::string> targets;
+  + double trust_min
+  + int32_t parallelism
+  + int64_t created_at
+  + std::string parameters_json;
+  + std::string contract_hint;
+}
+@enduml

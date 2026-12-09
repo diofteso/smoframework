@@ -1,0 +1,20 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title cmd/smo / source paths 1-2
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "cmd/smo/main.cpp\nproject" as nc1ad218608151 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/cmd/smo/main.cpp]]
+component "cmd/smo/main.hpp\nproject" as n3282f15ba308c [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/cmd/smo/main.hpp]]
+package "cmd/smo-cli / other files" as nee6df38b4870d #F1F3F7
+n3282f15ba308c ..> nee6df38b4870d : include
+nc1ad218608151 ..> n3282f15ba308c : include
+@enduml

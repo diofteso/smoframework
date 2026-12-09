@@ -1,0 +1,106 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/network / C++ type declarations 55-60
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::network::udp::HeartbeatService\ncore/network/udp/heartbeat_service.hpp:19" as c558d62e19fb3a2d1 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/udp/heartbeat_service.hpp#L19]] {
+  + struct Config
+  + explicit HeartbeatService(const Config& cfg);
+  + HeartbeatService();
+  + static Config default_config();
+  + ~HeartbeatService()
+  + void set_local_node_id(const NodeID& id) noexcept
+  + Result<void> start(UdpListener& udp_listener, smo::MembershipTable& membership, smo::HealthMonitor& health, smo::network::relay::RelayService* relay_service = nullptr);
+  + void stop();
+  + void tick(int64_t now_ns);
+  + Result<void> handle_pong(const smo::PongMsg& msg, int64_t now_ns, const smo::Endpoint& from);
+  + Result<void> handle_ping(const smo::PingMsg& msg, int64_t now_ns, const smo::Endpoint& from);
+  + using HolePunchCallback = std::function<void(const NodeID&, bool success, const std::string& path)>;
+  + void set_hole_punch_callback(HolePunchCallback cb)
+  + using NatTestStatusCallback = std::function<void(const NodeID&, uint8_t status)>;
+  + void set_nat_test_status_callback(NatTestStatusCallback cb)
+  + struct HolePunchState
+  + enum class NatTestStatus : uint8_t
+  + const Config& config() const noexcept
+  + NatTestStatus get_nat_test_status(const NodeID& id) const;
+  - Config config_;
+  - UdpListener* udp_ = nullptr;
+  - smo::MembershipTable* membership_ = nullptr;
+  - smo::HealthMonitor* health_ = nullptr;
+  - NodeID local_id_;
+  - smo::network::relay::RelayService* relay_service_ = nullptr;
+  - std::atomic<bool> running_
+  - int64_t last_ping_ns_ = 0;
+  - uint64_t ping_sequence_ = 0;
+  - std::unordered_map<uint64_t, HolePunchState> hole_punch_states_;
+  - HolePunchCallback hole_punch_cb_;
+  - NatTestStatusCallback nat_test_status_cb_;
+  - void send_ping_to_all(int64_t now_ns);
+  - void check_peer_health(int64_t now_ns);
+  - Result<void> try_direct_hole_punch(const smo::PeerRecord& rec, int64_t now_ns);
+  - Result<void> try_relay_fallback(const smo::PeerRecord& rec, int64_t now_ns);
+  - void record_hole_punch_result(const NodeID& id, bool success, const std::string& path);
+  - uint64_t peer_key(const NodeID& id) const;
+}
+class "smo::network::udp::HeartbeatService::Config\ncore/network/udp/heartbeat_service.hpp:22" as c3f9e4aa612c17b0e <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/udp/heartbeat_service.hpp#L22]] {
+  + uint32_t ping_interval_ms = 5000;
+  + uint32_t ping_timeout_ms = 3000;
+  + int max_misses = 3;
+  + uint16_t local_port = 0;
+  + bool enable_hole_punch = true;
+}
+class "smo::network::udp::HeartbeatService::HolePunchState\ncore/network/udp/heartbeat_service.hpp:67" as c5a1bbf5b779ebd14 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/udp/heartbeat_service.hpp#L67]] {
+  + int64_t started_at = 0;
+  + int attempts = 0;
+  + bool succeeded = false;
+  + std::string path;
+}
+class "smo::network::udp::HeartbeatService::NatTestStatus\ncore/network/udp/heartbeat_service.hpp:76" as c403e6ce1db503dc4 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/udp/heartbeat_service.hpp#L76]] {
+  + Unknown = 0
+  + Direct = 1
+  + Relay = 2
+  + Blocked = 3
+}
+class "smo::network::udp::UdpSession\ncore/network/udp/udp_transport.hpp:11" as cbd91980516f50a8d <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/udp/udp_transport.hpp#L11]] {
+  + explicit UdpSession(int fd, Endpoint remote, bool owns_fd = true);
+  + ~UdpSession() noexcept override;
+  + UdpSession(const UdpSession&) = delete;
+  + UdpSession& operator=(const UdpSession&) = delete;
+  + friend class UdpListener;
+  + Result<void> send(BytesView data) override;
+  + Result<Bytes> recv(size_t max_bytes) override;
+  + Result<void> close() override;
+  + Endpoint remote_endpoint() const override;
+  + bool is_open() const override;
+  - int fd_;
+  - Endpoint remote_;
+  - bool open_ = true;
+  - bool owns_fd_ = true;
+  - Bytes pending_;
+}
+class "base: TransportSession" as cbd91980516f50a8db0 <<unresolved expression>> #F1F3F7
+cbd91980516f50a8d --|> cbd91980516f50a8db0
+class "smo::network::udp::UdpListener\ncore/network/udp/udp_transport.hpp:38" as c0bcf938fce0f062d <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/udp/udp_transport.hpp#L38]] {
+  + UdpListener(int fd, Endpoint local);
+  + ~UdpListener() noexcept override;
+  + UdpListener(const UdpListener&) = delete;
+  + UdpListener& operator=(const UdpListener&) = delete;
+  + Result<std::unique_ptr<TransportSession>> accept() override;
+  + Result<void> close() override;
+  + Endpoint local_endpoint() const override;
+  + Result<void> send_to(const Endpoint& remote, BytesView data) const;
+  - int fd_;
+  - Endpoint local_;
+}
+class "base: TransportListener" as c0bcf938fce0f062db0 <<unresolved expression>> #F1F3F7
+c0bcf938fce0f062d --|> c0bcf938fce0f062db0
+@enduml

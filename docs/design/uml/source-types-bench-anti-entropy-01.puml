@@ -1,0 +1,45 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title bench/anti_entropy / C++ type declarations 1-3
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "MockSyncBackend\nbench/anti_entropy/anti_entropy.cpp:154" as c87846ea157c1939b <<class / benchmarks>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/bench/anti_entropy/anti_entropy.cpp#L154]] {
+  + MockSyncBackend() = default;
+  + Delta get_membership_delta(const VersionVector&) override
+  + Delta get_crl_delta(const VersionVector&) override
+  + Delta get_policy_delta(const VersionVector&) override
+  + Delta get_contract_delta(const VersionVector&) override
+  + Delta get_full_snapshot(TreeID id) override
+  + MerkleTree compute_tree(TreeID id) override
+}
+class "base: SyncBackend" as c87846ea157c1939bb0 <<unresolved expression>> #F1F3F7
+c87846ea157c1939b --|> c87846ea157c1939bb0
+class "SimpleAntiEntropyService\nbench/anti_entropy/anti_entropy.cpp:236" as c97d69929c3f5e0d1 <<class / benchmarks>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/bench/anti_entropy/anti_entropy.cpp#L236]] {
+  + struct Config
+  + SimpleAntiEntropyService(MembershipTable& table, SyncBackend& backend, Config cfg = Config()) : table_(table), backend_(backend), config_(cfg)
+  + void start()
+  + void stop()
+  + void tick(int64_t now_ns)
+  + uint64_t repairs_done() const
+  - MembershipTable& table_;
+  - SyncBackend& backend_;
+  - Config config_;
+  - std::atomic<bool> running_
+  - std::atomic<uint64_t> repairs_done_
+}
+class "SimpleAntiEntropyService::Config\nbench/anti_entropy/anti_entropy.cpp:239" as c611654fc7cea76c8 <<struct / benchmarks>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/bench/anti_entropy/anti_entropy.cpp#L239]] {
+  + uint64_t interval_ns;
+  + uint32_t fanout;
+  + uint32_t max_delta_entries;
+  + Config() : interval_ns(1'000'000'000), fanout(3), max_delta_entries(500)
+}
+@enduml

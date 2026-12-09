@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 17 84 38" width="168" height="76" fill="none"><defs><linearGradient id="verified-logo-metal" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#34465f" /><stop offset=".25" stop-color="#71839a" /><stop offset=".44" stop-color="#d3dce5" /><stop offset=".51" stop-color="#97a7bb" /><stop offset=".7" stop-color="#3c4c64" /><stop offset="1" stop-color="#71869d" /></linearGradient>
+    <linearGradient id="verified-shine"><stop stop-color="#fff" stop-opacity="0" /><stop offset=".4" stop-color="#fff" stop-opacity="0" /><stop offset=".5" stop-color="#fff" stop-opacity=".9" /><stop offset=".6" stop-color="#fff" stop-opacity="0" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></linearGradient>
+    <pattern id="verified-brushing" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><path d="M0 0V3" stroke="#8291a7" stroke-opacity=".10" stroke-width=".4" /></pattern>
+    <mask id="verified-logo-mask" maskUnits="userSpaceOnUse" x="16.846168376344078" y="15.204977720430108" width="90.31625324731183" height="43.112738580645164"><g transform="translate(17.846168376344078 16.204977720430108) scale(0.3806735053763441) translate(-18 -12)"><g stroke="#ffffff" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+
+    
+    <g>
+      <circle cx="64" cy="28" r="8" fill="none" />
+      <path d="M64 36V108" fill="none" />
+      <path d="M44 52H84" fill="none" />
+      <path d="M30 74                 C30 94 46 108 64 108                C82 108 98 94 98 74                C98 92 86 100 74 96                L64 108                L54 96                C42 100 30 92 30 74 Z" fill="#ffffff" />
+    </g>
+
+    
+    <g transform="translate(100, 0)">
+      
+      <g transform="translate(-23, -17) rotate(-90 64 91)">
+        <path d="M30 74                   C30 94 46 108 64 108                  C82 108 98 94 98 74                  C98 92 86 100 74 96                  L64 108                  L54 96                  C42 100 30 92 30 74 Z" fill="#ffffff" />
+      </g>
+
+      
+      <circle cx="78" cy="100" r="8" fill="none" />
+
+      
+      <path d="M118 36V108" fill="none" />
+      <path d="M98 52H138" fill="none" />
+    </g>
+
+  </g>
+</g></mask>
+    </defs><g mask="url(#verified-logo-mask)">
+        <rect x="17.846168376344078" y="16.204977720430108" width="88.31625324731183" height="41.112738580645164" fill="url(#verified-logo-metal)" />
+        <rect x="17.846168376344078" y="16.204977720430108" width="88.31625324731183" height="41.112738580645164" fill="url(#verified-brushing)" />
+        <g class="verified-shine" transform="translate(-160 0)"><path d="M0 -20H66L20 100H-46Z" fill="url(#verified-shine)" /><animateTransform attributeName="transform" type="translate" values="-160 0;-160 0;380 0;380 0" keyTimes="0;.2;.55;1" dur="12s" repeatCount="indefinite" /></g>
+      </g>
+      </svg>

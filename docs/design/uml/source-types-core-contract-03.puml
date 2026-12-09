@@ -1,0 +1,67 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/contract / C++ type declarations 13-18
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::ExecutionContext\ncore/contract/contract_interface.hpp:18" as c7bf3e16b1f9dd322 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/contract_interface.hpp#L18]] {
+  + std::string session_id;
+  + std::string requester_node_id;
+  + std::string responder_node_id;
+  + std::string scope;
+  + std::string granted_capabilities;
+  + uint64_t deadline_ns
+  + uint32_t max_concurrency
+}
+class "smo::ExecutionResult\ncore/contract/contract_interface.hpp:29" as c2a4af6800cc5cdda <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/contract_interface.hpp#L29]] {
+  + bool success
+  + ContractID contract_id;
+  + std::string dag_hash;
+  + std::string output_json;
+  + uint64_t started_at
+  + uint64_t completed_at
+  + std::vector<Error> errors;
+}
+class "smo::Contract\ncore/contract/contract_interface.hpp:40" as c7e400b2f12ccb3db <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/contract_interface.hpp#L40]] {
+  + virtual ~Contract() = default;
+  + virtual ContractID id() const = 0;
+  + virtual ContractCategory category() const = 0;
+  + virtual ContractABI abi() const = 0;
+  + virtual Result<ExecutionResult> execute(const std::string& dag_json, const ExecutionContext& ctx) = 0;
+}
+class "smo::contract::native::FSOpcode\ncore/contract/native/fs_contracts.hpp:17" as c74eadb3df5ba3a33 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/fs_contracts.hpp#L17]] {
+  + LIST = 0x01
+  + MAKEDIR = 0x02
+  + REMOVE = 0x03
+  + COPY = 0x04
+  + MOVE = 0x05
+  + STAT = 0x06
+  + READ = 0x07
+  + WRITE = 0x10
+  + CREATE = 0x08
+  + CHMOD = 0x09
+  + CHOWN = 0x0A
+  + SYMLINK = 0x0B
+  + READLINK = 0x0C
+  + REALPATH = 0x0D
+}
+class "smo::contract::native::FSListRequest\ncore/contract/native/fs_contracts.hpp:35" as cc9e817612b52a4bb <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/fs_contracts.hpp#L35]] {
+  + std::string path;
+  + bool recursive = false;
+  + bool long_format = false;
+  + bool show_hidden = false;
+}
+class "smo::contract::native::FSListResponse\ncore/contract/native/fs_contracts.hpp:43" as cc0c533c9471a7fa1 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/fs_contracts.hpp#L43]] {
+  + struct Entry
+  + std::vector<Entry> entries;
+  + std::string path;
+}
+@enduml

@@ -1,0 +1,83 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/runtime / C++ type declarations 79-84
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::runtime::OutputManager::StoredResult\ncore/runtime/output_manager.hpp:97" as cb38785a1f6e25359 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/output_manager.hpp#L97]] {
+  + std::string node_id;
+  + std::string contract_id;
+  + std::string execution_id;
+  + std::string status;
+  + std::string error_message;
+  + uint64_t timestamp_ns = 0;
+}
+class "smo::runtime::PlanExecutor\ncore/runtime/plan_executor.hpp:18" as c9fcc1b60a29916c5 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/plan_executor.hpp#L18]] {
+  + struct StepResult
+  + using StepExecutor = std::function<StepResult(const Step&, PlanContext&)>;
+  + PlanExecutor(const ExecutionPlan& plan, StepExecutor executor) : plan_(plan), executor_(std::move(executor))
+  + struct Result
+  + Result execute(PlanContext& ctx)
+  - const ExecutionPlan& plan_;
+  - StepExecutor executor_;
+  - const Step& get_step(const std::string& id) const
+  - static uint64_t now_ns()
+  - void trigger_compensation(PlanContext& ctx)
+  - void process_action(const NextAction& action, const std::string& step_id, PlanContext& ctx)
+}
+class "smo::runtime::PlanExecutor::StepResult\ncore/runtime/plan_executor.hpp:21" as cd1bdb703642d7fa7 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/plan_executor.hpp#L21]] {
+  + bool success = false;
+  + ContractResult output;
+  + RuntimeError error;
+}
+class "smo::runtime::PlanExecutor::Result\ncore/runtime/plan_executor.hpp:32" as c9d095009cef3f971 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/plan_executor.hpp#L32]] {
+  + bool success = false;
+  + std::unordered_map<std::string, std::string> outputs;
+  + RuntimeError error;
+  + std::vector<NextAction> final_actions;
+}
+class "smo::runtime::PolicyMiddleware\ncore/runtime/policy_middleware.hpp:21" as c1ef8a0d3023900c6 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/policy_middleware.hpp#L21]] {
+  + PolicyMiddleware(smo::TrustManager* trust_mgr = nullptr, smo::acl::PolicyEngine* policy_engine = nullptr, NodeLifecycleFSM* lifecycle_fsm = nullptr);
+  + void set_trust_manager(smo::TrustManager& tm)
+  + void set_policy_engine(smo::acl::PolicyEngine& pe)
+  + void set_lifecycle_fsm(NodeLifecycleFSM* fsm)
+  + void set_anonymous(const std::string& contract_id, bool anonymous = true);
+  + bool is_anonymous(const std::string& contract_id) const;
+  + std::string name() const override
+  + Result<void> process(PacketContext& ctx) override;
+  - smo::TrustManager* trust_mgr_ = nullptr;
+  - smo::acl::PolicyEngine* policy_engine_ = nullptr;
+  - NodeLifecycleFSM* lifecycle_fsm_ = nullptr;
+  - std::unordered_set<std::string> anonymous_contracts_;
+}
+class "base: Middleware" as c1ef8a0d3023900c6b0 <<unresolved expression>> #F1F3F7
+c1ef8a0d3023900c6 --|> c1ef8a0d3023900c6b0
+class "smo::runtime::ProtocolService\ncore/runtime/protocol_service.hpp:49" as c9caa699d5e65ce40 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/protocol_service.hpp#L49]] {
+  + struct Config
+  + using SendFn = std::function<smo::Result<void>(smo::BytesView)>;
+  + ProtocolService(Config config, smo::DiscoveryEngine& discovery, smo::MeshManager& mesh_manager, smo::authority::MeshAuthority& authority, smo::recovery::CRL& crl, const smo::NodeID& local_id, const smo::PeerRecord& self_record);
+  + ~ProtocolService();
+  + ProtocolService(const ProtocolService&) = delete;
+  + ProtocolService& operator=(const ProtocolService&) = delete;
+  + ProtocolService(ProtocolService&&) noexcept;
+  + ProtocolService& operator=(ProtocolService&&) noexcept = delete;
+  + void register_raw_handler(smo::network::PacketDispatcher& dispatcher);
+  + void register_bootstrap_handler(smo::network::PacketDispatcher& dispatcher, smo::mesh::MeshFsm* mesh_fsm = nullptr, smo::GovernanceEngine* governance = nullptr);
+  - Config config_;
+  - smo::DiscoveryEngine& discovery_;
+  - smo::MeshManager& mesh_manager_;
+  - smo::authority::MeshAuthority& authority_;
+  - smo::recovery::CRL& crl_;
+  - const smo::NodeID& local_id_;
+  - const smo::PeerRecord& self_record_;
+  - smo::Result<void> handle_raw(smo::BytesView raw, smo::TransportSession& session, const smo::Endpoint& remote);
+}
+@enduml

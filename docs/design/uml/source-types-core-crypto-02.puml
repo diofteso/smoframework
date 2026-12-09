@@ -1,0 +1,58 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/crypto / C++ type declarations 7-12
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::hash::Sha256Provider::Context\ncore/crypto/hash/sha256.hpp:20" as c50668a8b3a91d568 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/hash/sha256.hpp#L20]] {
+  + std::array<uint32_t, 8> state;
+  + std::array<uint8_t, 64> buffer;
+  + uint64_t total_bits = 0;
+  + size_t buf_len = 0;
+}
+class "smo::HashProvider\ncore/crypto/hash_provider.hpp:10" as c70bc2fe6c44bcff5 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/hash_provider.hpp#L10]] {
+  + virtual ~HashProvider() = default;
+  + HashProvider() = default;
+  + HashProvider(const HashProvider&) = delete;
+  + HashProvider& operator=(const HashProvider&) = delete;
+  + HashProvider(HashProvider&&) = delete;
+  + HashProvider& operator=(HashProvider&&) = delete;
+  + virtual Bytes hash(BytesView data) = 0;
+  + Bytes hash(std::string_view data)
+  + std::string hash_hex(BytesView data)
+  + std::string hash_hex(std::string_view data)
+  + static std::string bytes_to_hex(BytesView data);
+  + static Bytes hex_to_bytes(std::string_view hex);
+  + static HashProvider& default_provider();
+  + static void set_default_provider(std::unique_ptr<HashProvider> provider);
+}
+class "smo::RngRef\ncore/crypto/impl.hpp:14" as c384b16d9f37d1286 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/impl.hpp#L14]] {
+  + using FillFn = void (*)(void* ctx, uint8_t* buf, size_t len);
+  + RngRef() = default;
+  + RngRef(void* ctx, FillFn fn) noexcept : ctx_(ctx), fn_(fn)
+  + void fill(BytesMutView buf)
+  + explicit operator bool() const noexcept
+  - void* ctx_ = nullptr;
+  - FillFn fn_ = nullptr;
+}
+class "smo::HashImpl\ncore/crypto/impl.hpp:34" as c0fcc170f835cb3a0 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/impl.hpp#L34]] {
+  + Result<Bytes> (*hash)(BytesView data) = nullptr;
+  + Result<Bytes> (*hmac)(BytesView key, BytesView data) = nullptr;
+}
+class "smo::PerformanceHashImpl\ncore/crypto/impl.hpp:43" as c0b197885f77c75cd <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/impl.hpp#L43]] {
+  + uint64_t (*hash64)(BytesView data) = nullptr;
+  + uint32_t (*hash32)(BytesView data) = nullptr;
+}
+class "smo::AeadImpl\ncore/crypto/impl.hpp:52" as c292382adc8aa05db <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/impl.hpp#L52]] {
+  + Result<Bytes> (*encrypt)(BytesView plaintext, BytesView aad, BytesView key, BytesView nonce) = nullptr;
+  + Result<Bytes> (*decrypt)(BytesView ciphertext, BytesView aad, BytesView key, BytesView nonce) = nullptr;
+}
+@enduml

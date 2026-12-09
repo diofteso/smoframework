@@ -1,0 +1,61 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/contract / C++ type declarations 91-96
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::contract::native::WorkflowUpgradeRequest\ncore/contract/native/workflow_contracts.hpp:196" as c1b53a1d8ddec3f02 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/workflow_contracts.hpp#L196]] {
+  + std::string workflow_instance_id;
+  + std::string new_version;
+  + bool zero_downtime = true;
+  + int32_t max_surge = 1;
+  + int32_t max_unavailable = 0;
+}
+class "smo::contract::native::WorkflowUpgradeResponse\ncore/contract/native/workflow_contracts.hpp:205" as c8869fd453568e1d3 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/workflow_contracts.hpp#L205]] {
+  + bool upgraded = false;
+  + std::string old_version;
+  + std::string new_version;
+  + std::string trace_id;
+}
+class "smo::contract::native::WorkflowValidateRequest\ncore/contract/native/workflow_contracts.hpp:213" as ce65bc7b4afd79e8f <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/workflow_contracts.hpp#L213]] {
+  + std::string workflow_definition;
+  + bool check_dependencies = true;
+  + bool check_resources = true;
+}
+class "smo::contract::native::WorkflowValidateResponse\ncore/contract/native/workflow_contracts.hpp:220" as ce587ecbf9f87a39b <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/workflow_contracts.hpp#L220]] {
+  + bool valid = false;
+  + std::vector<std::string> errors;
+  + std::vector<std::string> warnings;
+  + std::vector<std::string> missing_dependencies;
+  + std::unordered_map<std::string, int32_t> resource_estimates;
+}
+class "smo::ContractRegistry::Impl\ncore/contract/registry.cpp:42" as c852eab64ae8ab570 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/registry.cpp#L42]] {
+  + Impl(const Config& config) : config_(config)
+  + Result<void> open()
+  + void close()
+  + sqlite3* db()
+  - Config config_;
+  - sqlite3* db_ = nullptr;
+}
+class "smo::ContractDefinition\ncore/contract/registry.hpp:19" as cbfaaea00720b868f <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/registry.hpp#L19]] {
+  + std::string name;
+  + std::string version;
+  + std::string publisher;
+  + std::string description;
+  + std::string abi_hash;
+  + std::string semantic_hash;
+  + std::vector<std::string> required_capabilities;
+  + struct ResourceRequirements
+  + std::string publisher_id;
+  + int64_t published_at = 0;
+  + std::string signature;
+}
+@enduml

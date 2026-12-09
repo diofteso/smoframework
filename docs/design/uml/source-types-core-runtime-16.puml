@@ -1,0 +1,104 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/runtime / C++ type declarations 91-96
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::runtime::RuntimeContextBuilder\ncore/runtime/runtime_context.hpp:50" as c86061e6b31546175 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_context.hpp#L50]] {
+  + RuntimeContextBuilder() = default;
+  + RuntimeContextBuilder& with_crypto(CryptoService* svc);
+  + RuntimeContextBuilder& with_identity(IdentityService* svc);
+  + RuntimeContextBuilder& with_vault(VaultService* svc);
+  + RuntimeContextBuilder& with_storage(StorageService* svc);
+  + RuntimeContextBuilder& with_file(FileService* svc);
+  + RuntimeContextBuilder& with_network(NetworkService* svc);
+  + RuntimeContextBuilder& with_transport(TransportService* svc);
+  + RuntimeContextBuilder& with_scheduler(SchedulerService* svc);
+  + RuntimeContextBuilder& with_policy(acl::PolicyEngine* svc);
+  + RuntimeContextBuilder& with_audit(AuditService* svc);
+  + RuntimeContextBuilder& with_history(HistoryService* svc);
+  + RuntimeContextBuilder& with_metrics(MetricsService* svc);
+  + RuntimeContextBuilder& with_logger(LoggerService* svc);
+  + RuntimeContextBuilder& with_clock(ClockService* svc);
+  + RuntimeContextBuilder& with_random(RandomService* svc);
+  + RuntimeContextBuilder& with_capabilities(const ContractCapabilities& caps);
+  + RuntimeContextBuilder& with_event_bus(EventBus* bus);
+  + RuntimeContextBuilder& with_execution_info(const ExecutionInfo& info);
+  + Result<RuntimeContext> build();
+  - RuntimeServices services_;
+  - ExecutionInfo info_;
+  - Variables vars_;
+  - EventBus* event_bus_ = nullptr;
+}
+class "smo::runtime::AsyncExecution\ncore/runtime/runtime_kernel.hpp:29" as c021bca392312dfcc <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_kernel.hpp#L29]] {
+  + enum class State : uint8_t
+  + State state = State::Pending;
+  + RuntimeResult result;
+  + std::future<RuntimeResult> future;
+  + uint64_t started_at_ns = 0;
+  + uint64_t completed_at_ns = 0;
+}
+class "smo::runtime::AsyncExecution::State\ncore/runtime/runtime_kernel.hpp:31" as c4e2aaaee7996fad7 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_kernel.hpp#L31]] {
+  + Pending = 0
+  + Running = 1
+  + Completed = 2
+  + Failed = 3
+  + Cancelled = 4
+}
+class "smo::runtime::RuntimeKernel\ncore/runtime/runtime_kernel.hpp:48" as cde8513d59f258586 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_kernel.hpp#L48]] {
+  + RuntimeKernel(EventBus& bus, OutputManager& output_mgr, Dispatcher& dispatcher, PlanResolver& resolver);
+  + ~RuntimeKernel() = default;
+  + Result<RuntimeResult> execute(const RuntimeRequest& req);
+  + Result<std::string> execute_async(const RuntimeRequest& req);
+  + Result<RuntimeResult> get_async_result(const std::string& execution_id);
+  + Result<void> cancel_async(const std::string& execution_id);
+  + Result<AsyncExecution::State> get_async_state(const std::string& execution_id);
+  - EventBus& event_bus_;
+  - OutputManager& output_mgr_;
+  - Dispatcher& dispatcher_;
+  - PlanResolver& resolver_;
+  - Result<RuntimeResult> validate(const RuntimeRequest& req, RuntimeContext& ctx);
+  - Result<RuntimeResult> resolve(const RuntimeRequest& req, RuntimeContext& ctx);
+  - Result<RuntimeResult> execute_plan(const RuntimeRequest& req, RuntimeContext& ctx);
+  - Result<RuntimeResult> dispatch(const RuntimeRequest& req, RuntimeContext& ctx);
+  - Result<RuntimeResult> collect(RuntimeContext& ctx);
+  - Result<RuntimeResult> aggregate(RuntimeContext& ctx);
+  - Result<RuntimeResult> audit(RuntimeContext& ctx, bool success, const std::string& error = "");
+  - Result<RuntimeResult> complete(RuntimeContext& ctx);
+  - mutable std::mutex async_mutex_;
+  - std::unordered_map<std::string, std::unique_ptr<AsyncExecution>> async_executions_;
+  - uint64_t generate_execution_id();
+  - std::optional<ContractResult> last_plan_output_;
+}
+class "smo::runtime::RuntimeKernelService\ncore/runtime/runtime_kernel_service.hpp:17" as cc9f719c45fddac23 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_kernel_service.hpp#L17]] {
+  + struct Dependencies
+  + RuntimeKernelService(EventBus& event_bus, OutputManager& output_mgr);
+  + RuntimeKernelService(Dependencies deps);
+  + Result<void> initialize();
+  + void tick(int64_t now_ns);
+  + void shutdown();
+  + Dispatcher& dispatcher()
+  + RuntimeKernel& kernel()
+  + RuntimeBridge& bridge()
+  - struct OwnedDependencies
+  - std::unique_ptr<OwnedDependencies> owned_;
+  - Dispatcher& dispatcher_;
+  - PlanResolver& plan_resolver_;
+  - RuntimeKernel kernel_;
+  - RuntimeBridge bridge_;
+}
+class "smo::runtime::RuntimeKernelService::Dependencies\ncore/runtime/runtime_kernel_service.hpp:20" as c6cdb3f922850ee92 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_kernel_service.hpp#L20]] {
+  + EventBus& event_bus;
+  + OutputManager& output_mgr;
+  + Dispatcher& dispatcher;
+  + PlanResolver& plan_resolver;
+}
+@enduml

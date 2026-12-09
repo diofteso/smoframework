@@ -1,0 +1,31 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/runtime / C++ type declarations 181-182
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::runtime::Telemetry::HealthCheckEntry\ncore/runtime/telemetry.hpp:114" as cad53bae1e05158ab <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/telemetry.hpp#L114]] {
+  + std::string name;
+  + std::function<bool(std::string&)> check;
+}
+class "smo::runtime::TelemetryService\ncore/runtime/telemetry_service.hpp:12" as c0fe44aca8f401a17 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/telemetry_service.hpp#L12]] {
+  + TelemetryService(Telemetry& telemetry, StructuredLogger& logger, const std::string& data_dir);
+  + Result<void> initialize();
+  + void tick(int64_t now_ns, size_t peer_count, int64_t uptime_ns, uint64_t anti_entropy_repairs);
+  + void shutdown();
+  - Telemetry& telemetry_;
+  - StructuredLogger& logger_;
+  - std::string data_dir_;
+  - int64_t last_ready_check_ = 0;
+  - bool daemon_ready_logged_ = false;
+  - bool daemon_degraded_logged_ = false;
+}
+@enduml

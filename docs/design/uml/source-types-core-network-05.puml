@@ -1,0 +1,78 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/network / C++ type declarations 25-30
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::network::stun::MappedAddress\ncore/network/stun/stun_client.hpp:52" as c53603b7e08ca36c2 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/stun/stun_client.hpp#L52]] {
+  + std::string ip;
+  + uint16_t port = 0;
+  + bool is_ipv6 = false;
+  + int64_t discovered_at = 0;
+  + bool empty() const noexcept
+  + std::string to_string() const
+}
+class "smo::network::stun::Config\ncore/network/stun/stun_client.hpp:71" as ce24386d158fd4ced <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/stun/stun_client.hpp#L71]] {
+  + std::string server_host = "stun.l.google.com";
+  + uint16_t server_port = 19302;
+  + int max_attempts = 3;
+  + std::chrono::milliseconds timeout = std::chrono::milliseconds(2000);
+  + std::string software_name = "smo-node/0.0.4";
+}
+class "smo::network::stun::Result\ncore/network/stun/stun_client.hpp:81" as c8aadc030334db37a <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/stun/stun_client.hpp#L81]] {
+  + MappedAddress mapped_address;
+  + std::chrono::milliseconds latency;
+  + int attempts_used = 0;
+  + std::string server_used;
+}
+class "smo::network::stun::Client\ncore/network/stun/stun_client.hpp:90" as c2761c32926539ac0 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/stun/stun_client.hpp#L90]] {
+  + explicit Client(const Config& config = Config());
+  + ~Client() = default;
+  + Client(const Client&) = delete;
+  + Client& operator=(const Client&) = delete;
+  + Client(Client&&) = default;
+  + Client& operator=(Client&&) = default;
+  + smo::Result<Result> discover();
+  + const Config& config() const noexcept
+  + std::optional<MappedAddress> parse_response(BytesView data, const TransactionId& expected_tid) const;
+  + Bytes build_request(TransactionId& out_tid) const;
+  - Config config_;
+  - std::optional<Bytes> send_receive(int fd, const sockaddr* addr, socklen_t addrlen, const Bytes& request) const;
+  - int create_socket(const std::string& host, uint16_t port, sockaddr_in& out_addr) const;
+}
+class "smo::sync::AntiEntropyService\ncore/network/sync/anti_entropy.hpp:17" as cce0bc4f048d468d4 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/sync/anti_entropy.hpp#L17]] {
+  + struct Config
+  + AntiEntropyService(MembershipTable& table, GossipEngine& gossip, SyncBackend& backend, Config cfg = Config::defaults(), runtime::Telemetry* telemetry = nullptr);
+  + ~AntiEntropyService();
+  + void start();
+  + void stop();
+  + void tick(int64_t now_ns);
+  + uint64_t repairs_done() const noexcept
+  + void clear_repairs() noexcept
+  + uint32_t max_delta_entries() const noexcept
+  + static constexpr uint32_t kRequestOpcode = 0x0108;
+  + static constexpr uint32_t kResponseOpcode = 0x0109;
+  - int64_t next_exchange_ns_ = 0;
+  - MembershipTable& table_;
+  - GossipEngine& gossip_;
+  - SyncBackend& backend_;
+  - Config config_;
+  - std::mt19937_64 rng_;
+  - std::atomic<uint64_t> repairs_done_
+  - runtime::Telemetry* telemetry_ = nullptr;
+}
+class "smo::sync::AntiEntropyService::Config\ncore/network/sync/anti_entropy.hpp:20" as c44103ecd54d4fbc0 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/sync/anti_entropy.hpp#L20]] {
+  + uint64_t interval_ns;
+  + uint32_t fanout;
+  + uint32_t max_delta_entries;
+  + static Config defaults()
+}
+@enduml

@@ -1,0 +1,145 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/runtime / source paths 37-54
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "core/runtime/governance_middleware_service.cpp\nproject" as nccc7e18cf905f [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/governance_middleware_service.cpp]]
+component "core/runtime/governance_middleware_service.hpp\nproject" as nec52da460e3c5 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/governance_middleware_service.hpp]]
+component "core/runtime/history.cpp\nproject" as nacb7159743b53 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/history.cpp]]
+component "core/runtime/history.hpp\nproject" as n0e720091f7cbb [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/history.hpp]]
+component "core/runtime/middleware.cpp\nproject" as n6c48df91a8b74 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/middleware.cpp]]
+component "core/runtime/middleware.hpp\nproject" as nf0e1c4024ac43 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/middleware.hpp]]
+component "core/runtime/middleware_pipeline.cpp\nproject" as n751322a888cab [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/middleware_pipeline.cpp]]
+component "core/runtime/middleware_pipeline.hpp\nproject" as nfdece1e85daec [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/middleware_pipeline.hpp]]
+component "core/runtime/node_runtime.cpp\nproject" as n30d8de2338090 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/node_runtime.cpp]]
+component "core/runtime/node_runtime.hpp\nproject" as neb4ccf5d5d91e [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/node_runtime.hpp]]
+component "core/runtime/output_manager.cpp\nproject" as nfee71e61cc04b [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/output_manager.cpp]]
+component "core/runtime/output_manager.hpp\nproject" as nff88d09c15a8c [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/output_manager.hpp]]
+component "core/runtime/plan_executor.cpp\nproject" as n2c649247d199e [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/plan_executor.cpp]]
+component "core/runtime/plan_executor.hpp\nproject" as n689515054777a [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/plan_executor.hpp]]
+component "core/runtime/policy_middleware.cpp\nproject" as n8d04778f5389a [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/policy_middleware.cpp]]
+component "core/runtime/policy_middleware.hpp\nproject" as n83d2410076bde [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/policy_middleware.hpp]]
+component "core/runtime/protocol_service.cpp\nproject" as n8860464995386 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/protocol_service.cpp]]
+component "core/runtime/protocol_service.hpp\nproject" as nff32e8277a431 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/protocol_service.hpp]]
+package "core/governance / other files" as n3f6f3de1c3b05 #F1F3F7
+package "core/acl / other files" as nf63af80e7a6ca #F1F3F7
+package "core/fsm / other files" as n7d171d7681807 #F1F3F7
+package "core/errors / other files" as n843876b1829a9 #F1F3F7
+package "core / other files" as n829a60803dc88 #F1F3F7
+package "core/runtime / other files" as n21736609ff6de #F1F3F7
+package "core/session / other files" as ne5a02060d2423 #F1F3F7
+package "core/crypto / other files" as n7bdbec3df43cd #F1F3F7
+package "core/discovery / other files" as n2dcabe3ab938f #F1F3F7
+package "core/identity / other files" as nfeadd9843227d #F1F3F7
+package "core/transport / other files" as nd335feea04fbe #F1F3F7
+package "core/network / other files" as n3b842c0fb8b57 #F1F3F7
+package "core/select / other files" as n6e1d78fab56c6 #F1F3F7
+package "core/certificate / other files" as n566fb779d3c5f #F1F3F7
+package "core/enroll / other files" as n8dbee5c6f8f68 #F1F3F7
+package "core/mesh / other files" as n1d89559a41247 #F1F3F7
+package "core/authority / other files" as n9eb7ab59a592c #F1F3F7
+package "core/recovery / other files" as nbc12491657577 #F1F3F7
+package "core/storage / other files" as n890311443cb25 #F1F3F7
+package "core/bootstrap / other files" as n8083b28bcdc47 #F1F3F7
+package "core/join / other files" as naee42863b67b4 #F1F3F7
+package "core/trust / other files" as nba77a0d5a8c56 #F1F3F7
+package "core/genesis / other files" as n4ed79a634258e #F1F3F7
+package "core/observability / other files" as n5f82951a80255 #F1F3F7
+package "storage/policy_store / other files" as n5ba31cf07b170 #F1F3F7
+package "providers/blake3_provider / other files" as nda678e75b16c4 #F1F3F7
+package "providers/suite1_classical / other files" as n3f3cf3fb78eb8 #F1F3F7
+package "providers/suite2_modern / other files" as nd8771f8a959c6 #F1F3F7
+package "providers/suite3_purepqc / other files" as n0d91fc717b126 #F1F3F7
+package "tooling / other files" as nd2b9f8a911ab3 #F1F3F7
+package "core/capability / other files" as nb4445bf45fc16 #F1F3F7
+n0e720091f7cbb ..> n829a60803dc88 : include
+n0e720091f7cbb ..> n843876b1829a9 : include
+n30d8de2338090 ..> n0d91fc717b126 : include
+n30d8de2338090 ..> n1d89559a41247 : include
+n30d8de2338090 ..> n21736609ff6de : include
+n30d8de2338090 ..> n2dcabe3ab938f : include
+n30d8de2338090 ..> n3b842c0fb8b57 : include
+n30d8de2338090 ..> n3f3cf3fb78eb8 : include
+n30d8de2338090 ..> n3f6f3de1c3b05 : include
+n30d8de2338090 ..> n4ed79a634258e : include
+n30d8de2338090 ..> n566fb779d3c5f : include
+n30d8de2338090 ..> n5ba31cf07b170 : include
+n30d8de2338090 ..> n5f82951a80255 : include
+n30d8de2338090 ..> n6e1d78fab56c6 : include
+n30d8de2338090 ..> n7bdbec3df43cd : include
+n30d8de2338090 ..> n7d171d7681807 : include
+n30d8de2338090 ..> n8083b28bcdc47 : include
+n30d8de2338090 ..> n83d2410076bde : include
+n30d8de2338090 ..> n843876b1829a9 : include
+n30d8de2338090 ..> n890311443cb25 : include
+n30d8de2338090 ..> n8dbee5c6f8f68 : include
+n30d8de2338090 ..> n9eb7ab59a592c : include
+n30d8de2338090 ..> naee42863b67b4 : include
+n30d8de2338090 ..> nba77a0d5a8c56 : include
+n30d8de2338090 ..> nbc12491657577 : include
+n30d8de2338090 ..> nd2b9f8a911ab3 : include
+n30d8de2338090 ..> nd335feea04fbe : include
+n30d8de2338090 ..> nd8771f8a959c6 : include
+n30d8de2338090 ..> nda678e75b16c4 : include
+n30d8de2338090 ..> ne5a02060d2423 : include
+n30d8de2338090 ..> neb4ccf5d5d91e : include
+n30d8de2338090 ..> nec52da460e3c5 : include
+n30d8de2338090 ..> nf63af80e7a6ca : include
+n30d8de2338090 ..> nfdece1e85daec : include
+n30d8de2338090 ..> nfeadd9843227d : include
+n30d8de2338090 ..> nff32e8277a431 : include
+n30d8de2338090 ..> nff88d09c15a8c : include
+n689515054777a ..> n21736609ff6de : include
+n6c48df91a8b74 ..> n21736609ff6de : include
+n6c48df91a8b74 ..> nf0e1c4024ac43 : include
+n751322a888cab ..> nfdece1e85daec : include
+n83d2410076bde ..> n21736609ff6de : include
+n83d2410076bde ..> n7d171d7681807 : include
+n83d2410076bde ..> nb4445bf45fc16 : include
+n83d2410076bde ..> nba77a0d5a8c56 : include
+n83d2410076bde ..> ne5a02060d2423 : include
+n83d2410076bde ..> nf63af80e7a6ca : include
+n83d2410076bde ..> nfdece1e85daec : include
+n8860464995386 ..> n1d89559a41247 : include
+n8860464995386 ..> n21736609ff6de : include
+n8860464995386 ..> n2dcabe3ab938f : include
+n8860464995386 ..> n3f6f3de1c3b05 : include
+n8860464995386 ..> n8083b28bcdc47 : include
+n8860464995386 ..> naee42863b67b4 : include
+n8860464995386 ..> nff32e8277a431 : include
+n8d04778f5389a ..> n21736609ff6de : include
+n8d04778f5389a ..> n83d2410076bde : include
+n8d04778f5389a ..> ne5a02060d2423 : include
+nacb7159743b53 ..> n0e720091f7cbb : include
+nccc7e18cf905f ..> nec52da460e3c5 : include
+neb4ccf5d5d91e ..> n829a60803dc88 : include
+neb4ccf5d5d91e ..> n843876b1829a9 : include
+nec52da460e3c5 ..> n3f6f3de1c3b05 : include
+nec52da460e3c5 ..> n7d171d7681807 : include
+nec52da460e3c5 ..> n83d2410076bde : include
+nec52da460e3c5 ..> n843876b1829a9 : include
+nec52da460e3c5 ..> nf63af80e7a6ca : include
+nec52da460e3c5 ..> nfdece1e85daec : include
+nf0e1c4024ac43 ..> n21736609ff6de : include
+nfdece1e85daec ..> n829a60803dc88 : include
+nfdece1e85daec ..> n843876b1829a9 : include
+nfdece1e85daec ..> ne5a02060d2423 : include
+nfee71e61cc04b ..> nff88d09c15a8c : include
+nff32e8277a431 ..> n1d89559a41247 : include
+nff32e8277a431 ..> n3b842c0fb8b57 : include
+nff32e8277a431 ..> n829a60803dc88 : include
+nff32e8277a431 ..> n843876b1829a9 : include
+nff32e8277a431 ..> n9eb7ab59a592c : include
+nff32e8277a431 ..> nbc12491657577 : include
+nff32e8277a431 ..> nd335feea04fbe : include
+nff88d09c15a8c ..> n21736609ff6de : include
+@enduml

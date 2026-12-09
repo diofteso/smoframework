@@ -1,0 +1,51 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/discovery / C++ type declarations 7-12
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::HelloMsg\ncore/discovery/discovery.hpp:168" as c4e9ff3a0ddaa1b19 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/discovery/discovery.hpp#L168]] {
+  + NodeID node_id;
+  + uint64_t pubkey_fingerprint = 0;
+  + uint16_t protocol_version = 1;
+  + Endpoint endpoint;
+  + Bytes serialize() const;
+  + static Result<HelloMsg> deserialize(BytesView data);
+}
+class "smo::WelcomeMsg\ncore/discovery/discovery.hpp:179" as cde08f7a4aa8a1d9a <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/discovery/discovery.hpp#L179]] {
+  + NodeID node_id;
+  + PeerRecord peer_record;
+  + Bytes serialize() const;
+  + static Result<WelcomeMsg> deserialize(BytesView data);
+}
+class "smo::PingMsg\ncore/discovery/discovery.hpp:188" as caaef055529e65208 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/discovery/discovery.hpp#L188]] {
+  + int64_t timestamp = 0;
+  + uint64_t sequence = 0;
+  + NodeID sender_id;
+  + Bytes serialize() const;
+  + static Result<PingMsg> deserialize(BytesView data);
+}
+class "smo::PongMsg\ncore/discovery/discovery.hpp:198" as c07433c8576a141fc <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/discovery/discovery.hpp#L198]] {
+  + int64_t timestamp = 0;
+  + NodeID sender_id;
+  + Bytes serialize() const;
+  + static Result<PongMsg> deserialize(BytesView data);
+}
+class "smo::DiscoverMsg\ncore/discovery/discovery.hpp:207" as c7729a847c0026242 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/discovery/discovery.hpp#L207]] {
+  + Bytes serialize() const;
+  + static Result<DiscoverMsg> deserialize(BytesView data);
+}
+class "smo::NodeInfoMsg\ncore/discovery/discovery.hpp:213" as c17675141e174f580 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/discovery/discovery.hpp#L213]] {
+  + PeerRecord peer_record;
+  + Bytes serialize() const;
+  + static Result<NodeInfoMsg> deserialize(BytesView data);
+}
+@enduml

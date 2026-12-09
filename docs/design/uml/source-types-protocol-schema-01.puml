@@ -1,0 +1,32 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title protocol/schema / C++ type declarations 1-2
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::ProtocolVersion\nprotocol/schema/schema.h:11" as cd8da2b74e4f4b568 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/protocol/schema/schema.h#L11]] {
+  + uint8_t major
+  + uint8_t minor
+}
+class "smo::MessageType\nprotocol/schema/schema.h:16" as cd44d3f7fb17d45b4 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/protocol/schema/schema.h#L16]] {
+  + CONTRACT_PROPOSAL = 0x01
+  + CONTRACT_ACCEPT = 0x02
+  + CONTRACT_REJECT = 0x03
+  + CONTRACT_RESULT = 0x04
+  + WITNESS_REQUEST = 0x10
+  + WITNESS_RESPONSE = 0x11
+  + HEARTBEAT = 0x20
+  + SESSION_OPEN = 0x30
+  + SESSION_CLOSE = 0x31
+  + CAPABILITY_GRANT = 0x40
+  + CAPABILITY_REVOKE = 0x41
+}
+@enduml

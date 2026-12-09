@@ -1,0 +1,56 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title tests / C++ type declarations 31-36
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::runtime::MockLoggerService\ntests/unit/core/runtime/test_runtime_context.cpp:143" as c2463af0a6bc169d6 <<class / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/runtime/test_runtime_context.cpp#L143]] {
+  + void debug(const std::string&) override
+  + void info(const std::string&) override
+  + void warn(const std::string&) override
+  + void error(const std::string&) override
+}
+class "base: LoggerService" as c2463af0a6bc169d6b0 <<unresolved expression>> #F1F3F7
+c2463af0a6bc169d6 --|> c2463af0a6bc169d6b0
+class "smo::runtime::MockClockService\ntests/unit/core/runtime/test_runtime_context.cpp:152" as c54bfd12ed3830772 <<class / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/runtime/test_runtime_context.cpp#L152]] {
+  + uint64_t now_ns() override
+  + uint64_t wall_clock_ns() override
+  + void advance(uint64_t) override
+}
+class "base: ClockService" as c54bfd12ed3830772b0 <<unresolved expression>> #F1F3F7
+c54bfd12ed3830772 --|> c54bfd12ed3830772b0
+class "smo::runtime::MockRandomService\ntests/unit/core/runtime/test_runtime_context.cpp:160" as cc4054e6234a55a2f <<class / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/runtime/test_runtime_context.cpp#L160]] {
+  + Bytes random_bytes(size_t) override
+  + uint64_t random_u64() override
+  + void seed(const Bytes&) override
+}
+class "base: RandomService" as cc4054e6234a55a2fb0 <<unresolved expression>> #F1F3F7
+cc4054e6234a55a2f --|> cc4054e6234a55a2fb0
+class "(anonymous@17)::InvocationLog\ntests/unit/core/runtime/test_runtime_kernel_service.cpp:32" as c90ebc03049e025f0 <<struct / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/runtime/test_runtime_kernel_service.cpp#L32]] {
+  + std::vector<ContractInput> calls;
+}
+class "(anonymous@17)::RecordingContract\ntests/unit/core/runtime/test_runtime_kernel_service.cpp:37" as c934c881f033c5f6d <<class / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/runtime/test_runtime_kernel_service.cpp#L37]] {
+  + RecordingContract(const std::string& id, InvocationLog& log) : NativeContract(make_metadata(id)), log_(log)
+  + smo::Result<ContractResult> execute(const ContractInput& input, const RuntimeContext&) override
+  - static ContractMetadata make_metadata(const std::string& id)
+  - InvocationLog& log_;
+}
+class "base: NativeContract" as c934c881f033c5f6db0 <<unresolved expression>> #F1F3F7
+c934c881f033c5f6d --|> c934c881f033c5f6db0
+class "(anonymous@17)::BusinessFailureContract\ntests/unit/core/runtime/test_runtime_kernel_service.cpp:65" as c925b30a5351eaeec <<class / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/runtime/test_runtime_kernel_service.cpp#L65]] {
+  + explicit BusinessFailureContract(InvocationLog& log) : NativeContract(make_metadata()), log_(log)
+  + smo::Result<ContractResult> execute(const ContractInput& input, const RuntimeContext&) override
+  - static ContractMetadata make_metadata()
+  - InvocationLog& log_;
+}
+class "base: NativeContract" as c925b30a5351eaeecb0 <<unresolved expression>> #F1F3F7
+c925b30a5351eaeec --|> c925b30a5351eaeecb0
+@enduml

@@ -1,0 +1,84 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/fsm / C++ type declarations 1-6
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::TransitionRule\ncore/fsm/fsm.hpp:21" as c46fa5e28416616fe <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/fsm/fsm.hpp#L21]] {
+  + FsmState from_state;
+  + FsmEvent event;
+  + FsmState to_state;
+}
+class "smo::StateTimeout\ncore/fsm/fsm.hpp:31" as c62c92ee79718e557 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/fsm/fsm.hpp#L31]] {
+  + FsmState state;
+  + uint64_t max_dwell_ns;
+  + FsmState fallback_state;
+}
+class "smo::TransitionRecord\ncore/fsm/fsm.hpp:41" as c9c7e1ddcfe919f13 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/fsm/fsm.hpp#L41]] {
+  + FsmState from_state;
+  + FsmEvent event;
+  + FsmState to_state;
+  + uint64_t elapsed_ns;
+  + Bytes state_hash;
+  + int64_t timestamp_ns;
+}
+class "smo::FsmInstance\ncore/fsm/fsm.hpp:61" as c178c5b80f4fa6e91 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/fsm/fsm.hpp#L61]] {
+  + FsmInstance() = default;
+  + void set_transitions(const TransitionRule* rules, size_t count);
+  + void set_transitions(std::vector<TransitionRule> rules);
+  + void set_timeouts(const StateTimeout* timeouts, size_t count);
+  + void set_timeouts(std::vector<StateTimeout> timeouts);
+  + void reset(FsmState initial_state);
+  + Result<void> on_event(FsmEvent event);
+  + Result<void> on_timeout();
+  + FsmState current_state() const noexcept
+  + uint64_t max_dwell_ns() const noexcept;
+  + FsmState fallback_state() const noexcept;
+  + const std::vector<TransitionRecord>& history() const noexcept
+  + size_t transition_count() const noexcept
+  + Result<Bytes> serialize() const;
+  + static Result<FsmInstance> deserialize(BytesView data, const TransitionRule* rules, size_t rule_count, const StateTimeout* timeouts, size_t timeout_count);
+  - FsmState current_state_ = 0;
+  - std::unordered_map<FsmState, std::unordered_map<FsmEvent, FsmState>> transitions_;
+  - std::unordered_map<FsmState, StateTimeout> timeouts_;
+  - std::vector<TransitionRecord> history_;
+  - static uint64_t monotonic_ns();
+}
+class "smo::NodeLifecycleState\ncore/fsm/node_lifecycle_fsm.hpp:16" as ce76e786b54ab322c <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/fsm/node_lifecycle_fsm.hpp#L16]] {
+  + NEW = 0
+  + IDENTITY_READY = 1
+  + CSR_PENDING = 2
+  + CERTIFIED = 3
+  + BOOTSTRAPPING = 4
+  + JOINING = 5
+  + SYNCHRONIZING = 6
+  + ACTIVE = 7
+  + SUSPENDED = 8
+  + RECOVERING = 9
+  + REVOKED = 10
+  + REMOVED = 11
+}
+class "smo::NodeLifecycleEvent\ncore/fsm/node_lifecycle_fsm.hpp:35" as c77915e47f11d8edf <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/fsm/node_lifecycle_fsm.hpp#L35]] {
+  + IDENTITY_CREATED = 1
+  + CSR_EXPORTED = 2
+  + CERT_IMPORTED = 3
+  + BOOTSTRAP_START = 4
+  + BOOTSTRAP_COMPLETE = 5
+  + JOIN_COMPLETE = 6
+  + SYNC_COMPLETE = 7
+  + HEARTBEAT_TIMEOUT = 8
+  + RECONNECT = 9
+  + RECOVERY_PROPOSED = 10
+  + RECOVERY_COMPLETE = 11
+  + CERT_REVOKED = 12
+  + ADMIN_REMOVE = 13
+}
+@enduml

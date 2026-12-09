@@ -1,0 +1,88 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/transport / C++ type declarations 1-6
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::FrameHeader\ncore/transport/framing.hpp:14" as c244ae4da4c79fafc <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/transport/framing.hpp#L14]] {
+  + uint32_t magic
+  + uint32_t payload_len
+  + uint8_t flags
+  + uint16_t channel_id
+}
+class "smo::ConnectionType\ncore/transport/framing.hpp:55" as cd110e9f6900ebf63 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/transport/framing.hpp#L55]] {
+  + Data = 0
+  + Join = 1
+  + Sync = 2
+}
+class "smo::SecureSession\ncore/transport/secure_session.hpp:34" as c2d76ae20aae51e63 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/transport/secure_session.hpp#L34]] {
+  + enum class Role
+  + static constexpr uint8_t kHandshakeCtx[] = "smo-pq-handshake-v1";
+  + struct Config
+  + SecureSession(int fd, Config config, const CryptoProvider& crypto);
+  + ~SecureSession();
+  + SecureSession(SecureSession&&) noexcept;
+  + SecureSession& operator=(SecureSession&&) noexcept;
+  + SecureSession(const SecureSession&) = delete;
+  + SecureSession& operator=(const SecureSession&) = delete;
+  + Result<void> handshake();
+  + Result<void> send(BytesView plaintext);
+  + Result<Bytes> recv();
+  + Result<void> send_framed(BytesView payload);
+  + Result<Bytes> recv_framed();
+  + bool is_secure() const
+  + BytesView peer_certificate() const
+  + BytesView peer_public_key() const
+  + int fd() const
+  + const SessionCryptoContext& crypto_context() const
+  - int fd_ = -1;
+  - bool secure_ = false;
+  - Config config_;
+  - const CryptoProvider& crypto_;
+  - Result<void> verify_peer_certificate(BytesView cert_blob) const;
+  + Result<void> test_verify_peer_certificate(BytesView cert_blob) const
+  - Bytes peer_pk_;
+  - Bytes peer_cert_;
+  - Bytes local_pk_;
+  - Bytes local_sk_;
+  - Bytes tx_key_;
+  - Bytes rx_key_;
+  - Bytes tx_nonce_pre_;
+  - Bytes rx_nonce_pre_;
+  - uint64_t tx_counter_ = 0;
+  - uint64_t rx_counter_ = 0;
+  - SessionId session_id_
+  - SessionCryptoContext crypto_context_
+  - Result<void> client_handshake();
+  - Result<void> server_handshake();
+  - void derive_keys(BytesView ss1, BytesView ss2, BytesView pk_client, BytesView pk_server);
+  - void build_nonce(BytesView prefix, uint64_t counter, BytesMutView out);
+}
+class "smo::SecureSession::Role\ncore/transport/secure_session.hpp:37" as c6c76222d5dd259d8 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/transport/secure_session.hpp#L37]] {
+  + Client
+  + Server
+}
+class "smo::SecureSession::Config\ncore/transport/secure_session.hpp:46" as cf3e1f27e43610875 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/transport/secure_session.hpp#L46]] {
+  + Role role = Role::Client;
+  + Bytes server_cert;
+  + Bytes signing_secret_key;
+  + Bytes client_cert;
+  + Bytes client_signing_secret_key;
+  + Bytes root_public_key;
+  + std::string mesh_id;
+  + uint64_t current_epoch = 1;
+}
+class "smo::socket_platform::SocketSystem\ncore/transport/socket_platform.cpp:22" as c2e87e5ffac538432 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/transport/socket_platform.cpp#L22]] {
+  + bool ready;
+  + SocketSystem() noexcept
+  + ~SocketSystem() noexcept
+}
+@enduml

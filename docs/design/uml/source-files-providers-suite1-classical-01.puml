@@ -1,0 +1,21 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title providers/suite1_classical / source paths 1-2
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "providers/suite1_classical/suite1_classical_provider.cpp\nproject" as n7e0c8d35b552d [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/providers/suite1_classical/suite1_classical_provider.cpp]]
+component "providers/suite1_classical/suite1_classical_provider.hpp\nproject" as n9fe19885d3b3f [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/providers/suite1_classical/suite1_classical_provider.hpp]]
+package "core/crypto / other files" as n7bdbec3df43cd #F1F3F7
+n7e0c8d35b552d ..> n7bdbec3df43cd : include
+n7e0c8d35b552d ..> n9fe19885d3b3f : include
+n9fe19885d3b3f ..> n7bdbec3df43cd : include
+@enduml

@@ -1,0 +1,79 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/runtime / C++ type declarations 97-102
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::runtime::RuntimeKernelService::OwnedDependencies\ncore/runtime/runtime_kernel_service.hpp:46" as c24a5ab34290dd2f0 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_kernel_service.hpp#L46]] {
+  + Dispatcher dispatcher;
+  + PlanResolver plan_resolver;
+}
+class "smo::runtime::RuntimeError\ncore/runtime/runtime_types.hpp:34" as c167b4a4e9cb32feb <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_types.hpp#L34]] {
+  + enum class Category
+  + Category category;
+  + int code;
+  + bool retryable;
+  + bool fatal;
+  + RuntimeError() : RuntimeError(Category::Unknown, 0, "ok", false, false)
+  + RuntimeError(Category cat, int code, const std::string& msg, bool retryable, bool fatal) : std::runtime_error(msg), category(cat), code(code), retryable(retryable), fatal(fatal)
+  + operator Error() const
+  + static RuntimeError validation(const std::string& msg)
+  + static RuntimeError not_found(const std::string& msg)
+  + static RuntimeError unauthorized(const std::string& msg)
+  + static RuntimeError policy_denied(const std::string& msg)
+  + static RuntimeError timeout(const std::string& msg)
+  + static RuntimeError network(const std::string& msg)
+  + static RuntimeError resource(const std::string& msg)
+  + static RuntimeError internal(const std::string& msg)
+  + static RuntimeError contract(const std::string& msg)
+  + static RuntimeError compensation(const std::string& msg)
+}
+class "base: std::runtime_error" as c167b4a4e9cb32febb0 <<unresolved expression>> #F1F3F7
+c167b4a4e9cb32feb --|> c167b4a4e9cb32febb0
+class "smo::runtime::RuntimeError::Category\ncore/runtime/runtime_types.hpp:37" as ce25ff447803038a4 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_types.hpp#L37]] {
+  + Unknown
+  + Validation
+  + NotFound
+  + Unauthorized
+  + PolicyDenied
+  + Timeout
+  + Network
+  + Resource
+  + Internal
+  + Contract
+  + Compensation
+}
+class "smo::runtime::ContractCapability\ncore/runtime/runtime_types.hpp:100" as c23f89940804951d7 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_types.hpp#L100]] {
+  + None = 0
+  + Crypto = 0
+  + Vault = 1
+  + Network = 2
+  + Filesystem = 3
+  + Scheduler = 4
+  + Governance = 5
+  + Recovery = 6
+  + Identity = 7
+  + Storage = 8
+  + Audit = 9
+  + Metrics = 10
+}
+class "smo::runtime::ExecutionMode\ncore/runtime/runtime_types.hpp:121" as c438e3a533a69afee <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_types.hpp#L121]] {
+  + Sequential
+  + Parallel
+  + Pipeline
+}
+class "smo::runtime::EventPriority\ncore/runtime/runtime_types.hpp:127" as cbe6469d9a4fb2b0a <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_types.hpp#L127]] {
+  + Low = 0
+  + Normal = 1
+  + High = 2
+  + Critical = 3
+}
+@enduml

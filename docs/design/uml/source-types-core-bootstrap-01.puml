@@ -1,0 +1,52 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/bootstrap / C++ type declarations 1-6
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::bootstrap::BootstrapClient\ncore/bootstrap/bootstrap_client.hpp:22" as cb08421d391bb962e <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/bootstrap/bootstrap_client.hpp#L22]] {
+  + struct Result
+  + static Result bootstrap(const Endpoint& seed_ep, const CryptoProvider& crypto, const Identity& local_identity, const PeerRecord& self_record, DiscoveryEngine& discovery_engine, const Bytes& server_cert_blob, const Bytes& server_signing_key, const Bytes& root_public_key, const std::string& mesh_id, uint64_t current_epoch);
+  - static Result perform_handshake(int fd, const CryptoProvider& crypto, const Bytes& server_cert_blob, const Bytes& server_signing_key, const Bytes& root_public_key, const std::string& mesh_id, uint64_t current_epoch);
+}
+class "smo::bootstrap::BootstrapClient::Result\ncore/bootstrap/bootstrap_client.hpp:24" as c635dbe828ac7a302 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/bootstrap/bootstrap_client.hpp#L24]] {
+  + PeerRecord seed_record;
+  + bool success;
+}
+class "smo::bootstrap::BootstrapRequest\ncore/bootstrap/bootstrap_protocol.hpp:38" as c6837849b4607218f <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/bootstrap/bootstrap_protocol.hpp#L38]] {
+  + uint8_t version = kProtocolVersion;
+  + std::array<uint8_t, 8> nonce
+  + std::string node_id;
+  + std::string cert_fingerprint;
+  + Bytes encode_cbor() const;
+  + static Result<BootstrapRequest> decode_cbor(BytesView data);
+}
+class "smo::bootstrap::BootstrapResponse\ncore/bootstrap/bootstrap_protocol.hpp:51" as c617c1093b1f5aec0 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/bootstrap/bootstrap_protocol.hpp#L51]] {
+  + uint8_t version = kProtocolVersion;
+  + std::array<uint8_t, 8> nonce
+  + BootstrapSnapshot snapshot;
+  + Bytes encode_cbor() const;
+  + static Result<BootstrapResponse> decode_cbor(BytesView data);
+}
+class "smo::bootstrap::BootstrapService\ncore/bootstrap/bootstrap_service.hpp:21" as c160b7360e9883768 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/bootstrap/bootstrap_service.hpp#L21]] {
+  + BootstrapService(MeshManager& mesh_mgr, authority::MeshAuthority& authority, recovery::CRL* crl = nullptr) : mesh_mgr_(mesh_mgr), authority_(authority), crl_(crl)
+  + Result<join::BootstrapSyncResponse> handle_sync(const join::BootstrapSyncRequest& req);
+  - MeshManager& mesh_mgr_;
+  - authority::MeshAuthority& authority_;
+  - recovery::CRL* crl_;
+}
+class "smo::bootstrap::AuthorityInfo\ncore/bootstrap/bootstrap_snapshot.hpp:16" as c180e6d3d0f5e20ac <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/bootstrap/bootstrap_snapshot.hpp#L16]] {
+  + std::string node_id;
+  + std::string endpoint;
+  + void encode_cbor(cbor::Encoder& enc) const;
+  + static Result<AuthorityInfo> decode_cbor(cbor::Decoder& dec);
+}
+@enduml

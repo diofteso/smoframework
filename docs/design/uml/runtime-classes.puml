@@ -1,0 +1,440 @@
+@startuml
+' pinned source 667c5c0d98ad5788d226b951abf61a0b30102562
+title Current source: runtime-classes\n667c5c0 (no proposed adapters)
+hide empty members
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam nodesep 32
+skinparam ranksep 45
+legend left
+  |= Mark |= Actual source meaning |
+  | *-- | value/container or unique_ptr member |
+  | o-- | shared_ptr member (shared ownership) |
+  | --> | reference or raw pointer, no raw-pointer ownership inference |
+  | ..> | function use/return/local construction, not member ownership |
+  | --|> | public C++ inheritance |
+  Gray member-type nodes: definition not expanded.
+  Reachability labels are scoped source findings, not correctness claims.
+endlegend
+class "smo::runtime::RuntimeKernelService\ncore/runtime/runtime_kernel_service.hpp:17" as KernelService <<implemented>> #F0EDFF {
+  Dispatcher dispatcher
+  PlanResolver plan_resolver
+  std::unique_ptr<OwnedDependencies> owned_
+  Dispatcher& dispatcher_
+  PlanResolver& plan_resolver_
+  RuntimeKernel kernel_
+  RuntimeBridge bridge_
+}
+class "smo::runtime::RuntimeKernelService::OwnedDependencies\ncore/runtime/runtime_kernel_service.hpp:46" as OwnedDeps <<implemented>> #F0EDFF {
+  Dispatcher dispatcher
+  PlanResolver plan_resolver
+}
+class "smo::runtime::RuntimeKernel\ncore/runtime/runtime_kernel.hpp:48" as Kernel <<implemented>> #F0EDFF {
+  event_bus_,output_mgr_,dispatcher_,resolver_: references
+  async_executions_: map<string,unique_ptr<AsyncExecution> >
+  last_plan_output_: optional<ContractResult>
+  execute(req); execute_plan(req,ctx)
+}
+class "smo::runtime::RuntimeBridge\ncore/runtime/runtime_bridge.hpp:32" as Bridge <<implemented>> #F0EDFF {
+  RuntimeKernel& kernel_
+  Dispatcher& dispatcher_
+  std::unordered_map<uint32_t, OpcodeRoute> routes_
+}
+class "smo::runtime::Dispatcher\ncore/runtime/dispatcher.hpp:17" as Dispatcher <<implemented>> #F0EDFF {
+  std::unordered_map<std::string, std::unique_ptr<ContractInterface> > contracts_
+  Telemetry* telemetry_ = nullptr
+}
+class "smo::runtime::PlanResolver\ncore/runtime/runtime_types.hpp:751" as Resolver <<inline-implementation>> #F0EDFF {
+  providers_: map<string,PlanProvider>
+  resolve(plan_id): Result<ExecutionPlan>
+}
+class "smo::runtime::PlanExecutor\ncore/runtime/plan_executor.hpp:18" as PlanExecutor <<inline-implementation>> #F0EDFF {
+  plan_: const ExecutionPlan&
+  executor_: StepExecutor
+  execute(PlanContext&); process_action(...)
+}
+class "smo::runtime::AsyncExecution\ncore/runtime/runtime_kernel.hpp:29" as Async <<structure-only-no-concurrency-audit>> #F0EDFF {
+  State state = State::Pending
+  RuntimeResult result
+  std::future<RuntimeResult> future
+  uint64_t started_at_ns = 0
+  uint64_t completed_at_ns = 0
+}
+class "smo::WorkerPool\nruntime/workerpool/workerpool.hpp:16" as WorkerPool <<implemented>> #F0EDFF {
+  std::string task_id
+  Task task
+  uint32_t num_workers_
+  std::vector<std::thread> workers_
+  std::queue<QueuedTask> task_queue_
+  mutable std::mutex queue_mutex_
+  std::condition_variable cv_
+  std::atomic<bool> running_(false)
+  std::atomic<size_t> active_tasks_(0)
+}
+class "smo::WorkerPool::QueuedTask\nruntime/workerpool/workerpool.hpp:30" as WorkerTask <<implemented>> #F0EDFF {
+  std::string task_id
+  Task task
+}
+class "file-scope pointer / function-static WorkerPool\ncore/runtime/runtime_kernel.cpp:20" as WorkerGlobal <<static-storage-not-Kernel-field>> #F0EDFF {
+  g_worker_pool: WorkerPool*
+  constructor-local static global_worker_pool(4)
+}
+class "smo::runtime::ContractInterface\ncore/runtime/contract_interface.hpp:57" as ContractInterface <<abstract-product-interface>> #F0EDFF {
+  id(); metadata(); required_capabilities()
+  execute(ContractInput,RuntimeContext): Result<ContractResult>
+}
+class "smo::runtime::NativeContract\ncore/runtime/contract_interface.hpp:87" as NativeContract <<abstract-base>> #F0EDFF {
+  ContractMetadata metadata_
+}
+class "smo::runtime::ContractMetadata\ncore/runtime/contract_interface.hpp:16" as Metadata <<value-type>> #F0EDFF {
+  std::string id
+  std::string name
+  std::string version
+  uint32_t api_version = 1
+  std::string author
+  std::string description
+  std::string repository
+  std::string documentation
+  std::vector<std::string> dependencies
+  std::vector<std::string> optional_deps
+  ContractCapabilities required_capabilities
+  ContractCapabilities optional_capabilities
+  uint64_t max_execution_time_ns = 30'000'000'000
+  uint64_t max_memory_bytes = 64 * 1024 * 1024
+  std::vector<std::string> tags
+  std::vector<std::string> provides
+}
+class "smo::runtime::EventBus\ncore/runtime/event_bus.hpp:104" as EventBus <<implemented>> #F0EDFF {
+  subscribe(); unsubscribe(); publish(); subscriber_count()
+}
+class "smo::runtime::OutputManager\ncore/runtime/output_manager.hpp:22" as Output <<implemented>> #F0EDFF {
+  add_result(node,contract,execution,status,error)
+  get_summary(); drill_down(); clear(); result_count()
+}
+class "smo::runtime::Event\ncore/runtime/event_bus.hpp:81" as Event <<value-type>> #F0EDFF {
+  EventType type = EventType::ExecutionStarted
+  uint64_t timestamp_ns = 0
+  std::string source_id
+  std::string correlation_id
+  std::string execution_id
+  std::string contract_id
+  std::string details
+  std::map<std::string, std::string> tags
+}
+class "smo::runtime::OutputManager::NodeResult\ncore/runtime/output_manager.hpp:25" as NodeResult <<value-type>> #F0EDFF {
+  std::string node_id
+  std::string contract_id
+  std::string execution_id
+  std::string status
+  std::string error_message
+  int64_t elapsed_ns = 0
+  uint64_t timestamp_ns = 0
+}
+class "smo::runtime::ActionExecutor\ncore/runtime/action_executor.hpp:32" as ActionExecutor <<implemented>> #F0EDFF {
+  SendResponse send_response_
+  EventBus* event_bus_ = nullptr
+  ::smo::EventStore* event_store_ = nullptr
+  Dispatcher* dispatcher_ = nullptr
+  Scheduler* scheduler_ = nullptr
+  AuditService* audit_service_ = nullptr
+  std::string local_node_id_
+}
+class "smo::runtime::AuditService\ncore/runtime/services/audit_service.hpp:24" as AuditService <<abstract-service-interface>> #F0EDFF {
+  virtual emit(const AuditEvent&) = 0
+}
+class "smo::EventStore\ncore/runtime/event_store.hpp:80" as EventStore <<implemented>> #F0EDFF {
+  impl_: unique_ptr<Impl>
+  append(EventRecord); upsert_execution(ExecutionRecord)
+}
+class "smo::EventStore::Impl\ncore/runtime/event_store.cpp:15" as EventStoreImpl <<implemented>> #F0EDFF {
+  Config config
+  std::string last_hash
+  uint64_t sequence_counter = 0
+  uint64_t execution_sequence_counter = 0
+}
+class "smo::EventRecord\ncore/runtime/event_store.hpp:39" as EventRecord <<value-type>> #F0EDFF {
+  uint64_t sequence = 0
+  EventType type = EventType::Created
+  int64_t timestamp_ns = 0
+  std::string contract_id
+  std::string execution_id
+  std::string trace_id
+  std::string node_id
+  std::string actor_id
+  std::string payload
+  std::string prev_hash
+  std::string event_hash
+  std::string signature
+}
+class "smo::HistoryService\ncore/runtime/history.hpp:113" as History <<implemented-no-product-owner-found>> #FFF3D9 {
+  impl_: unique_ptr<Impl>
+  get_execution_history(); get_node_executions()
+}
+class "smo::HistoryService::Impl\ncore/runtime/history.cpp:45" as HistoryImpl <<implemented>> #F0EDFF {
+  sqlite3* db = nullptr
+  Config config
+  uint64_t sequence_counter = 0
+}
+class "smo::runtime::HistoryService\ncore/runtime/services/history_service.hpp:12" as HistoryApi <<abstract-service-interface>> #F0EDFF {
+  record_execution(...) = 0
+  get_history(...) = 0
+}
+class "smo::runtime::Telemetry\ncore/runtime/telemetry.hpp:35" as Telemetry <<implemented>> #F0EDFF {
+  std::unordered_map<std::string, Counter> counters_
+  std::unordered_map<std::string, Gauge> gauges_
+  std::unordered_map<std::string, Histogram> histograms_
+  std::unordered_map<std::string, Span> spans_
+  mutable std::mutex spans_mutex_
+  std::vector<HealthCheckEntry> health_checks_
+}
+class "smo::runtime::Span\ncore/runtime/span.hpp:8" as Span <<value-type>> #F0EDFF {
+  std::string span_id
+  std::string trace_id
+  std::string parent_span_id
+  std::string operation_name
+  int64_t start_ns = 0
+  int64_t end_ns = 0
+  std::string status
+}
+class "smo::runtime::Scheduler\ncore/runtime/scheduler.hpp:82" as Scheduler <<implemented>> #F0EDFF {
+  impl_: unique_ptr<Impl>
+  submit(Task); status(id); result(id)
+  register_node(NodeCapacity)
+}
+class "smo::runtime::Scheduler::Impl\ncore/runtime/scheduler.cpp:63" as SchedulerImpl <<implemented>> #F0EDFF {
+  std::priority_queue<QueuedTask> pending_queue_
+  std::unordered_map<std::string, ScheduledTask> tasks_
+  std::unordered_map<std::string, NodeCapacity> nodes_
+  std::atomic<uint64_t> task_counter_(0)
+  std::atomic<uint64_t> total_queue_time_ns_(0)
+  std::atomic<uint64_t> total_execution_time_ns_(0)
+  std::atomic<uint64_t> completed_count_(0)
+  std::atomic<bool> running_(true)
+  std::thread scheduler_thread_
+  std::condition_variable cv_
+}
+class "smo::runtime::Task\ncore/runtime/scheduler.hpp:30" as Task <<value-type>> #F0EDFF {
+  std::string task_id
+  std::string contract_id
+  std::string execution_id
+  std::string trace_id
+  std::vector<std::string> target_nodes
+  uint32_t priority = 50
+  int64_t deadline_ns = 0
+  int32_t max_retries = 3
+  std::unordered_map<std::string, std::string> payload
+}
+class "smo::runtime::ScheduledTask\ncore/runtime/scheduler.hpp:43" as ScheduledTask <<value-type>> #F0EDFF {
+  Task task
+  std::string assigned_node
+  int64_t scheduled_time_ns = 0
+  int64_t started_ns = 0
+  int64_t completed_ns = 0
+  int32_t retry_count = 0
+  std::string status
+}
+class "smo::runtime::NodeCapacity\ncore/runtime/scheduler.hpp:63" as NodeCapacity <<value-type>> #F0EDFF {
+  std::string node_id
+  int64_t total_cpu_millis = 0
+  int64_t available_cpu_millis = 0
+  int64_t total_memory_bytes = 0
+  int64_t available_memory_bytes = 0
+  int64_t total_disk_bytes = 0
+  int64_t available_disk_bytes = 0
+  std::vector<std::string> available_devices
+  std::vector<std::string> labels
+  int64_t last_update_ns = 0
+  bool healthy = true
+}
+class "smo::runtime::ContractInput\ncore/runtime/runtime_types.hpp:243" as ContractInput <<value-type>> #F0EDFF {
+  std::string method
+  ContextValue arguments
+}
+class "smo::runtime::ContractResult\ncore/runtime/runtime_types.hpp:397" as ContractResult <<value-type>> #F0EDFF {
+  Status status = Status::Error
+  std::string data
+  std::vector<uint8_t> binary
+  std::vector<NextAction> next_actions
+  std::unordered_map<std::string, ContextValue> metrics
+}
+class "smo::runtime::ExecutionPlan\ncore/runtime/runtime_types.hpp:448" as Plan <<value-type>> #F0EDFF {
+  std::string plan_id
+  std::string plan_type
+  std::vector<Step> steps
+  ExecutionMode mode = ExecutionMode::Sequential
+  std::unordered_map<std::string, std::string> context
+  std::string rollback_policy = "AllOrNothing"
+  uint64_t total_timeout_ns = 300'000'000'000
+}
+class "smo::runtime::PlanContext\ncore/runtime/runtime_types.hpp:593" as PlanContext <<value-type>> #F0EDFF {
+  std::string request_id
+  std::string plan_id
+  std::string execution_id
+  uint64_t started_ns = 0
+  uint64_t deadline_ns = 0
+  PlanState plan_state = PlanState::Resolving
+  std::unordered_map<std::string, std::string> context
+  std::unordered_map<std::string, StepStatus> step_status
+  uint64_t steps_completed = 0
+  uint64_t steps_failed = 0
+  std::string current_step
+  bool aborted = false
+  std::string abort_reason
+  EventBus* event_bus = nullptr
+  class Dispatcher* dispatcher = nullptr
+  class OutputManager* output = nullptr
+}
+class "smo::runtime::RuntimeRequest\ncore/runtime/runtime_types.hpp:665" as RuntimeRequest <<value-type>> #F0EDFF {
+  std::string contract_id
+  std::string requester
+  ContractInput input
+  RuntimeContext* context = nullptr
+  bool async = false
+  uint64_t deadline_ns = 0
+  uint32_t flags = 0
+  std::string request_id
+}
+class "smo::runtime::RuntimeResult\ncore/runtime/runtime_types.hpp:689" as RuntimeResult <<value-type>> #F0EDFF {
+  Status status = Status::Error
+  std::string request_id
+  std::string execution_id
+  std::optional<ContractResult> output
+  std::vector<NextAction> next_actions
+  RuntimeError error
+  std::unordered_map<std::string, ContextValue> metrics
+  std::vector<std::string> events_emitted
+  uint64_t elapsed_ns = 0
+}
+class "smo::runtime::RuntimeContext\ncore/runtime/runtime_context.hpp:41" as RuntimeContext <<value-type>> #F0EDFF {
+  ExecutionInfo info
+  Variables vars
+  RuntimeServices services
+  EventBus* event_bus = nullptr
+}
+class "smo::runtime::RuntimeServices\ncore/runtime/runtime_context.hpp:15" as RuntimeServices <<pointer-slots-no-host-binding-inferred>> #F0EDFF {
+  class CryptoService* crypto = nullptr
+  class IdentityService* identity = nullptr
+  class VaultService* vault = nullptr
+  class StorageService* storage = nullptr
+  class FileService* fs = nullptr
+  class NetworkService* network = nullptr
+  class TransportService* transport = nullptr
+  class SchedulerService* scheduler = nullptr
+  class acl::PolicyEngine* policy = nullptr
+  class AuditService* audit = nullptr
+  class HistoryService* history = nullptr
+  class MetricsService* metrics = nullptr
+  class LoggerService* logger = nullptr
+  class ClockService* clock = nullptr
+  class RandomService* random = nullptr
+  ContractCapabilities granted_caps
+}
+class "smo::runtime::NextAction\ncore/runtime/runtime_types.hpp:391" as NextAction <<variant-type-alias>> #F0EDFF {
+  variant<ActionDispatchContract,ActionDispatchMessage,
+  ActionScheduleRetry,ActionEmitEvent,ActionStoreContext,
+  ActionSpawnPlan,ActionNotify,ActionCompensate,ActionAbort>
+}
+class "smo::runtime::JoinContract\ncore/runtime/contracts/join_contract.hpp:22" as Join <<implemented>> #F0EDFF {
+  execute(ContractInput,RuntimeContext)
+}
+class "smo::runtime::BootstrapContract\ncore/runtime/contracts/bootstrap_contract.hpp:27" as Bootstrap <<implemented>> #F0EDFF {
+  execute(ContractInput,RuntimeContext)
+}
+class "smo::runtime::GovernanceContract\ncore/runtime/contracts/governance_contract.hpp:19" as Governance <<implemented>> #F0EDFF {
+  execute(ContractInput,RuntimeContext)
+}
+class "smo::runtime::RecoveryContract\ncore/runtime/contracts/recovery_contract.hpp:14" as Recovery <<implemented>> #F0EDFF {
+  execute(ContractInput,RuntimeContext)
+}
+class "smo::runtime::FileContract\ncore/runtime/contracts/file_contract.hpp:12" as File <<implemented>> #F0EDFF {
+  execute(ContractInput,RuntimeContext)
+}
+class "smo::runtime::ProcessContract\ncore/runtime/contracts/process_contract.hpp:10" as Process <<implemented>> #F0EDFF {
+  execute(ContractInput,RuntimeContext)
+}
+class "smo::runtime::DeploymentContract\ncore/runtime/contracts/deployment_contract.hpp:26" as Deployment <<implemented>> #F0EDFF {
+  execute(ContractInput,RuntimeContext)
+}
+class "smo::runtime::TrustContract\ncore/runtime/contracts/trust_contract.hpp:31" as Trust <<implemented>> #F0EDFF {
+  execute(ContractInput,RuntimeContext)
+}
+class "smo::runtime::OutputManager::StoredResult\ncore/runtime/output_manager.hpp:97" as StoredResult <<value-type>> #F0EDFF {
+  std::string node_id
+  std::string contract_id
+  std::string execution_id
+  std::string status
+  std::string error_message
+  uint64_t timestamp_ns = 0
+}
+class "smo::runtime::RuntimeKernelService::Dependencies\ncore/runtime/runtime_kernel_service.hpp:20" as KernelServiceDeps <<dependency-carrier>> #F0EDFF {
+  EventBus& event_bus
+  OutputManager& output_mgr
+  Dispatcher& dispatcher
+  PlanResolver& plan_resolver
+}
+Join --|> NativeContract : public NativeContract\ncore/runtime/contracts/join_contract.hpp:22
+Bootstrap --|> NativeContract : public NativeContract\ncore/runtime/contracts/bootstrap_contract.hpp:27
+Governance --|> NativeContract : public NativeContract\ncore/runtime/contracts/governance_contract.hpp:19
+Recovery --|> NativeContract : public NativeContract\ncore/runtime/contracts/recovery_contract.hpp:14
+File --|> NativeContract : public NativeContract\ncore/runtime/contracts/file_contract.hpp:12
+Process --|> NativeContract : public NativeContract\ncore/runtime/contracts/process_contract.hpp:10
+Deployment --|> NativeContract : public NativeContract\ncore/runtime/contracts/deployment_contract.hpp:26
+Trust --|> NativeContract : public NativeContract\ncore/runtime/contracts/trust_contract.hpp:31
+KernelService *-- OwnedDeps : owned_ (null in borrowed composition)\ncore/runtime/runtime_kernel_service.hpp:54
+OwnedDeps *-- Dispatcher : dispatcher\ncore/runtime/runtime_kernel_service.hpp:48
+OwnedDeps *-- Resolver : plan_resolver\ncore/runtime/runtime_kernel_service.hpp:49
+KernelService --> Dispatcher : dispatcher_\ncore/runtime/runtime_kernel_service.hpp:55
+KernelService --> Resolver : plan_resolver_\ncore/runtime/runtime_kernel_service.hpp:56
+KernelService *-- Kernel : kernel_\ncore/runtime/runtime_kernel_service.hpp:57
+KernelService *-- Bridge : bridge_\ncore/runtime/runtime_kernel_service.hpp:58
+Kernel --> EventBus : event_bus_\ncore/runtime/runtime_kernel.hpp:72
+Kernel --> Output : output_mgr_\ncore/runtime/runtime_kernel.hpp:73
+Kernel --> Dispatcher : dispatcher_\ncore/runtime/runtime_kernel.hpp:74
+Kernel --> Resolver : resolver_\ncore/runtime/runtime_kernel.hpp:75
+Kernel *-- Async : async_executions_: unique_ptr map\ncore/runtime/runtime_kernel.hpp:89
+Kernel *-- ContractResult : last_plan_output_: optional\ncore/runtime/runtime_kernel.hpp:95
+Kernel ..> WorkerGlobal : accesses global pointer (not a member)\ncore/runtime/runtime_kernel.cpp:175
+WorkerGlobal --> WorkerPool : g_worker_pool points at function-static object\ncore/runtime/runtime_kernel.cpp:28
+WorkerPool *-- WorkerTask : task_queue_: queue\nruntime/workerpool/workerpool.hpp:38
+Async *-- RuntimeResult : result\ncore/runtime/runtime_kernel.hpp:41
+Bridge --> Kernel : kernel_\ncore/runtime/runtime_bridge.hpp:48
+Bridge --> Dispatcher : dispatcher_\ncore/runtime/runtime_bridge.hpp:49
+Dispatcher *-- ContractInterface : contracts_: unique_ptr map\ncore/runtime/dispatcher.hpp:50
+Dispatcher --> Telemetry : telemetry_: optional pointer\ncore/runtime/dispatcher.hpp:51
+NativeContract --|> ContractInterface : public ContractInterface\ncore/runtime/contract_interface.hpp:87
+NativeContract *-- Metadata : metadata_\ncore/runtime/contract_interface.hpp:99
+PlanExecutor --> Plan : plan_: const reference\ncore/runtime/plan_executor.hpp:175
+PlanExecutor ..> PlanContext : execute(ctx), caller retains context\ncore/runtime/plan_executor.hpp:40
+Kernel ..> PlanExecutor : stack local executor, not field\ncore/runtime/runtime_kernel.cpp:376
+Resolver ..> Plan : resolve returns value\ncore/runtime/runtime_types.hpp:759
+EventBus ..> Event : publish(event)\ncore/runtime/event_bus.hpp:111
+Output *-- StoredResult : results_: value container\ncore/runtime/output_manager.hpp:108
+ActionExecutor --> EventBus : event_bus_: pointer\ncore/runtime/action_executor.hpp:60
+ActionExecutor --> EventStore : event_store_: pointer\ncore/runtime/action_executor.hpp:61
+ActionExecutor --> Dispatcher : dispatcher_: pointer\ncore/runtime/action_executor.hpp:62
+ActionExecutor --> Scheduler : scheduler_: pointer\ncore/runtime/action_executor.hpp:63
+ActionExecutor --> AuditService : audit_service_: pointer\ncore/runtime/action_executor.hpp:64
+ActionExecutor ..> NextAction : execute(action)\ncore/runtime/action_executor.hpp:56
+EventStore *-- EventStoreImpl : impl_\ncore/runtime/event_store.hpp:142
+EventStore ..> EventRecord : append(event)\ncore/runtime/event_store.hpp:103
+History *-- HistoryImpl : impl_\ncore/runtime/history.hpp:177
+Telemetry *-- Span : spans_: map\ncore/runtime/telemetry.hpp:125
+Scheduler *-- SchedulerImpl : impl_\ncore/runtime/scheduler.hpp:146
+SchedulerImpl *-- ScheduledTask : tasks_: map\ncore/runtime/scheduler.cpp:84
+SchedulerImpl *-- NodeCapacity : nodes_: map\ncore/runtime/scheduler.cpp:85
+ScheduledTask *-- Task : task\ncore/runtime/scheduler.hpp:45
+KernelService ..> KernelServiceDeps : borrowed constructor parameter\ncore/runtime/runtime_kernel_service.cpp:12
+KernelServiceDeps --> EventBus : event_bus\ncore/runtime/runtime_kernel_service.hpp:22
+KernelServiceDeps --> Output : output_mgr\ncore/runtime/runtime_kernel_service.hpp:23
+KernelServiceDeps --> Dispatcher : dispatcher\ncore/runtime/runtime_kernel_service.hpp:24
+KernelServiceDeps --> Resolver : plan_resolver\ncore/runtime/runtime_kernel_service.hpp:25
+note as ScopeNote
+Kernel -> PlanExecutor is stack local construction, not a field.
+The synchronous kernel invokes get_contract(...)->execute(...)
+at core/runtime/runtime_kernel.cpp:376-390.
+WorkerPool uses static storage, not a Kernel member.
+Async fields shown structurally only, no concurrency claim.
+end note
+@enduml

@@ -1,0 +1,67 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/runtime / C++ type declarations 175-180
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::runtime::HealthCheckResult\ncore/runtime/telemetry.hpp:20" as c28049b9a62c2da59 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/telemetry.hpp#L20]] {
+  + std::string name;
+  + bool healthy = true;
+}
+class "smo::runtime::HealthSnapshot\ncore/runtime/telemetry.hpp:26" as c1231b461dab64ec7 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/telemetry.hpp#L26]] {
+  + bool healthy = true;
+  + std::vector<HealthCheckResult> checks;
+  + std::string to_json() const;
+}
+class "smo::runtime::Telemetry\ncore/runtime/telemetry.hpp:35" as ca681373b2cb98af7 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/telemetry.hpp#L35]] {
+  + Telemetry() = default;
+  + ~Telemetry() = default;
+  + void increment_counter(const std::string& name, const std::string& labels = "", int64_t delta = 1);
+  + void set_gauge(const std::string& name, double value, const std::string& labels = "");
+  + void record_histogram(const std::string& name, double value, const std::string& labels = "");
+  + std::string metrics_snapshot() const;
+  + static std::string generate_trace_id();
+  + void start_span(const std::string& operation_name, const std::string& trace_id = "", const std::string& parent_span_id = "");
+  + void end_span(const std::string& span_id, const std::string& status = "ok");
+  + std::vector<std::string> active_spans() const;
+  + std::vector<Span> get_completed_spans();
+  + void export_spans_to_otlp();
+  + using HealthCheck = std::function<bool(std::string& error_msg)>;
+  + void register_health_check(const std::string& name, HealthCheck check);
+  + HealthSnapshot health_snapshot() const;
+  + bool run_health_checks(std::unordered_map<std::string, bool>& results) const;
+  + std::string health_status() const;
+  + std::string export_prometheus() const;
+  - struct Counter
+  - struct Gauge
+  - struct Histogram
+  - struct HealthCheckEntry
+  - std::unordered_map<std::string, Counter> counters_;
+  - std::unordered_map<std::string, Gauge> gauges_;
+  - std::unordered_map<std::string, Histogram> histograms_;
+  - std::unordered_map<std::string, Span> spans_;
+  - mutable std::mutex spans_mutex_;
+  - std::vector<HealthCheckEntry> health_checks_;
+}
+class "smo::runtime::Telemetry::Counter\ncore/runtime/telemetry.hpp:95" as c167015682f53cc1a <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/telemetry.hpp#L95]] {
+  + std::atomic<int64_t> value
+  + std::string labels;
+}
+class "smo::runtime::Telemetry::Gauge\ncore/runtime/telemetry.hpp:101" as c1d3793911961a217 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/telemetry.hpp#L101]] {
+  + std::atomic<double> value
+  + std::string labels;
+}
+class "smo::runtime::Telemetry::Histogram\ncore/runtime/telemetry.hpp:107" as c957e3bc365d43d42 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/telemetry.hpp#L107]] {
+  + mutable std::mutex mutex;
+  + std::vector<double> observations;
+  + std::string labels;
+}
+@enduml

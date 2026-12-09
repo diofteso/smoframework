@@ -1,0 +1,62 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/genesis / C++ type declarations 25-30
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::genesis::RootOperation\ncore/genesis/root_session.hpp:27" as c2cd0bbabf77b2f03 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/genesis/root_session.hpp#L27]] {
+  + SignJoinToken = 0
+  + SignBootstrapCSR = 1
+  + SignRecovery = 2
+  + IssueRecovery = 3
+  + RotateRoot = 4
+  + EmergencyLockdown = 5
+  + ResetEpoch = 6
+  + ConstitutionChange = 7
+}
+class "smo::genesis::Capability\ncore/genesis/root_session.hpp:42" as c3bcdab23a66934cf <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/genesis/root_session.hpp#L42]] {
+  + SignJoinToken = 0
+  + SignBootstrapCSR = 1
+  + SignRecovery = 2
+  + IssueRecovery = 3
+  + RotateRoot = 4
+  + EmergencyLockdown = 5
+  + ResetEpoch = 6
+  + ConstitutionChange = 7
+}
+class "smo::genesis::SessionPolicy\ncore/genesis/root_session.hpp:55" as c16d60368c84f355a <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/genesis/root_session.hpp#L55]] {
+  + std::set<Capability> caps;
+  + bool check(RootOperation op) const
+  + static SessionPolicy full()
+  + static SessionPolicy recovery()
+  + static SessionPolicy bootstrap()
+}
+class "smo::genesis::RootRequest\ncore/genesis/root_session.hpp:119" as ccf4fd7f306080eea <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/genesis/root_session.hpp#L119]] {
+  + RootOperation operation;
+  + Bytes payload;
+  + std::string mesh_id;
+  + std::string requester;
+  + std::string reason;
+  + uint64_t timestamp_ns = 0;
+}
+class "smo::genesis::RootResult\ncore/genesis/root_session.hpp:130" as cb8ce5c0d9ed40a8b <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/genesis/root_session.hpp#L130]] {
+  + bool success = false;
+  + Bytes output;
+}
+class "smo::genesis::AuditEvent\ncore/genesis/root_session.hpp:137" as cdae3e37587933978 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/genesis/root_session.hpp#L137]] {
+  + uint64_t audit_id = 0;
+  + uint64_t timestamp_ns = 0;
+  + RootOperation operation;
+  + std::string reason;
+  + bool success = false;
+  + std::string details;
+}
+@enduml

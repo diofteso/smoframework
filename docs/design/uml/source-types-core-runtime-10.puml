@@ -1,0 +1,80 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/runtime / C++ type declarations 55-60
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::HistoryQuery\ncore/runtime/history.hpp:100" as cf45adb73f3cb21bd <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/history.hpp#L100]] {
+  + std::optional<std::string> contract_id;
+  + std::optional<std::string> execution_id;
+  + std::optional<std::string> trace_id;
+  + std::optional<std::string> node_id;
+  + std::optional<std::string> actor_id;
+  + std::optional<int64_t> from_ns;
+  + std::optional<int64_t> to_ns;
+  + uint64_t limit = 1000;
+  + uint64_t offset = 0;
+}
+class "smo::HistoryService\ncore/runtime/history.hpp:113" as c096ee9b1dd6b2012 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/history.hpp#L113]] {
+  + struct Config
+  + explicit HistoryService(const Config& config =
+  + ~HistoryService();
+  + HistoryService(const HistoryService&) = delete;
+  + HistoryService& operator=(const HistoryService&) = delete;
+  + HistoryService(HistoryService&&) noexcept;
+  + HistoryService& operator=(HistoryService&&) noexcept;
+  + Result<void> open();
+  + void close();
+  + Result<std::vector<ContractHistoryEntry>> get_contract_history(const std::string& contract_id, uint64_t limit = 1000, uint64_t offset = 0) const;
+  + Result<ContractHistoryEntry> get_contract(const std::string& contract_id) const;
+  + Result<std::vector<ExecutionHistoryEntry>> get_execution_history(const std::string& execution_id) const;
+  + Result<std::vector<ExecutionHistoryEntry>> get_contract_executions(const std::string& contract_id, uint64_t limit = 1000, uint64_t offset = 0) const;
+  + Result<std::vector<ExecutionHistoryEntry>> get_node_executions(const std::string& node_id, uint64_t limit = 1000, uint64_t offset = 0) const;
+  + Result<std::vector<ExecutionHistoryEntry>> get_failed_executions(int64_t from_ns, int64_t to_ns, uint64_t limit = 1000) const;
+  + Result<std::vector<ExecutionEventEntry>> get_execution_events(const std::string& execution_id) const;
+  + Result<std::vector<ExecutionEventEntry>> get_trace_events(const std::string& trace_id) const;
+  + Result<std::vector<NodeHistoryEntry>> get_node_history(const std::string& node_id, uint64_t limit = 1000) const;
+  + Result<std::vector<NodeHistoryEntry>> get_mesh_nodes(const std::string& mesh_id, uint64_t limit = 1000) const;
+  + Result<std::vector<PolicyHistoryEntry>> get_policy_history(const std::string& policy_name, uint64_t limit = 1000) const;
+  + Result<std::vector<MeshHistoryEntry>> get_mesh_history(const std::string& mesh_id, uint64_t limit = 1000) const;
+  + Result<std::vector<ExecutionHistoryEntry>> query_executions(const std::optional<std::string>& contract_id, const std::optional<std::string>& node_id, const std::optional<std::string>& status, const std::optional<int64_t>& from_ns, const std::optional<int64_t>& to_ns, uint64_t limit = 1000, uint64_t offset = 0) const;
+  + Result<std::vector<ExecutionEventEntry>> query_events(const std::optional<std::string>& execution_id, const std::optional<std::string>& trace_id, const std::optional<std::string>& event_type, const std::optional<int64_t>& from_ns, const std::optional<int64_t>& to_ns, uint64_t limit = 1000, uint64_t offset = 0) const;
+  + Result<std::vector<ExecutionHistoryEntry>> get_trace_executions(const std::string& trace_id) const;
+  - class Impl;
+  - std::unique_ptr<Impl> impl_;
+}
+class "smo::HistoryService::Config\ncore/runtime/history.hpp:116" as cfea28008f943c1c1 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/history.hpp#L116]] {
+  + std::string audit_db_path;
+}
+class "smo::runtime::MiddlewareRegistry\ncore/runtime/middleware.hpp:15" as cae42a17f39588ae2 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/middleware.hpp#L15]] {
+  + void register_middleware(std::unique_ptr<ExecutionMiddleware> mw);
+  + void add_to_stage(MiddlewareStage stage, std::unique_ptr<ExecutionMiddleware> mw);
+  + std::vector<ExecutionMiddleware*> get_for_stage(MiddlewareStage stage);
+  - std::multimap<int, std::unique_ptr<ExecutionMiddleware>> middlewares_;
+  - std::unordered_map<MiddlewareStage, std::vector<std::unique_ptr<ExecutionMiddleware>>> stage_middlewares_;
+}
+class "smo::runtime::AuthMiddleware\ncore/runtime/middleware.hpp:30" as c9a9bc8d6b5f67f7a <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/middleware.hpp#L30]] {
+  + int priority() const override
+  + std::string name() const override
+  + bool applies_to(const std::string&) const override
+  + Result<void> on_stage(MiddlewareStage stage, MiddlewareContext& ctx) override;
+}
+class "base: ExecutionMiddleware" as c9a9bc8d6b5f67f7ab0 <<unresolved expression>> #F1F3F7
+c9a9bc8d6b5f67f7a --|> c9a9bc8d6b5f67f7ab0
+class "smo::runtime::PolicyMiddleware\ncore/runtime/middleware.hpp:40" as c1d5b4b66df4ff8fa <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/middleware.hpp#L40]] {
+  + int priority() const override
+  + std::string name() const override
+  + bool applies_to(const std::string&) const override
+  + Result<void> on_stage(MiddlewareStage stage, MiddlewareContext& ctx) override;
+}
+class "base: ExecutionMiddleware" as c1d5b4b66df4ff8fab0 <<unresolved expression>> #F1F3F7
+c1d5b4b66df4ff8fa --|> c1d5b4b66df4ff8fab0
+@enduml

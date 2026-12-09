@@ -1,0 +1,64 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/session / source paths 1-11
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "core/session/channel.cpp\nproject" as nd19437de979d1 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/session/channel.cpp]]
+component "core/session/channel.hpp\nproject" as n1f9842257834d [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/session/channel.hpp]]
+component "core/session/session.cpp\nproject" as nb248406659204 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/session/session.cpp]]
+component "core/session/session.h\nproject" as nc9f4d3debd324 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/session/session.h]]
+component "core/session/session.hpp\nproject" as n0fabe93d4c4c6 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/session/session.hpp]]
+component "core/session/session_crypto_context.cpp\nproject" as n7319d937e643f [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/session/session_crypto_context.cpp]]
+component "core/session/session_crypto_context.hpp\nproject" as na382caf58464c [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/session/session_crypto_context.hpp]]
+component "core/session/session_id.cpp\nproject" as n910ae93ec7322 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/session/session_id.cpp]]
+component "core/session/session_id.hpp\nproject" as nae9d8449725fa [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/session/session_id.hpp]]
+component "core/session/session_security.cpp\nproject" as n25bc8759a903f [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/session/session_security.cpp]]
+component "core/session/session_security.hpp\nproject" as n61aeba4349c55 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/session/session_security.hpp]]
+package "core/errors / other files" as n843876b1829a9 #F1F3F7
+package "core / other files" as n829a60803dc88 #F1F3F7
+package "core/capability / other files" as nb4445bf45fc16 #F1F3F7
+package "core/certificate / other files" as n566fb779d3c5f #F1F3F7
+package "core/runtime / other files" as n21736609ff6de #F1F3F7
+package "core/recovery / other files" as nbc12491657577 #F1F3F7
+package "core/crypto / other files" as n7bdbec3df43cd #F1F3F7
+package "core/identity / other files" as nfeadd9843227d #F1F3F7
+n0fabe93d4c4c6 ..> n1f9842257834d : include
+n0fabe93d4c4c6 ..> n21736609ff6de : include
+n0fabe93d4c4c6 ..> n566fb779d3c5f : include
+n0fabe93d4c4c6 ..> n61aeba4349c55 : include
+n0fabe93d4c4c6 ..> n7bdbec3df43cd : include
+n0fabe93d4c4c6 ..> n829a60803dc88 : include
+n0fabe93d4c4c6 ..> n843876b1829a9 : include
+n0fabe93d4c4c6 ..> nae9d8449725fa : include
+n0fabe93d4c4c6 ..> nb4445bf45fc16 : include
+n0fabe93d4c4c6 ..> nbc12491657577 : include
+n0fabe93d4c4c6 ..> nfeadd9843227d : include
+n1f9842257834d ..> n829a60803dc88 : include
+n1f9842257834d ..> n843876b1829a9 : include
+n1f9842257834d ..> nae9d8449725fa : include
+n25bc8759a903f ..> n61aeba4349c55 : include
+n61aeba4349c55 ..> n829a60803dc88 : include
+n61aeba4349c55 ..> nae9d8449725fa : include
+n7319d937e643f ..> n7bdbec3df43cd : include
+n7319d937e643f ..> na382caf58464c : include
+n910ae93ec7322 ..> n7bdbec3df43cd : include
+n910ae93ec7322 ..> nae9d8449725fa : include
+na382caf58464c ..> n829a60803dc88 : include
+na382caf58464c ..> n843876b1829a9 : include
+na382caf58464c ..> nae9d8449725fa : include
+nae9d8449725fa ..> n829a60803dc88 : include
+nae9d8449725fa ..> n843876b1829a9 : include
+nb248406659204 ..> n0fabe93d4c4c6 : include
+nc9f4d3debd324 ..> nae9d8449725fa : include
+nc9f4d3debd324 ..> nb4445bf45fc16 : include
+nd19437de979d1 ..> n1f9842257834d : include
+@enduml

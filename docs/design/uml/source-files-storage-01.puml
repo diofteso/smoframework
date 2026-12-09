@@ -1,0 +1,18 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title storage / source paths 1-1
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "storage/storage.h\nproject" as nec1e2107793d0 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/storage/storage.h]]
+package "core/errors / other files" as n843876b1829a9 #F1F3F7
+nec1e2107793d0 ..> n843876b1829a9 : include
+@enduml

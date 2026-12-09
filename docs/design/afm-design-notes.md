@@ -43,6 +43,11 @@ Gap register vẫn là nơi quản lý công việc sửa chữa; đây không p
 | C07 | Ghi log không đồng nghĩa commit toàn mạng. Chỉ xác định các loại trạng thái cần commit/đồng thuận bằng nguồn thiết kế và code; mapping/thông tin mạng là ví dụ cần kiểm tra, chưa phải danh sách đã xác minh | Truy nguyên commit/persistence |
 | C08 | Không tự đặt Job ID, field, trạng thái, điểm/cost hay ngưỡng đồng thuận từ một read projection. Phải trace toàn bộ dòng thiết kế và implementation, dùng subagents và ghi docs ngay | Ưu tiên hiện tại |
 | C09 | Giá trị kiến trúc nằm ở phân chia năng lực thực thi giữa các máy trong mesh; phục dựng liên kết Job với chuỗi certificate/contract/runtime, không tăng lớp quản lý danh tính không cần thiết | Ý định kiến trúc được nhắc lại |
+| C10 | Giữ nghĩa gốc và ghi rõ quan hệ producer → adapter thực có → consumer → kết quả. Không tự thêm facade/manager/adapter để che integration gap; thay nghĩa cần quyết định/amendment riêng | Nguyên tắc Integration Integrity |
+
+[Bản đồ công việc phân tán](./distributed-work-model.md) là phần phục dựng tiếp
+theo. Phương án quan sát cả công việc logic và execution trên node đang được
+nghiên cứu, chưa quyết định first-class Job hay một execution view tổng hợp.
 
 Các bảng cơ chế bên dưới là **đề xuất để duyệt**. Không suy từ việc đồng ý hướng
 chung thành phê duyệt mọi loại quyền, thời hạn, quorum hoặc cơ chế bảo vệ bằng chứng.

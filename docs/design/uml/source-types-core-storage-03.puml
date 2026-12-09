@@ -1,0 +1,66 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/storage / C++ type declarations 13-16
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::SchemaDefinition\ncore/storage/schemas.hpp:11" as c413a0ec0722c93db <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/storage/schemas.hpp#L11]] {
+  + StoreID store_id;
+  + int schema_version;
+  + const char* frozen_schema_ddl;
+  + const char* fallback_kv_schema;
+}
+class "smo::SqliteStore\ncore/storage/sqlite_store.hpp:20" as ccc2a325c016b2e2e <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/storage/sqlite_store.hpp#L20]] {
+  + SqliteStore(StoreID id, std::string base_path);
+  + SqliteStore(SqliteStore&&) = default;
+  + SqliteStore& operator=(SqliteStore&&) = default;
+  + ~SqliteStore() = default;
+  + SqliteStore(const SqliteStore&) = delete;
+  + SqliteStore& operator=(const SqliteStore&) = delete;
+  + Result<void> open();
+  + void close()
+  + bool is_open() const
+  + StoreID store_id() const
+  + const std::string& db_path() const
+  + Result<void> put(BytesView key, BytesView value);
+  + Result<Bytes> get(BytesView key);
+  + Result<void> del(BytesView key);
+  + Result<std::vector<Bytes>> list(BytesView prefix);
+  + Result<void> begin_transaction();
+  + Result<void> commit();
+  + Result<void> rollback();
+  + DatabaseHandle& database()
+  + Result<void> backup(const std::string& dest_path);
+  + Result<void> restore(const std::string& src_path);
+  + Result<void> migrate(int target_version);
+  + int current_schema_version() const;
+  - StoreID id_;
+  - std::string base_path_;
+  - DatabaseHandle db_;
+}
+class "smo::StoreID\ncore/storage/store_id.hpp:7" as c31516fd60806e338 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/storage/store_id.hpp#L7]] {
+  + Node = 0
+  + Mesh = 1
+  + Session = 2
+  + Trust = 3
+  + Audit = 4
+  + DAG = 5
+  + Peer = 6
+  + Governance = 7
+  + Policy = 8
+}
+class "smo::StoreInfo\ncore/storage/store_id.hpp:22" as ca65d0adb93d5149d <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/storage/store_id.hpp#L22]] {
+  + StoreID id;
+  + const char* name;
+  + const char* filename;
+  + int schema_version;
+}
+@enduml

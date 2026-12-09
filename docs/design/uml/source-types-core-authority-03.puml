@@ -1,0 +1,79 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/authority / C++ type declarations 13-18
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::authority::NodeRecord\ncore/authority/registry.hpp:44" as c3729a2a336a89580 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/authority/registry.hpp#L44]] {
+  + std::string node_id_hex;
+  + std::string display_name;
+  + std::string mesh_id;
+  + std::string role;
+  + std::string cert_fingerprint;
+  + std::string status;
+  + uint64_t epoch = 0;
+  + int64_t enrolled_at = 0;
+  + int64_t last_seen = 0;
+}
+class "smo::authority::CertificateRecord\ncore/authority/registry.hpp:60" as cca07f3f4a613ad48 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/authority/registry.hpp#L60]] {
+  + int64_t id = 0;
+  + std::string node_id_hex;
+  + std::string serial_number;
+  + std::string cert_fingerprint;
+  + std::string issuer_pubkey_hex;
+  + std::string subject_pubkey_hex;
+  + std::string role;
+  + std::string status;
+  + uint64_t epoch = 0;
+  + int64_t issued_at = 0;
+  + int64_t expires_at = 0;
+  + int64_t revoked_at = 0;
+  + std::string revocation_reason;
+}
+class "smo::authority::AliasRecord\ncore/authority/registry.hpp:80" as c36052acff50c1750 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/authority/registry.hpp#L80]] {
+  + std::string alias;
+  + std::string node_id_hex;
+  + int64_t created_at = 0;
+}
+class "smo::authority::EnrollmentRecord\ncore/authority/registry.hpp:90" as c733949aba0eb30ce <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/authority/registry.hpp#L90]] {
+  + int64_t id = 0;
+  + std::string node_id_hex;
+  + std::string display_name;
+  + std::string mesh_id;
+  + std::string role;
+  + std::string platform;
+  + std::string version;
+  + int64_t timestamp = 0;
+  + std::string csr_blob;
+  + int64_t submitted_at = 0;
+  + std::string status;
+}
+class "smo::authority::RevocationRecord\ncore/authority/registry.hpp:108" as cb9bdd6faa9cc5902 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/authority/registry.hpp#L108]] {
+  + int64_t id = 0;
+  + std::string node_id_hex;
+  + std::string reason;
+  + uint64_t epoch = 0;
+  + int64_t timestamp = 0;
+}
+class "smo::authority::IntermediateCARecord\ncore/authority/registry.hpp:120" as c94a5599e9ecc8ad6 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/authority/registry.hpp#L120]] {
+  + int64_t id = 0;
+  + std::string ca_id;
+  + std::string cert_fingerprint;
+  + std::string issuer_pubkey_hex;
+  + std::string subject_pubkey_hex;
+  + std::string certificate_blob;
+  + uint64_t epoch = 0;
+  + int64_t created_at = 0;
+  + int64_t expires_at = 0;
+  + std::string status;
+  + std::string revocation_reason;
+}
+@enduml

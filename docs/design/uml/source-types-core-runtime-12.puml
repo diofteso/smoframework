@@ -1,0 +1,141 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/runtime / C++ type declarations 67-72
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::runtime::MiddlewarePipeline\ncore/runtime/middleware_pipeline.hpp:48" as cbe4f63c28ba8ecd4 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/middleware_pipeline.hpp#L48]] {
+  + void push(std::unique_ptr<Middleware> mw);
+  + void clear();
+  + Result<void> process(PacketContext& ctx);
+  - std::vector<std::unique_ptr<Middleware>> middlewares_;
+}
+class "smo::runtime::DaemonSyncBackend\ncore/runtime/node_runtime.cpp:255" as c7de81cffab18c07d <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/node_runtime.cpp#L255]] {
+  + smo::MembershipTable* memb_ptr;
+  + smo::recovery::CRL* crl_ptr;
+  + DaemonSyncBackend(smo::MembershipTable& tbl, smo::recovery::CRL* c) : memb_ptr(&tbl), crl_ptr(c)
+  + smo::sync::Delta get_membership_delta(const smo::sync::VersionVector& vv) override
+  + smo::sync::Delta get_crl_delta(const smo::sync::VersionVector& vv) override
+  + smo::sync::Delta get_policy_delta(const smo::sync::VersionVector& vv) override
+  + smo::sync::Delta get_contract_delta(const smo::sync::VersionVector& vv) override
+  + smo::sync::Delta get_full_snapshot(smo::sync::TreeID id) override
+  + smo::sync::MerkleTree compute_tree(smo::sync::TreeID id) override
+}
+class "base: smo::sync::SyncBackend" as c7de81cffab18c07db0 <<unresolved expression>> #F1F3F7
+c7de81cffab18c07d --|> c7de81cffab18c07db0
+class "smo::runtime::RelayMetricsCallback\ncore/runtime/node_runtime.cpp:316" as cca5a365a8a5d575d <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/node_runtime.cpp#L316]] {
+  + void increment_counter(const std::string& name, const std::string& labels, int64_t delta) override
+  + void set_gauge(const std::string& name, double value, const std::string& labels) override
+}
+class "base: smo::network::relay::RelayService::MetricsCallback" as cca5a365a8a5d575db0 <<unresolved expression>> #F1F3F7
+cca5a365a8a5d575d --|> cca5a365a8a5d575db0
+class "smo::runtime::NodeRuntime::Impl\ncore/runtime/node_runtime.cpp:329" as c24e41aca7a828b8d <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/node_runtime.cpp#L329]] {
+  + explicit Impl(const NodeRuntimeConfig& cfg);
+  + ~Impl()
+  + Impl(const Impl&) = delete;
+  + Impl& operator=(const Impl&) = delete;
+  + Result<void> initialize();
+  + Result<void> start();
+  + void shutdown();
+  + int run();
+  + void print_mesh_bootstrap_summary();
+  + void connect_to_seed();
+  + void subscribe_membership_events();
+  + void wire_runtime();
+  + void _wire_sync_services();
+  - enum class LifecyclePhase
+  - LifecyclePhase phase_ = LifecyclePhase::Created;
+  - Result<void> initialize_components();
+  - void shutdown_network();
+  - RelayMetricsCallback relay_metrics_cb_;
+  - smo::runtime::EventRegistryService event_registry_service_;
+  - std::unique_ptr<smo::runtime::AuthorityMeshService> authority_mesh_service_;
+  - std::unique_ptr<smo::runtime::ContractRegistryService> contract_registry_service_;
+  - NodeRuntimeConfig config_;
+  - std::string data_dir_;
+  - const smo::CryptoProvider* crypto_ = nullptr;
+  - smo::Identity identity_;
+  - smo::NodeID local_id_;
+  - std::string local_id_hex_;
+  - smo::Bytes server_cert_blob_;
+  - smo::Bytes server_signing_key_;
+  - smo::Bytes root_public_key_;
+  - std::string mesh_id_str_;
+  - uint64_t current_epoch_ = 1;
+  - std::unique_ptr<smo::network::udp::UdpTransport> udp_transport_;
+  - smo::network::ListenerBindings listeners_;
+  - smo::MembershipTable membership_;
+  - smo::HealthMonitor health_monitor_;
+  - smo::DiscoveryEngine discovery_;
+  - smo::GossipEngine gossip_;
+  - smo::network::sync::MembershipSync membership_sync_;
+  - smo::PeerStore peer_store_;
+  - smo::network::transport::AddressResolver address_resolver_;
+  - smo::network::udp::HeartbeatService heartbeat_;
+  - smo::network::relay::RelayService relay_service_;
+  - smo::PeerRecord self_record_;
+  - smo::runtime::EventBus event_bus_;
+  - smo::runtime::OutputManager output_mgr_;
+  - smo::runtime::RuntimeKernelService runtime_kernel_service_;
+  - ::smo::EventStore event_store_;
+  - smo::runtime::Scheduler scheduler_;
+  - smo::SessionManager session_mgr_;
+  - smo::MeshManager mesh_manager_;
+  - smo::authority::MeshAuthority authority_;
+  - smo::mesh::MeshFsm mesh_fsm_;
+  - smo::GovernanceEngine governance_engine_;
+  - smo::TrustManager trust_mgr_;
+  - smo::recovery::CRL crl_;
+  - smo::sync::SyncService sync_service_;
+  - smo::ManifestStore manifest_store_;
+  - smo::PolicyStore policy_store_;
+  - smo::recovery::RecoveryEngine recovery_engine_;
+  - smo::runtime::MiddlewarePipeline middleware_pipeline_;
+  - smo::network::PacketDispatcher dispatcher_;
+  - smo::runtime::ProtocolService protocol_service_;
+  - smo::runtime::SyncDeltaService sync_delta_service_;
+  - smo::NodeLifecycleFSM node_fsm_;
+  - smo::acl::PolicyEngine policy_engine_;
+  - std::shared_ptr<DaemonSyncBackend> sync_backend_;
+  - std::unique_ptr<smo::sync::AntiEntropyService> anti_entropy_;
+  - std::unique_ptr<smo::runtime::TelemetryService> telemetry_service_;
+  - std::unique_ptr<smo::runtime::SessionManagerService> session_manager_service_;
+  - std::unique_ptr<smo::runtime::RecoveryTrustService> recovery_trust_service_;
+  - std::unique_ptr<smo::runtime::GovernanceMiddlewareService> governance_middleware_service_;
+  - std::unique_ptr<smo::observability::MetricsServer> metrics_server_;
+  - std::unique_ptr<smo::observability::OtlpExporter> otlp_exporter_;
+  - uint64_t last_crl_epoch_ = 0;
+  - uint64_t last_policy_version_ = 0;
+  - uint64_t last_manifest_epoch_ = 0;
+  - int64_t last_tick_ = 0;
+  - int64_t last_peerstore_sync_ = 0;
+  - int64_t daemon_start_ns_ = 0;
+  - bool daemon_ready_logged_ = false;
+  - bool daemon_degraded_logged_ = false;
+}
+class "smo::runtime::NodeRuntime::Impl::LifecyclePhase\ncore/runtime/node_runtime.cpp:363" as c1511e29274bc49b1 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/node_runtime.cpp#L363]] {
+  + Created
+  + Initializing
+  + Wiring
+  + Ready
+  + Running
+  + Stopped
+}
+class "smo::runtime::NodeRuntimeConfig\ncore/runtime/node_runtime.hpp:13" as c13b4ea93c6a33047 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/node_runtime.hpp#L13]] {
+  + int port = 7777;
+  + int admin_port = 9090;
+  + std::string data_dir;
+  + std::string mesh_dir;
+  + std::string node_name;
+  + std::string seed_addr;
+  + volatile bool* running_flag = nullptr;
+}
+@enduml

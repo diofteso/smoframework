@@ -1,0 +1,91 @@
+@startuml sequence-membership-gossip
+title SMO membership, local persistence and gossip callbacks (667c5c0)
+autonumber
+hide footbox
+actor "seed / remote node" as Peer
+participant "NodeRuntime" as Node
+participant "BootstrapClient / datagram dispatch" as Input
+participant "DiscoveryEngine" as Discovery
+participant "MembershipTable" as Table
+participant "MembershipSync" as Sync
+participant "GossipEngine" as Gossip
+participant "PeerStore" as Store
+Node -> Gossip : set_membership_sync(&membership_sync_)
+Node -> Sync : subscribe(print membership event)
+note over Discovery,Sync
+DiscoveryEngine has a separate optional membership_sync_ pointer, default nullptr.
+handle_hello/welcome emit only if it is set (discovery.cpp:887-922).
+NodeRuntime injection observed at :695 sets GossipEngine, not DiscoveryEngine.
+Do not turn the optional producer below into verified daemon-wide propagation.
+end note
+Peer -> Input : bootstrap/HELLO/WELCOME or discovery datagram
+Input -> Discovery : handle_hello(msg,from,now) / handle_welcome(msg,now)
+Discovery -> Table : upsert(PeerRecord with endpoint/state/last_seen)
+opt upsert succeeds AND DiscoveryEngine membership_sync_ supplied
+  Discovery -> Sync : emit_peer_added(rec)
+  Sync -> Sync : emit(event): timestamp; sequence++; bounded event log
+  Sync -> Node : invoke registered local subscriber(s)
+end
+Node -> Store : periodic sync_from_membership(table)
+Store -> Table : peers()
+Store -> Store : persist peer rows locally
+note right of Store
+Local SQLite writes/transactions are not all-mesh consent.
+peer_store.cpp:447-469; node_runtime.cpp:1515-1519.
+end note
+Node -> Gossip : tick(now) [via actual SyncService mask branch]
+alt !running or interval not due
+  Gossip --> Node : return
+else due
+  Gossip -> Gossip : select_fanout_peers()
+  loop selected peer endpoint
+    Gossip -> Gossip : assemble_gossip_payload()
+    Gossip -> Sync : pending_events(local_sequence_); serialize_events(...)
+    note right of Gossip
+    Payload also includes registered providers and queued typed deltas.
+    pending_updates has a compact-peer fallback if no MembershipSync supplied.
+    gossip.cpp:81-153.
+    end note
+    alt UDP endpoint and udp_listener_ supplied
+      Gossip -> Peer : send_gossip_to_peer_udp(...) [discovery type 0x08]
+    else TCP branch
+      Gossip -> Peer : tcp_connect_to(); version handshake Join;\nframed GOSP write_field; close
+      note right of Gossip
+      This is the actual sender branch, not proof that the daemon's
+      secure-only accept composition accepts this path end-to-end.
+      Local successful write is not remote application/consensus.
+      end note
+    end
+  end
+end
+group separate receive callback path when reached
+  Peer -> Gossip : handle_gossip_message(payload, engine)
+  Gossip -> Gossip : apply_gossip(data)
+  loop framed typed delta segments
+    alt Membership type and its registered handler exists
+      Gossip -> Sync : Membership handler: apply_events(bytes)
+      loop decoded MembershipEvent
+        alt PeerAdded / PeerUpdated / StateChange
+          Sync -> Table : upsert(updated local PeerRecord)
+        else PeerRemoved
+          Sync -> Table : remove(node_id)
+        else other event types
+          Sync -> Sync : parse as source supports; no invented apply effect
+        end
+        Sync -> Sync : emit(ev) locally
+      end
+    else another registered type
+      ref over Gossip : its registered callback (see sync diagram)
+    else no registered handler for that type
+      Gossip -> Gossip : no handler invocation
+    end
+  end
+end
+note over Node,Store
+Source: node_runtime.cpp:1037-1082,695,1515-1519;
+discovery.cpp:887-922; membership_sync.cpp:28-47,265-367;
+gossip.cpp:40-69,81-224,253-380; peer_store.cpp:447-469.
+Other typed delta handlers are in the sync/anti-entropy diagram.
+These are local views + propagation paths, not a universal mapping quorum.
+end note
+@enduml

@@ -1,0 +1,45 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title storage/policy_store / C++ type declarations 1-2
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::PolicyStore\nstorage/policy_store/policy_store.h:16" as cf9de4c888f4d40e3 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/storage/policy_store/policy_store.h#L16]] {
+  + struct Record
+  + explicit PolicyStore(std::string base_path) : base_path_(std::move(base_path))
+  + std::error_code open() noexcept override;
+  + void close() noexcept override;
+  + std::error_code flush() noexcept override;
+  + std::error_code put(const Record& rec);
+  + std::optional<Record> get(const std::string& name);
+  + std::error_code remove(const std::string& name);
+  + std::vector<std::string> list();
+  + std::error_code load_into(acl::PolicyEngine& engine);
+  + std::error_code save_from(acl::PolicyEngine& engine);
+  + int64_t store_version() const
+  + static std::string serialize_record(const Record& r);
+  + static std::optional<Record> deserialize_record(const std::string& data);
+  - std::string base_path_;
+  - std::unique_ptr<class SqliteStore> store_;
+  - int64_t store_version_ = 0;
+}
+class "base: Store" as cf9de4c888f4d40e3b0 <<unresolved expression>> #F1F3F7
+cf9de4c888f4d40e3 --|> cf9de4c888f4d40e3b0
+class "smo::PolicyStore::Record\nstorage/policy_store/policy_store.h:18" as ccad7ed277ce9ab4e <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/storage/policy_store/policy_store.h#L18]] {
+  + std::string name;
+  + std::string description;
+  + std::string version;
+  + std::string yaml_content;
+  + int64_t created_at = 0;
+  + std::string created_by;
+  + int64_t updated_at = 0;
+}
+@enduml

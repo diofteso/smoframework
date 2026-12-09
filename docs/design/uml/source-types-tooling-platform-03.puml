@@ -1,0 +1,67 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title tooling/platform / C++ type declarations 13-17
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::console::EditBuffer\ntooling/platform/line_editor.hpp:21" as c08a8c75d9c6b78cf <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tooling/platform/line_editor.hpp#L21]] {
+  + const std::string& text() const
+  + std::size_t cursor() const
+  + bool set(std::string_view text);
+  + bool insert(std::string_view text);
+  + void left();
+  + void right();
+  + void home()
+  + void end()
+  + void backspace();
+  + void erase();
+  + bool complete(const std::vector<std::string>& commands);
+  - std::string text_;
+  - std::size_t cursor_ = 0;
+}
+class "smo::console::History\ntooling/platform/line_editor.hpp:43" as cd97dc360b9ca07c1 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tooling/platform/line_editor.hpp#L43]] {
+  + explicit History(std::size_t limit = 1000);
+  + bool add(std::string_view line);
+  + const std::vector<std::string>& entries() const
+  + void reset_navigation();
+  + std::string previous(std::string_view draft);
+  + std::string next(std::string_view current);
+  + std::error_code load(const std::filesystem::path& path);
+  + std::error_code save(const std::filesystem::path& path) const;
+  - std::size_t limit_;
+  - std::vector<std::string> entries_;
+  - std::size_t position_ = 0;
+  - std::string draft_;
+}
+class "smo::console::ReadStatus\ntooling/platform/line_editor.hpp:64" as cbb7159111efe7a49 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tooling/platform/line_editor.hpp#L64]] {
+  + line
+  + eof
+  + interrupted
+  + terminated
+  + error
+}
+class "smo::console::ReadResult\ntooling/platform/line_editor.hpp:72" as ccbe94e7acccc36b3 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tooling/platform/line_editor.hpp#L72]] {
+  + ReadStatus status;
+  + std::string line;
+  + std::error_code error;
+  + int signal = 0;
+}
+class "smo::console::LineEditor\ntooling/platform/line_editor.hpp:85" as c7fb1b873ed2ec3f9 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tooling/platform/line_editor.hpp#L85]] {
+  + explicit LineEditor(std::vector<std::string> commands =
+  + LineEditor(std::istream& input, std::ostream& output, std::vector<std::string> commands =
+  + ReadResult read_line(std::string_view prompt);
+  + History& history()
+  - std::istream& input_;
+  - std::ostream& output_;
+  - std::vector<std::string> commands_;
+  - History history_;
+}
+@enduml

@@ -1,0 +1,83 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/bootstrap / source paths 1-11
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "core/bootstrap/bootstrap_client.cpp\nproject" as n27784bdb8cf4c [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/bootstrap/bootstrap_client.cpp]]
+component "core/bootstrap/bootstrap_client.hpp\nproject" as n9d3a28fecdbb3 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/bootstrap/bootstrap_client.hpp]]
+component "core/bootstrap/bootstrap_protocol.cpp\nproject" as n37cf707186b8f [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/bootstrap/bootstrap_protocol.cpp]]
+component "core/bootstrap/bootstrap_protocol.hpp\nproject" as n638286baf8049 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/bootstrap/bootstrap_protocol.hpp]]
+component "core/bootstrap/bootstrap_protocol_inline.hpp\nproject" as ne64e268e4e5a8 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/bootstrap/bootstrap_protocol_inline.hpp]]
+component "core/bootstrap/bootstrap_service.cpp\nproject" as n3a5c34aab8b98 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/bootstrap/bootstrap_service.cpp]]
+component "core/bootstrap/bootstrap_service.hpp\nproject" as na7831ac3c33de [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/bootstrap/bootstrap_service.hpp]]
+component "core/bootstrap/bootstrap_snapshot.cpp\nproject" as ncd3557966f816 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/bootstrap/bootstrap_snapshot.cpp]]
+component "core/bootstrap/bootstrap_snapshot.hpp\nproject" as n0f6287fa8d293 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/bootstrap/bootstrap_snapshot.hpp]]
+component "core/bootstrap/cbor.cpp\nproject" as n2a8ce1e9b356a [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/bootstrap/cbor.cpp]]
+component "core/bootstrap/cbor.hpp\nproject" as nf3f9ff874474b [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/bootstrap/cbor.hpp]]
+package "core/transport / other files" as nd335feea04fbe #F1F3F7
+package "core/discovery / other files" as n2dcabe3ab938f #F1F3F7
+package "core/identity / other files" as nfeadd9843227d #F1F3F7
+package "core/runtime / other files" as n21736609ff6de #F1F3F7
+package "core/crypto / other files" as n7bdbec3df43cd #F1F3F7
+package "core / other files" as n829a60803dc88 #F1F3F7
+package "core/opcode / other files" as nda07fcf3558b0 #F1F3F7
+package "core/errors / other files" as n843876b1829a9 #F1F3F7
+package "core/authority / other files" as n9eb7ab59a592c #F1F3F7
+package "core/mesh / other files" as n1d89559a41247 #F1F3F7
+package "core/governance / other files" as n3f6f3de1c3b05 #F1F3F7
+package "core/recovery / other files" as nbc12491657577 #F1F3F7
+package "core/network / other files" as n3b842c0fb8b57 #F1F3F7
+package "core/join / other files" as naee42863b67b4 #F1F3F7
+n0f6287fa8d293 ..> n829a60803dc88 : include
+n0f6287fa8d293 ..> n843876b1829a9 : include
+n0f6287fa8d293 ..> nf3f9ff874474b : include
+n27784bdb8cf4c ..> n21736609ff6de : include
+n27784bdb8cf4c ..> n2dcabe3ab938f : include
+n27784bdb8cf4c ..> n9d3a28fecdbb3 : include
+n27784bdb8cf4c ..> nd335feea04fbe : include
+n27784bdb8cf4c ..> nfeadd9843227d : include
+n2a8ce1e9b356a ..> nf3f9ff874474b : include
+n37cf707186b8f ..> n638286baf8049 : include
+n37cf707186b8f ..> n7bdbec3df43cd : include
+n37cf707186b8f ..> n843876b1829a9 : include
+n37cf707186b8f ..> nda07fcf3558b0 : include
+n3a5c34aab8b98 ..> n1d89559a41247 : include
+n3a5c34aab8b98 ..> n9eb7ab59a592c : include
+n3a5c34aab8b98 ..> na7831ac3c33de : include
+n3a5c34aab8b98 ..> naee42863b67b4 : include
+n3a5c34aab8b98 ..> nbc12491657577 : include
+n638286baf8049 ..> n0f6287fa8d293 : include
+n638286baf8049 ..> n1d89559a41247 : include
+n638286baf8049 ..> n3b842c0fb8b57 : include
+n638286baf8049 ..> n3f6f3de1c3b05 : include
+n638286baf8049 ..> n829a60803dc88 : include
+n638286baf8049 ..> n843876b1829a9 : include
+n638286baf8049 ..> n9eb7ab59a592c : include
+n638286baf8049 ..> nbc12491657577 : include
+n9d3a28fecdbb3 ..> n2dcabe3ab938f : include
+n9d3a28fecdbb3 ..> n7bdbec3df43cd : include
+n9d3a28fecdbb3 ..> n829a60803dc88 : include
+n9d3a28fecdbb3 ..> nd335feea04fbe : include
+n9d3a28fecdbb3 ..> nfeadd9843227d : include
+na7831ac3c33de ..> n829a60803dc88 : include
+na7831ac3c33de ..> n843876b1829a9 : include
+na7831ac3c33de ..> naee42863b67b4 : include
+ncd3557966f816 ..> n0f6287fa8d293 : include
+ne64e268e4e5a8 ..> n1d89559a41247 : include
+ne64e268e4e5a8 ..> n3b842c0fb8b57 : include
+ne64e268e4e5a8 ..> n3f6f3de1c3b05 : include
+ne64e268e4e5a8 ..> n638286baf8049 : include
+ne64e268e4e5a8 ..> n9eb7ab59a592c : include
+ne64e268e4e5a8 ..> nbc12491657577 : include
+nf3f9ff874474b ..> n829a60803dc88 : include
+nf3f9ff874474b ..> n843876b1829a9 : include
+@enduml

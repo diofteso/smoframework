@@ -1,0 +1,77 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/session / C++ type declarations 1-6
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::ChannelState\ncore/session/channel.hpp:29" as c0ea7f96289804574 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/session/channel.hpp#L29]] {
+  + Closed = 0
+  + Opening = 1
+  + Open = 2
+  + Closing = 3
+}
+class "smo::ChannelEvent\ncore/session/channel.hpp:40" as c106eb5a4bc0920ac <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/session/channel.hpp#L40]] {
+  + FirstData = 0
+  + ExplicitOpen = 1
+  + Close = 2
+  + IdleTimeout = 3
+  + WindowUpdate = 4
+  + Error = 5
+}
+class "smo::ChannelFlowControl\ncore/session/channel.hpp:55" as c2942c1caee93e1fd <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/session/channel.hpp#L55]] {
+  + uint64_t window_size = 65536;
+  + uint64_t window_remaining = 65536;
+  + bool can_send(uint64_t size) const noexcept
+  + void on_send(uint64_t size) noexcept
+  + void on_window_update(uint64_t increment) noexcept
+  + void reset_window(uint64_t new_size) noexcept
+}
+class "smo::Channel\ncore/session/channel.hpp:67" as c4c2a1e96bfb3ac13 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/session/channel.hpp#L67]] {
+  + Channel() = default;
+  + static Result<Channel> create(uint16_t channel_id, SessionId session_id, int64_t now_ns, uint64_t window_size = 65536, uint64_t idle_timeout_ns = 300'000'000'000);
+  + uint16_t channel_id() const noexcept
+  + const SessionId& session_id() const noexcept
+  + ChannelState state() const noexcept
+  + ChannelFlowControl& flow_control() noexcept
+  + const ChannelFlowControl& flow_control() const noexcept
+  + int64_t opened_at() const noexcept
+  + int64_t last_activity_at() const noexcept
+  + uint64_t idle_timeout_ns() const noexcept
+  + bool is_idle(int64_t now_ns) const noexcept;
+  + void touch(int64_t now_ns) noexcept
+  + Result<void> on_event(ChannelEvent event, int64_t now_ns) noexcept;
+  + Bytes serialize() const;
+  + static Result<Channel> deserialize(BytesView data);
+  - uint16_t channel_id_ = 0;
+  - SessionId session_id_
+  - ChannelState state_ = ChannelState::Closed;
+  - ChannelFlowControl flow_control_
+  - int64_t opened_at_ = 0;
+  - int64_t last_activity_at_ = 0;
+  - uint64_t idle_timeout_ns_ = 300'000'000'000;
+}
+class "smo::Session\ncore/session/session.h:11" as cc6add5f8b9d96178 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/session/session.h#L11]] {
+  + SessionId id;
+  + std::string requester;
+  + std::string responder;
+  + CapabilitySet capabilities;
+  + int64_t created_at
+  + int64_t expires_at
+  + bool active
+}
+class "smo::SessionState\ncore/session/session.hpp:48" as c69ff8eae667a1412 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/session/session.hpp#L48]] {
+  + Closed = 0
+  + Handshake = 1
+  + Established = 2
+  + Active = 3
+  + Renewing = 4
+}
+@enduml

@@ -1,0 +1,41 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title protocol/packet / C++ type declarations 1-3
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::PacketHeader\nprotocol/packet/packet.h:31" as c41b79a685a35e619 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/protocol/packet/packet.h#L31]] {
+  + uint8_t protocol_version
+  + uint8_t suite_id
+  + uint8_t ns
+  + uint16_t message_id
+  + std::array<uint8_t, 16> session_id
+  + int64_t timestamp
+  + uint64_t nonce
+  + uint16_t payload_length
+}
+class "smo::Packet\nprotocol/packet/packet.h:51" as cacbfe8c67d44482e <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/protocol/packet/packet.h#L51]] {
+  + PacketHeader header
+  + std::vector<uint8_t> payload;
+  + std::vector<uint8_t> auth;
+  + std::array<uint8_t, 16>& session_id() noexcept
+  + const std::array<uint8_t, 16>& session_id() const noexcept
+  + int64_t& timestamp() noexcept
+  + const int64_t& timestamp() const noexcept
+  + uint32_t opcode_id
+  + std::array<uint8_t, 16> intent_id
+}
+class "smo::packet_route::PacketRoute\nprotocol/packet/packet_route.hpp:16" as cd5a7cfbe4b3d8c6f <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/protocol/packet/packet_route.hpp#L16]] {
+  + uint8_t ns;
+  + uint16_t message_id;
+  + bool operator==(const PacketRoute&) const = default;
+}
+@enduml

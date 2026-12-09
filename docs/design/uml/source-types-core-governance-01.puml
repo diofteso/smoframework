@@ -1,0 +1,69 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/governance / C++ type declarations 1-6
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::GovernanceTier\ncore/governance/governance.hpp:40" as c8354e4139b6c0c24 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/governance/governance.hpp#L40]] {
+  + Membership = 0
+  + Constitution = 1
+  + Unanimous = 2
+}
+class "smo::GovernanceLevel\ncore/governance/governance.hpp:52" as c4a51b6e0369731ee <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/governance/governance.hpp#L52]] {
+  + Local = 0
+  + Authority = 1
+  + Policy = 2
+  + Critical = 3
+  + Genesis = 4
+}
+class "smo::GovernanceAction\ncore/governance/governance.hpp:66" as cb5cd2734acd23a23 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/governance/governance.hpp#L66]] {
+  + AddAuthority = 0
+  + RemoveAuthority = 1
+  + SuspendAuthority = 2
+  + ResumeAuthority = 3
+  + ChangeMaximum = 4
+  + ChangeMinimum = 5
+  + ChangeQuorum = 6
+  + ChangePolicy = 7
+  + UpdateManifest = 8
+  + UpgradeRuntime = 9
+  + ChangeCipherSuite = 10
+  + ChangeGovernanceRules = 11
+  + DestroyMesh = 12
+  + ChangeRecovery = 13
+  + CertificateRevocation = 14
+  + PolicyChange = 7
+  + AuthorityCreate = 0
+  + AuthorityRevoke = 1
+  + EpochIncrement = 15
+  + EmergencyLockdown = 16
+}
+class "smo::ProposalState\ncore/governance/governance.hpp:157" as c9af7c62c3f2b23fc <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/governance/governance.hpp#L157]] {
+  + Draft = 0
+  + Signing = 1
+  + Committed = 2
+  + Rejected = 3
+  + Expired = 4
+  + Conflicted = 5
+}
+class "smo::ProposalID\ncore/governance/governance.hpp:172" as c1ebfdc8a229c929d <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/governance/governance.hpp#L172]] {
+  + uint64_t value = 0;
+  + bool operator==(const ProposalID& o) const noexcept = default;
+  + bool operator!=(const ProposalID& o) const noexcept = default;
+}
+class "smo::GovernanceSignature\ncore/governance/governance.hpp:183" as cda83863286144842 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/governance/governance.hpp#L183]] {
+  + NodeID authority_id;
+  + Bytes signature;
+  + int64_t signed_at = 0;
+  + Bytes serialize() const;
+  + static Result<GovernanceSignature> deserialize(BytesView data);
+}
+@enduml

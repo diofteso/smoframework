@@ -8,7 +8,7 @@ The public brand is **DiOfTeSo**, expanded as **Distributed Offensive Technology
 
 > DiOfTeSo is an independent security research and engineering collective.
 
-The shared brand covers the research, products, and service work of participating members. Team descriptions should identify the people involved and their actual contributions.
+The shared brand covers the research, products, and service work of participating members. DiOfTeSo is not an incorporated company. Members remain independent, manage their own professional engagements, and collaborate voluntarily under a shared identity in the spirit of open source. Team descriptions should identify the people involved and their actual contributions.
 
 ## Product and service model
 
@@ -48,6 +48,10 @@ Service labels and visual formats are separate choices. Verified, Protected, and
 
 The issuance workflow and public registry remain to be implemented. The workflow covers request intake, verification of control over the relevant domain or project, review of scope and evidence, issuance of a badge ID, and status updates when the engagement changes.
 
+The [verification programme](./VERIFICATION-PROGRAMME.md) defines the free community route, portal requests, reviewer responsibilities, public evidence, issuance, corrections, and status changes. It records what was actually verified rather than certifying universal legality or safety. The complete [portal requirements](./PORTAL-REQUIREMENTS.md) preserve the founder's self-operated account, case, membership, and collaboration design.
+
+The [delivery architecture](./BADGE-DELIVERY.md) uses DiOfTeSo's application database as the authority and generates live detail pages and SVGs when approved records change. A server-local bot exports approved public snapshots to GitHub independently each week. Stable badge URLs serve static files; optional effects are packaged separately and preserve hosted image sources for status updates. GitHub is a dated public mirror rather than the live operational store.
+
 Each public verification record should identify the domain or project, badge label, scope of checks or support, update dates, and current validity status. Badges link to that record. Any future certificate should also identify the subject and the scope of work it records.
 
 ## DiOfTeSo website structure
@@ -71,3 +75,8 @@ The home page should represent both product development and service work. Certif
 - Use the [GitHub profile copy](./GITHUB-PROFILE.md) and [short bio](./GITHUB-BIO.txt) as the basis for public introductions.
 - Keep the hierarchy explicit: **DiOfTeSo is the shared brand, SMO is a product, and badges are one branch of services.**
 - Describe the badge programme as being developed until issuance and public verification are operational.
+
+
+## Reconciled programme specification
+
+See [2026-12-09 specification](./IDEA-RECONCILIATION-2026-12-09.md) for separate role workspaces, reviewer governance, private reports, draft criteria and optional priority/statement simulation. The operational database belongs to the application; GitHub receives an independent public mirror. Pricing and money-flow rules are not final commercial terms.

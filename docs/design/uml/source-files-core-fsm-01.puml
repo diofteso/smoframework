@@ -1,0 +1,28 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/fsm / source paths 1-4
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "core/fsm/fsm.cpp\nproject" as n3d2e94aaf3087 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/fsm/fsm.cpp]]
+component "core/fsm/fsm.hpp\nproject" as nf2e01f366d42d [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/fsm/fsm.hpp]]
+component "core/fsm/node_lifecycle_fsm.cpp\nproject" as n6ce9388a81cd7 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/fsm/node_lifecycle_fsm.cpp]]
+component "core/fsm/node_lifecycle_fsm.hpp\nproject" as n076e6b5b0b646 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/fsm/node_lifecycle_fsm.hpp]]
+package "core/errors / other files" as n843876b1829a9 #F1F3F7
+package "core / other files" as n829a60803dc88 #F1F3F7
+n076e6b5b0b646 ..> n829a60803dc88 : include
+n076e6b5b0b646 ..> n843876b1829a9 : include
+n076e6b5b0b646 ..> nf2e01f366d42d : include
+n3d2e94aaf3087 ..> nf2e01f366d42d : include
+n6ce9388a81cd7 ..> n076e6b5b0b646 : include
+nf2e01f366d42d ..> n829a60803dc88 : include
+nf2e01f366d42d ..> n843876b1829a9 : include
+@enduml

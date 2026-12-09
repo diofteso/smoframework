@@ -1,0 +1,52 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/network / C++ type declarations 43-48
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::sync::VVCompaction\ncore/network/sync/version_vector.hpp:12" as c35b00eae4dad8b3b <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/sync/version_vector.hpp#L12]] {
+  + Full = 0
+  + AWO = 1
+}
+class "smo::sync::VersionVector\ncore/network/sync/version_vector.hpp:18" as cb5734977fc42ad1a <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/sync/version_vector.hpp#L18]] {
+  + std::unordered_map<std::string, uint64_t> dots;
+  + VVCompaction compaction = VVCompaction::Full;
+  + bool operator==(const VersionVector& o) const
+  + bool operator!=(const VersionVector& o) const
+  + bool empty() const
+  + size_t size() const
+  + void clear()
+  + uint64_t get(const std::string& node_id) const
+  + void set(const std::string& node_id, uint64_t epoch)
+  + void merge(const VersionVector& other)
+  + bool dominates(const VersionVector& other) const
+  + void compact(uint64_t baseline = 0)
+  + Bytes serialize() const;
+  + static Result<VersionVector> deserialize(BytesView data);
+}
+class "smo::network::transport::AddressResolver\ncore/network/transport/address_resolver.hpp:10" as c8d67ed3756dfa66f <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/transport/address_resolver.hpp#L10]] {
+  + AddressResolver() = default;
+}
+class "smo::network::turn::TransactionId\ncore/network/turn/turn_client.hpp:79" as cdbed41e089bf3e4e <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/turn/turn_client.hpp#L79]] {
+  + std::array<uint8_t, 12> bytes
+}
+class "smo::network::turn::RelayedAddress\ncore/network/turn/turn_client.hpp:85" as c95cd23028885f06c <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/turn/turn_client.hpp#L85]] {
+  + std::string ip;
+  + uint16_t port = 0;
+  + bool is_ipv6 = false;
+  + bool empty() const noexcept
+  + std::string to_string() const
+}
+class "smo::network::turn::ChannelData\ncore/network/turn/turn_client.hpp:103" as c2ad300c9e6ed9175 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/turn/turn_client.hpp#L103]] {
+  + uint16_t channel_number = 0;
+  + Bytes data;
+}
+@enduml

@@ -1,0 +1,92 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/join / C++ type declarations 1-6
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::join::(anonymous@800)::NonceCache\ncore/join/join_protocol.cpp:817" as c82ea653f48fd1b72 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/join/join_protocol.cpp#L817]] {
+  + std::mutex mtx;
+  + std::unordered_map<std::string, int64_t> map;
+  + bool check_and_insert(const std::string& mesh_id, const std::array<uint8_t, 8>& nonce, int64_t ttl_sec, int64_t now_sec)
+}
+class "smo::join::JoinRequest\ncore/join/join_protocol.hpp:63" as c2113be0b48dc3c7e <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/join/join_protocol.hpp#L63]] {
+  + uint8_t version = 1;
+  + uint8_t protocol_version = 1;
+  + uint64_t capability_bitmap = 0;
+  + std::string token;
+  + std::string csr_pem;
+  + int64_t timestamp = 0;
+  + std::array<uint8_t, 8> nonce
+  + Bytes csr_hash;
+  + Bytes request_signature;
+  + Bytes ice_candidates_cbor;
+  + Bytes encode_cbor() const;
+  + static Result<JoinRequest> decode_cbor(BytesView data);
+}
+class "smo::join::JoinResponse\ncore/join/join_protocol.hpp:89" as c6019c9452550a4ce <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/join/join_protocol.hpp#L89]] {
+  + uint8_t version = 1;
+  + std::array<uint8_t, 8> nonce
+  + std::string certificate_pem;
+  + std::string mesh_id;
+  + Bytes bootstrap_ticket;
+  + int64_t server_time = 0;
+  + uint64_t capability_bitmap = 0;
+  + Bytes ice_candidates_cbor;
+  + Bytes encode_cbor() const;
+  + static Result<JoinResponse> decode_cbor(BytesView data);
+}
+class "smo::join::BootstrapSyncRequest\ncore/join/join_protocol.hpp:115" as c81d4e8b49c31e631 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/join/join_protocol.hpp#L115]] {
+  + uint8_t version = 1;
+  + uint8_t protocol_version = 1;
+  + std::array<uint8_t, 8> nonce
+  + std::string mesh_id;
+  + std::string node_id;
+  + Bytes bootstrap_ticket;
+  + uint64_t manifest_revision = 0;
+  + uint64_t crl_revision = 0;
+  + uint64_t membership_revision = 0;
+  + uint64_t policy_revision = 0;
+  + Bytes encode_cbor() const;
+  + static Result<BootstrapSyncRequest> decode_cbor(BytesView data);
+}
+class "smo::join::BootstrapSyncResponse\ncore/join/join_protocol.hpp:144" as cce6ad411eb1b5f22 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/join/join_protocol.hpp#L144]] {
+  + uint8_t version = 1;
+  + std::array<uint8_t, 8> nonce
+  + Bytes manifest_delta;
+  + Bytes membership_delta;
+  + Bytes policy_delta;
+  + Bytes crl_delta;
+  + uint64_t manifest_revision = 0;
+  + uint64_t membership_revision = 0;
+  + uint64_t crl_revision = 0;
+  + uint64_t policy_revision = 0;
+  + std::vector<SeedInfo> seeds;
+  + int64_t server_time = 0;
+  + Bytes encode_cbor() const;
+  + static Result<BootstrapSyncResponse> decode_cbor(BytesView data);
+}
+class "smo::join::JoinState\ncore/join/join_protocol.hpp:166" as cfb7bd8ede1f9a0b0 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/join/join_protocol.hpp#L166]] {
+  + NEW = 0
+  + TOKEN_RECEIVED = 1
+  + CSR_CREATED = 2
+  + JOIN_SENT = 3
+  + WAIT_RESPONSE = 4
+  + CERT_RECEIVED = 5
+  + CERT_VERIFY = 6
+  + BOOTSTRAP_SYNC = 7
+  + WAIT_SYNC = 8
+  + GOSSIP_SYNC = 9
+  + WAIT_GOSSIP = 10
+  + READY = 11
+  + DEGRADED = 12
+  + FAILED = -1
+}
+@enduml

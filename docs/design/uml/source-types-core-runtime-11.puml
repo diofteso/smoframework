@@ -1,0 +1,66 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/runtime / C++ type declarations 61-66
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::runtime::TracingMiddleware\ncore/runtime/middleware.hpp:50" as c5efb350db195d1e2 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/middleware.hpp#L50]] {
+  + int priority() const override
+  + std::string name() const override
+  + bool applies_to(const std::string&) const override
+  + Result<void> on_stage(MiddlewareStage stage, MiddlewareContext& ctx) override;
+  - static uint64_t now_ns();
+  - static std::string stage_to_string(MiddlewareStage s);
+}
+class "base: ExecutionMiddleware" as c5efb350db195d1e2b0 <<unresolved expression>> #F1F3F7
+c5efb350db195d1e2 --|> c5efb350db195d1e2b0
+class "smo::runtime::TimeoutMiddleware\ncore/runtime/middleware.hpp:64" as c750de97331b577b0 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/middleware.hpp#L64]] {
+  + int priority() const override
+  + std::string name() const override
+  + bool applies_to(const std::string&) const override
+  + Result<void> on_stage(MiddlewareStage stage, MiddlewareContext& ctx) override;
+}
+class "base: ExecutionMiddleware" as c750de97331b577b0b0 <<unresolved expression>> #F1F3F7
+c750de97331b577b0 --|> c750de97331b577b0b0
+class "smo::runtime::MetricsMiddleware\ncore/runtime/middleware.hpp:74" as c4275c4887dbe55d8 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/middleware.hpp#L74]] {
+  + int priority() const override
+  + std::string name() const override
+  + bool applies_to(const std::string&) const override
+  + Result<void> on_stage(MiddlewareStage stage, MiddlewareContext& ctx) override;
+}
+class "base: ExecutionMiddleware" as c4275c4887dbe55d8b0 <<unresolved expression>> #F1F3F7
+c4275c4887dbe55d8 --|> c4275c4887dbe55d8b0
+class "smo::runtime::AuditMiddleware\ncore/runtime/middleware.hpp:84" as cbb4c1a27c29ca98f <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/middleware.hpp#L84]] {
+  + int priority() const override
+  + std::string name() const override
+  + bool applies_to(const std::string&) const override
+  + Result<void> on_stage(MiddlewareStage stage, MiddlewareContext& ctx) override;
+}
+class "base: ExecutionMiddleware" as cbb4c1a27c29ca98fb0 <<unresolved expression>> #F1F3F7
+cbb4c1a27c29ca98f --|> cbb4c1a27c29ca98fb0
+class "smo::runtime::PacketContext\ncore/runtime/middleware_pipeline.hpp:16" as ccd6005b046aa2a2c <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/middleware_pipeline.hpp#L16]] {
+  + const Session* session = nullptr;
+  + std::string contract_id;
+  + std::string method;
+  + BytesView payload;
+  + std::string opcode_hex;
+  + bool denied = false;
+  + std::string deny_reason;
+  + bool audit = false;
+  + bool sandbox = false;
+  + bool ratelimit = false;
+}
+class "smo::runtime::Middleware\ncore/runtime/middleware_pipeline.hpp:34" as c7a258a18e2362b6c <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/middleware_pipeline.hpp#L34]] {
+  + virtual ~Middleware() = default;
+  + virtual Result<void> process(PacketContext& ctx) = 0;
+  + virtual std::string name() const = 0;
+}
+@enduml

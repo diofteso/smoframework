@@ -1,0 +1,27 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title contract/kernel / source paths 1-2
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "contract/kernel/kernel_contracts.cpp\nproject" as n745705da19353 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/contract/kernel/kernel_contracts.cpp]]
+component "contract/kernel/kernel_contracts.hpp\nproject" as nac7cd103e94d0 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/contract/kernel/kernel_contracts.hpp]]
+package "contract/registry / other files" as n58389cfd1db9f #F1F3F7
+package "core/crypto / other files" as n7bdbec3df43cd #F1F3F7
+package "core/contract / other files" as nad8a249d2827f #F1F3F7
+package "core/errors / other files" as n843876b1829a9 #F1F3F7
+n745705da19353 ..> n58389cfd1db9f : include
+n745705da19353 ..> n7bdbec3df43cd : include
+n745705da19353 ..> nac7cd103e94d0 : include
+nac7cd103e94d0 ..> n58389cfd1db9f : include
+nac7cd103e94d0 ..> n843876b1829a9 : include
+nac7cd103e94d0 ..> nad8a249d2827f : include
+@enduml

@@ -1,0 +1,63 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/contract / C++ type declarations 61-66
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::contract::native::ProcTopResponse::Snapshot\ncore/contract/native/transfer_contracts.hpp:189" as c98e093a7b710925d <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/transfer_contracts.hpp#L189]] {
+  + int64_t timestamp_ns;
+  + double cpu_total = 0;
+  + uint64_t mem_total = 0;
+  + uint64_t mem_used = 0;
+  + uint64_t swap_total = 0;
+  + uint64_t swap_used = 0;
+  + double load_1m = 0;
+  + double load_5m = 0;
+  + double load_15m = 0;
+  + std::vector<ProcPSResponse::Process> processes;
+}
+class "smo::contract::native::SystemdRequest\ncore/contract/native/transfer_contracts.hpp:205" as c64a4dfe7695e1933 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/transfer_contracts.hpp#L205]] {
+  + enum class Action : uint8_t
+  + std::string unit;
+  + bool user = false;
+  + int64_t timeout_ns = 30'000'000'000;
+}
+class "smo::contract::native::SystemdRequest::Action\ncore/contract/native/transfer_contracts.hpp:207" as cbedd7b4fae1de84a <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/transfer_contracts.hpp#L207]] {
+  + Start = 1
+  + Stop = 2
+  + Restart = 3
+  + Reload = 4
+  + Enable = 5
+  + Disable = 6
+  + Status = 7
+  + IsActive = 8
+  + IsEnabled = 9
+}
+class "smo::contract::native::SystemdResponse\ncore/contract/native/transfer_contracts.hpp:225" as cf31bcb3a34dd216f <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/transfer_contracts.hpp#L225]] {
+  + bool success = false;
+  + std::string status;
+  + std::string output;
+  + bool active = false;
+  + bool enabled = false;
+  + int64_t since_ns = 0;
+  + std::string main_pid;
+}
+class "smo::contract::native::ServiceRequest\ncore/contract/native/transfer_contracts.hpp:236" as c9356b4a5c8b00c7f <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/transfer_contracts.hpp#L236]] {
+  + enum class Action : uint8_t
+  + std::string service;
+}
+class "smo::contract::native::ServiceRequest::Action\ncore/contract/native/transfer_contracts.hpp:238" as cd1ddcaae96001aa0 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/transfer_contracts.hpp#L238]] {
+  + Start = 1
+  + Stop = 2
+  + Restart = 3
+  + Status = 4
+}
+@enduml

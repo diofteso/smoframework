@@ -8,6 +8,9 @@
 #include <filesystem>
 #include <chrono>
 #include <thread>
+#include <limits>
+#include <stdexcept>
+#include <sqlite3.h>
 
 using namespace smo;
 
@@ -111,17 +114,32 @@ static int failures = 0;
 struct TempDir
 {
     std::string path;
+    std::filesystem::path root;
     TempDir()
     {
-        auto tmp = std::filesystem::temp_directory_path();
-        path = (tmp / "smo_test_eventstore_XXXXXX").string();
-        char buf[256];
-        std::strncpy(buf, path.c_str(), sizeof(buf) - 1);
-        buf[sizeof(buf) - 1] = '\0';
-        ::mkdtemp(buf);
-        path = buf;
+        root = std::filesystem::absolute(std::filesystem::temp_directory_path()).lexically_normal();
+        const auto nonce = std::chrono::steady_clock::now().time_since_epoch().count();
+        for (int attempt = 0; attempt < 100; ++attempt)
+        {
+            const auto candidate =
+                root / ("smo_test_eventstore_" + std::to_string(nonce) + "_" + std::to_string(attempt));
+            std::error_code error;
+            if (std::filesystem::create_directory(candidate, error))
+            {
+                path = candidate.string();
+                return;
+            }
+            if (error)
+                throw std::runtime_error("cannot create EventStore test directory: " + error.message());
+        }
+        throw std::runtime_error("cannot allocate a unique EventStore test directory");
     }
-    ~TempDir() { std::filesystem::remove_all(path); }
+    ~TempDir()
+    {
+        const auto owned = std::filesystem::path(path).lexically_normal();
+        if (owned.parent_path() == root && owned.filename().string().rfind("smo_test_eventstore_", 0) == 0)
+            std::filesystem::remove_all(owned);
+    }
     std::string file(const char* name) const { return path + "/" + name; }
 };
 
@@ -564,6 +582,203 @@ static bool test_iterator_execution()
 }
 
 // ==========================================================================
+// Binary payload regression tests: real SQLite, including pre-existing TEXT rows.
+// ==========================================================================
+
+static bool payload_records_match(const std::vector<EventRecord>& records, const std::vector<std::string>& payloads)
+{
+    ASSERT_EQ(records.size(), payloads.size());
+    for (size_t i = 0; i < records.size(); ++i)
+    {
+        ASSERT_EQ(records[i].payload, payloads[i]);
+        // Exercise the existing export/import representation without changing it.
+        auto exported = EventStore::serialize_event(records[i]);
+        auto imported = EventStore::deserialize_event(exported);
+        ASSERT(imported);
+        ASSERT_EQ(imported.value().payload, payloads[i]);
+    }
+    return true;
+}
+
+static bool payload_queries_match(EventStore& store, const std::string& prefix,
+                                  const std::vector<std::string>& payloads)
+{
+    for (size_t i = 0; i < payloads.size(); ++i)
+    {
+        auto execution = store.query_by_execution(prefix + "-exec-" + std::to_string(i));
+        ASSERT(execution);
+        ASSERT_EQ(execution.value().size(), 1u);
+        ASSERT_EQ(execution.value().front().payload, payloads[i]);
+    }
+    auto trace = store.query_by_trace(prefix + "-trace");
+    ASSERT(trace);
+    ASSERT(payload_records_match(trace.value(), payloads));
+    auto contract = store.query_by_contract(prefix + "-contract");
+    ASSERT(contract);
+    ASSERT(payload_records_match(contract.value(), payloads));
+    auto node = store.query_by_node("node1");
+    ASSERT(node);
+    ASSERT(payload_records_match(node.value(), payloads));
+    auto range = store.query_range(0, std::numeric_limits<int64_t>::max());
+    ASSERT(range);
+    ASSERT(payload_records_match(range.value(), payloads));
+    auto latest = store.query_latest(payloads.size());
+    ASSERT(latest);
+    ASSERT(payload_records_match(latest.value(), payloads));
+    return true;
+}
+
+static bool payload_iterators_match(EventStore& store, const std::string& prefix,
+                                    const std::vector<std::string>& payloads)
+{
+    {
+        auto iterator = store.iterate_all();
+        ASSERT(iterator != nullptr);
+        EventRecord record;
+        size_t count = 0;
+        while (iterator->next(record))
+        {
+            ASSERT(count < payloads.size());
+            ASSERT_EQ(record.payload, payloads[count]);
+            ++count;
+        }
+        ASSERT_EQ(count, payloads.size());
+    }
+    for (size_t i = 0; i < payloads.size(); ++i)
+    {
+        auto iterator = store.iterate_execution(prefix + "-exec-" + std::to_string(i));
+        ASSERT(iterator != nullptr);
+        EventRecord record;
+        ASSERT(iterator->next(record));
+        ASSERT_EQ(record.payload, payloads[i]);
+        ASSERT(!iterator->next(record));
+    }
+    return true;
+}
+
+static const std::vector<std::string>& binary_payloads()
+{
+    static const std::vector<std::string> payloads = {
+        std::string("\x43"
+                    "A\0B",
+                    4),                     // Valid CBOR bstr containing NUL.
+        std::string("\x43\xff\x00\x80", 4), // Valid CBOR bstr with non-UTF8 bytes.
+        std::string("\0", 1),
+        "ordinary text",
+        "",
+    };
+    return payloads;
+}
+
+static bool append_payloads(EventStore& store, const std::string& prefix, const std::vector<std::string>& payloads)
+{
+    for (size_t i = 0; i < payloads.size(); ++i)
+    {
+        auto event = make_event(0, prefix + "-exec-" + std::to_string(i), prefix + "-trace", prefix + "-contract");
+        event.payload = payloads[i];
+        ASSERT(store.append(event));
+    }
+    return true;
+}
+
+static bool test_binary_payload_queries_and_reopen()
+{
+    TempDir dir;
+    EventStore::Config config;
+    config.db_path = dir.file("binary.db");
+    EventStore store(config);
+    ASSERT(store.open());
+    ASSERT(append_payloads(store, "binary", binary_payloads()));
+    ASSERT(payload_queries_match(store, "binary", binary_payloads()));
+    store.close();
+    ASSERT(store.open());
+    ASSERT(payload_queries_match(store, "binary", binary_payloads()));
+    return true;
+}
+
+static bool test_binary_payload_iterators_and_reopen()
+{
+    TempDir dir;
+    EventStore::Config config;
+    config.db_path = dir.file("binary-iterators.db");
+    EventStore store(config);
+    ASSERT(store.open());
+    ASSERT(append_payloads(store, "binary", binary_payloads()));
+    ASSERT(payload_iterators_match(store, "binary", binary_payloads()));
+    store.close();
+    ASSERT(store.open());
+    ASSERT(payload_iterators_match(store, "binary", binary_payloads()));
+    return true;
+}
+
+static bool test_legacy_text_and_mixed_blob_payloads()
+{
+    TempDir dir;
+    EventStore::Config config;
+    config.db_path = dir.file("legacy-text.db");
+    {
+        EventStore create(config);
+        ASSERT(create.open());
+    }
+    std::vector<std::string> payloads = {"legacy text", std::string("legacy\0text", 11), ""};
+    {
+        sqlite3* raw = nullptr;
+        ASSERT_EQ(sqlite3_open(config.db_path.c_str(), &raw), SQLITE_OK);
+        std::unique_ptr<sqlite3, decltype(&sqlite3_close)> database(raw, sqlite3_close);
+        sqlite3_stmt* statement = nullptr;
+        ASSERT_EQ(sqlite3_prepare_v2(
+                      raw,
+                      "INSERT INTO events (sequence, type, timestamp_ns, contract_id, execution_id, trace_id,"
+                      " node_id, actor_id, payload, prev_hash, event_hash, signature)"
+                      " VALUES (?1, 1, 1, 'legacy-contract', ?2, 'legacy-trace', 'node1', 'actor1', ?3, '', '', '');",
+                      -1, &statement, nullptr),
+                  SQLITE_OK);
+        std::unique_ptr<sqlite3_stmt, decltype(&sqlite3_finalize)> prepared(statement, sqlite3_finalize);
+        for (size_t i = 0; i < payloads.size(); ++i)
+        {
+            ASSERT_EQ(sqlite3_reset(statement), SQLITE_OK);
+            ASSERT_EQ(sqlite3_bind_int64(statement, 1, static_cast<sqlite3_int64>(i + 1)), SQLITE_OK);
+            const auto execution = "legacy-exec-" + std::to_string(i);
+            ASSERT_EQ(sqlite3_bind_text(statement, 2, execution.c_str(), -1, SQLITE_TRANSIENT), SQLITE_OK);
+            ASSERT_EQ(sqlite3_bind_text(statement, 3, payloads[i].data(), static_cast<int>(payloads[i].size()),
+                                        SQLITE_TRANSIENT),
+                      SQLITE_OK);
+            ASSERT_EQ(sqlite3_step(statement), SQLITE_DONE);
+        }
+    }
+    EventStore store(config);
+    ASSERT(store.open());
+    ASSERT(payload_queries_match(store, "legacy", payloads));
+    ASSERT(payload_iterators_match(store, "legacy", payloads));
+    auto event = make_event(0, "legacy-exec-3", "legacy-trace", "legacy-contract");
+    event.payload = binary_payloads().front();
+    ASSERT(store.append(event));
+    payloads.push_back(event.payload);
+    store.close();
+    ASSERT(store.open());
+    ASSERT(payload_queries_match(store, "legacy", payloads));
+    ASSERT(payload_iterators_match(store, "legacy", payloads));
+    store.close();
+    {
+        sqlite3* raw = nullptr;
+        ASSERT_EQ(sqlite3_open(config.db_path.c_str(), &raw), SQLITE_OK);
+        std::unique_ptr<sqlite3, decltype(&sqlite3_close)> database(raw, sqlite3_close);
+        sqlite3_stmt* statement = nullptr;
+        ASSERT_EQ(sqlite3_prepare_v2(raw, "SELECT typeof(payload) FROM events ORDER BY sequence ASC;", -1, &statement,
+                                     nullptr),
+                  SQLITE_OK);
+        std::unique_ptr<sqlite3_stmt, decltype(&sqlite3_finalize)> prepared(statement, sqlite3_finalize);
+        for (size_t i = 0; i < payloads.size(); ++i)
+        {
+            ASSERT_EQ(sqlite3_step(statement), SQLITE_ROW);
+            ASSERT_STREQ(reinterpret_cast<const char*>(sqlite3_column_text(statement, 0)), i < 3 ? "text" : "blob");
+        }
+        ASSERT_EQ(sqlite3_step(statement), SQLITE_DONE);
+    }
+    return true;
+}
+
+// ==========================================================================
 // Main
 // ==========================================================================
 
@@ -591,6 +806,9 @@ int main(int, char*[])
     TEST("DbSizeBytes") END_TEST(test_db_size_bytes());
     TEST("IteratorAll") END_TEST(test_iterator_all());
     TEST("IteratorExecution") END_TEST(test_iterator_execution());
+    TEST("BinaryPayloadQueriesAndReopen") END_TEST(test_binary_payload_queries_and_reopen());
+    TEST("BinaryPayloadIteratorsAndReopen") END_TEST(test_binary_payload_iterators_and_reopen());
+    TEST("LegacyTextAndMixedBlobPayloads") END_TEST(test_legacy_text_and_mixed_blob_payloads());
 
     printf("\n");
     if (failures == 0)

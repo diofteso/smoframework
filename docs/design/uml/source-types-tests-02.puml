@@ -1,0 +1,59 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title tests / C++ type declarations 7-12
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "(anonymous@16)::ListenerState\ntests/unit/core/network/test_listener_bindings.cpp:18" as cc6e7a12aba80f1ac <<struct / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/network/test_listener_bindings.cpp#L18]] {
+  + int closes = 0;
+  + int destructions = 0;
+  + int close_error = 0;
+  + bool throw_on_close = false;
+}
+class "(anonymous@16)::FakeListener\ntests/unit/core/network/test_listener_bindings.cpp:26" as cce3d2ff9c5f8f679 <<class / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/network/test_listener_bindings.cpp#L26]] {
+  + FakeListener(std::shared_ptr<ListenerState> state, Endpoint endpoint) : state_(std::move(state)), endpoint_(std::move(endpoint))
+  + ~FakeListener() override
+  + Result<SessionPtr> accept() override
+  + Result<void> close() override
+  + Endpoint local_endpoint() const override
+  - std::shared_ptr<ListenerState> state_;
+  - Endpoint endpoint_;
+}
+class "base: TransportListener" as cce3d2ff9c5f8f679b0 <<unresolved expression>> #F1F3F7
+cce3d2ff9c5f8f679 --|> cce3d2ff9c5f8f679b0
+class "(anonymous@16)::FakeTransport\ntests/unit/core/network/test_listener_bindings.cpp:57" as ceab0b8633bae7109 <<class / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/network/test_listener_bindings.cpp#L57]] {
+  + std::shared_ptr<ListenerState> state = std::make_shared<ListenerState>();
+  + int listens = 0;
+  + int listen_error = 0;
+  + bool empty_listener = false;
+  + std::string_view name() const override
+  + Result<ListenerPtr> listen(const Endpoint& endpoint) override
+  + Result<SessionPtr> connect(const Endpoint&) override
+}
+class "base: Transport" as ceab0b8633bae7109b0 <<unresolved expression>> #F1F3F7
+ceab0b8633bae7109 --|> ceab0b8633bae7109b0
+class "Test\ntests/unit/core/network/test_listener_bindings.cpp:259" as c1b6fe3502c92e099 <<struct / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/network/test_listener_bindings.cpp#L259]] {
+  + const char* name;
+  + bool (*run)();
+}
+class "TempDir\ntests/unit/core/runtime/test_event_store.cpp:111" as c6c044c5a1688f3c4 <<struct / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/runtime/test_event_store.cpp#L111]] {
+  + std::string path;
+  + TempDir()
+  + ~TempDir()
+  + std::string file(const char* name) const
+}
+class "TempDir\ntests/unit/core/runtime/test_history.cpp:91" as c545c732d450234d3 <<struct / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/runtime/test_history.cpp#L91]] {
+  + std::string path;
+  + TempDir()
+  + ~TempDir()
+  + std::string file(const char* name) const
+}
+@enduml

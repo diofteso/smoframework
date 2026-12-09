@@ -1,0 +1,56 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title tests / source paths 1-18
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "tests/unit/core/authority/test_authority_key_handling.cpp\ntests" as nf329acd23f43d [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/authority/test_authority_key_handling.cpp]]
+component "tests/unit/core/certificate/test_certificate.cpp\ntests" as n50732b0ebeb26 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/certificate/test_certificate.cpp]]
+component "tests/unit/core/contract/test_contract.cpp\ntests" as nd947ae35aff4f [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/contract/test_contract.cpp]]
+component "tests/unit/core/crypto/test_crypto.cpp\ntests" as n26e938fa410bb [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/crypto/test_crypto.cpp]]
+component "tests/unit/core/crypto/test_shamir.cpp\ntests" as n51acde8e24c59 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/crypto/test_shamir.cpp]]
+component "tests/unit/core/discovery/test_discovery.cpp\ntests" as n2853589f766ac [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/discovery/test_discovery.cpp]]
+component "tests/unit/core/errors/test_error.cpp\ntests" as nf3cb98759d6e4 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/errors/test_error.cpp]]
+component "tests/unit/core/federation/test_cross_mesh_e2e.cpp\ntests" as n11734bbdf8a73 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/federation/test_cross_mesh_e2e.cpp]]
+component "tests/unit/core/federation/test_cross_mesh_router.cpp\ntests" as n8907b41aaadf5 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/federation/test_cross_mesh_router.cpp]]
+component "tests/unit/core/federation/test_federation_handshake.cpp\ntests" as na7c042596f8d6 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/federation/test_federation_handshake.cpp]]
+component "tests/unit/core/federation/test_gateway.cpp\ntests" as na8b453cbe9ccb [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/federation/test_gateway.cpp]]
+component "tests/unit/core/federation/test_policy_federation.cpp\ntests" as n786d1b637701f [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/federation/test_policy_federation.cpp]]
+component "tests/unit/core/fsm/test_fsm.cpp\ntests" as n5bb91add95365 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/fsm/test_fsm.cpp]]
+component "tests/unit/core/genesis/test_recovery_package.cpp\ntests" as n8251ee2f87074 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/genesis/test_recovery_package.cpp]]
+component "tests/unit/core/governance/test_governance.cpp\ntests" as n7855aeb8e4686 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/governance/test_governance.cpp]]
+component "tests/unit/core/identity/test_identity.cpp\ntests" as n25c3c6b8758ac [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/identity/test_identity.cpp]]
+component "tests/unit/core/mesh/test_mesh_fsm.cpp\ntests" as n733d1514b1e7c [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/mesh/test_mesh_fsm.cpp]]
+component "tests/unit/core/network/test_listener_bindings.cpp\ntests" as n2930fa7a23053 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/network/test_listener_bindings.cpp]]
+package "core/crypto / other files" as n7bdbec3df43cd #F1F3F7
+package "core/certificate / other files" as n566fb779d3c5f #F1F3F7
+package "core/authority / other files" as n9eb7ab59a592c #F1F3F7
+package "core/genesis / other files" as n4ed79a634258e #F1F3F7
+package "core / other files" as n829a60803dc88 #F1F3F7
+package "providers/blake3_provider / other files" as nda678e75b16c4 #F1F3F7
+package "providers/suite1_classical / other files" as n3f3cf3fb78eb8 #F1F3F7
+package "core/network / other files" as n3b842c0fb8b57 #F1F3F7
+n26e938fa410bb ..> n7bdbec3df43cd : include
+n26e938fa410bb ..> n829a60803dc88 : include
+n2930fa7a23053 ..> n3b842c0fb8b57 : include
+n51acde8e24c59 ..> n4ed79a634258e : include
+n51acde8e24c59 ..> n7bdbec3df43cd : include
+n7855aeb8e4686 ..> n3f3cf3fb78eb8 : include
+n8251ee2f87074 ..> n4ed79a634258e : include
+n8251ee2f87074 ..> n7bdbec3df43cd : include
+n8251ee2f87074 ..> n829a60803dc88 : include
+nd947ae35aff4f ..> nda678e75b16c4 : include
+nf329acd23f43d ..> n4ed79a634258e : include
+nf329acd23f43d ..> n566fb779d3c5f : include
+nf329acd23f43d ..> n7bdbec3df43cd : include
+nf329acd23f43d ..> n829a60803dc88 : include
+nf329acd23f43d ..> n9eb7ab59a592c : include
+@enduml

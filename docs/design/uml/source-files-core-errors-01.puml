@@ -1,0 +1,20 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/errors / source paths 1-3
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "core/errors/error.cpp\nproject" as nc81b6884f5a7b [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/errors/error.cpp]]
+component "core/errors/error.hpp\nproject" as n1be89d2f5d9a8 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/errors/error.hpp]]
+component "core/errors/errors.h\nproject" as nc81fd513dad16 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/errors/errors.h]]
+nc81b6884f5a7b ..> n1be89d2f5d9a8 : include
+nc81b6884f5a7b ..> nc81fd513dad16 : include
+@enduml

@@ -1,0 +1,18 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title third_party/monocypher / source paths 1-2
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "third_party/monocypher/monocypher.c\nthird-party-boundary" as n38778f68e805c [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/third_party/monocypher/monocypher.c]]
+component "third_party/monocypher/monocypher.h\nthird-party-boundary" as n7dbe8e0ccdbe0 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/third_party/monocypher/monocypher.h]]
+n38778f68e805c ..> n7dbe8e0ccdbe0 : include
+@enduml

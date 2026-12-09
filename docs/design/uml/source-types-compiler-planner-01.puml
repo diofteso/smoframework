@@ -1,0 +1,24 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title compiler/planner / C++ type declarations 1-2
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::ExecutionPlan\ncompiler/planner/planner.hpp:10" as c5d1600e05328ea06 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/compiler/planner/planner.hpp#L10]] {
+  + std::string contract_id;
+  + std::vector<std::string> target_nodes;
+  + std::vector<std::string> shard_keys;
+  + SmirModule smir;
+}
+class "smo::Planner\ncompiler/planner/planner.hpp:18" as ca282f00d4a8b980f <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/compiler/planner/planner.hpp#L18]] {
+  + Result<ExecutionPlan> plan(const SmirModule& module, const std::string& contract_id);
+}
+@enduml

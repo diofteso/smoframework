@@ -1,0 +1,109 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/federation / C++ type declarations 19-24
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::federation::GatewayNode\ncore/federation/gateway.hpp:109" as c1abca7a749defc64 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/federation/gateway.hpp#L109]] {
+  + struct Config
+  + struct Dependencies
+  + GatewayNode(const Config& config, const Dependencies& deps);
+  + ~GatewayNode();
+  + smo::Result<void> initialize();
+  + void shutdown();
+  + smo::Result<void> connect_to_mesh(const std::string& remote_mesh_id, const std::vector<smo::Endpoint>& gateway_endpoints);
+  + smo::Result<void> disconnect_mesh(const std::string& remote_mesh_id);
+  + smo::Result<smo::Session*> get_mesh_session(const std::string& remote_mesh_id);
+  + smo::Result<void> sync_policy(const std::string& remote_mesh_id);
+  + smo::Result<void> sync_trust_anchors(const std::string& remote_mesh_id);
+  + void tick(int64_t now_ns);
+  + const CrossMeshRoutingTable& routing_table() const
+  + CrossMeshRoutingTable& routing_table()
+  - Config config_;
+  - Dependencies deps_;
+  - CrossMeshRoutingTable routing_table_;
+  - PolicyFederation policy_federation_;
+  - std::unordered_map<std::string, smo::SessionId> mesh_sessions_;
+  - int64_t last_tick_ = 0;
+  - smo::Result<void> perform_federation_handshake(const std::string& remote_mesh_id, const smo::Endpoint& gateway_endpoint);
+  - smo::Result<void> verify_remote_mesh_identity(const std::string& remote_mesh_id, const smo::Certificate& cert);
+  - smo::Result<void> exchange_trust_anchors(const std::string& remote_mesh_id);
+}
+class "smo::federation::GatewayNode::Config\ncore/federation/gateway.hpp:112" as ca11fde51236f06bf <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/federation/gateway.hpp#L112]] {
+  + std::string local_mesh_id;
+  + std::string gateway_node_id;
+  + std::string data_dir;
+  + int64_t federation_handshake_timeout_ns = 30'000'000'000LL;
+  + int64_t session_ttl_ns = 3600'000'000'000LL;
+}
+class "smo::federation::GatewayNode::Dependencies\ncore/federation/gateway.hpp:121" as cbb286e66d0d511fc <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/federation/gateway.hpp#L121]] {
+  + const smo::CryptoProvider* crypto = nullptr;
+  + smo::RngRef* rng = nullptr;
+  + smo::SessionManager* session_mgr = nullptr;
+  + smo::DiscoveryEngine* discovery = nullptr;
+  + smo::MeshManager* mesh_manager = nullptr;
+  + smo::authority::MeshAuthority* authority = nullptr;
+  + smo::acl::PolicyEngine* policy_engine = nullptr;
+  + smo::TrustManager* trust_mgr = nullptr;
+}
+class "smo::federation::PolicyDelta\ncore/federation/policy_federation.hpp:18" as c4071ad8ce6f51d2a <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/federation/policy_federation.hpp#L18]] {
+  + std::string mesh_id;
+  + uint64_t version = 0;
+  + std::vector<acl::PolicySet> added_policies;
+  + std::vector<std::string> removed_policies;
+  + std::vector<acl::PolicySet> updated_policies;
+  + int64_t timestamp = 0;
+  + smo::Bytes serialize() const;
+  + static smo::Result<PolicyDelta> deserialize(smo::BytesView data);
+}
+class "smo::federation::TrustAnchorDelta\ncore/federation/policy_federation.hpp:31" as cb1013430458b4b93 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/federation/policy_federation.hpp#L31]] {
+  + std::string mesh_id;
+  + uint64_t version = 0;
+  + std::vector<smo::Certificate> added_anchors;
+  + std::vector<std::string> removed_anchor_fingerprints;
+  + int64_t timestamp = 0;
+  + smo::Bytes serialize() const;
+  + static smo::Result<TrustAnchorDelta> deserialize(smo::BytesView data);
+}
+class "smo::federation::PolicyFederation\ncore/federation/policy_federation.hpp:43" as c2e35b1a580e3ded3 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/federation/policy_federation.hpp#L43]] {
+  + struct Config
+  + using SendDeltaFn = std::function<smo::Result<void>(const std::string& remote_mesh_id, smo::BytesView delta)>;
+  + using OnPolicyChangeFn = std::function<void(const std::string& mesh_id, const acl::PolicySet& policy, bool added)>;
+  + using OnTrustAnchorChangeFn = std::function<void(const std::string& mesh_id, const smo::Certificate& anchor, bool added)>;
+  + PolicyFederation(const Config& config, acl::PolicyEngine& local_policy_engine);
+  + ~PolicyFederation() = default;
+  + smo::Result<void> initialize();
+  + void shutdown();
+  + smo::Result<void> register_remote_mesh(const std::string& mesh_id, SendDeltaFn send_fn);
+  + smo::Result<void> unregister_remote_mesh(const std::string& mesh_id);
+  + smo::Result<void> sync_policy_to_mesh(const std::string& remote_mesh_id);
+  + smo::Result<void> sync_trust_anchors_to_mesh(const std::string& remote_mesh_id);
+  + smo::Result<void> handle_policy_delta(const std::string& from_mesh_id, smo::BytesView delta_data);
+  + smo::Result<void> handle_trust_anchor_delta(const std::string& from_mesh_id, smo::BytesView delta_data);
+  + void set_on_policy_change(OnPolicyChangeFn fn)
+  + void set_on_trust_anchor_change(OnTrustAnchorChangeFn fn)
+  + void tick(int64_t now_ns);
+  + uint64_t local_policy_version() const;
+  + uint64_t local_trust_anchor_version() const;
+  - struct RemoteMeshState
+  - Config config_;
+  - acl::PolicyEngine& local_policy_engine_;
+  - std::unordered_map<std::string, RemoteMeshState> remote_meshes_;
+  - int64_t last_tick_ = 0;
+  - OnPolicyChangeFn on_policy_change_;
+  - OnTrustAnchorChangeFn on_trust_anchor_change_;
+  - smo::Result<void> send_policy_delta(const std::string& remote_mesh_id, const PolicyDelta& delta);
+  - smo::Result<void> send_trust_anchor_delta(const std::string& remote_mesh_id, const TrustAnchorDelta& delta);
+  - smo::Result<void> apply_policy_delta(const PolicyDelta& delta);
+  - smo::Result<void> apply_trust_anchor_delta(const TrustAnchorDelta& delta);
+  - std::vector<smo::Certificate> load_local_trust_anchors();
+}
+@enduml

@@ -1,0 +1,85 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/runtime / C++ type declarations 49-54
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::ContractHistoryEntry\ncore/runtime/history.hpp:18" as cb9311eaddb3b1b68 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/history.hpp#L18]] {
+  + std::string contract_id;
+  + std::string name;
+  + std::string version;
+  + std::string publisher;
+  + std::string abi_hash;
+  + std::string semantic_hash;
+  + int64_t published_at;
+  + std::string publisher_id;
+}
+class "smo::ExecutionHistoryEntry\ncore/runtime/history.hpp:30" as c61182162a825673b <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/history.hpp#L30]] {
+  + std::string execution_id;
+  + std::string contract_id;
+  + std::string trace_id;
+  + std::string requester_id;
+  + std::string responder_id;
+  + std::vector<std::string> witness_ids;
+  + std::vector<std::string> selected_nodes;
+  + int64_t created_ns;
+  + int64_t started_ns;
+  + int64_t completed_ns;
+  + int64_t timeout_ns;
+  + int32_t retry_count;
+  + int32_t max_retries;
+  + std::string status;
+  + std::string result_hash;
+  + std::string error_message;
+}
+class "smo::ExecutionEventEntry\ncore/runtime/history.hpp:50" as c4f6a53d50c199b89 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/history.hpp#L50]] {
+  + uint64_t sequence;
+  + std::string event_type;
+  + int64_t timestamp_ns;
+  + std::string execution_id;
+  + std::string trace_id;
+  + std::string contract_id;
+  + std::string actor_id;
+  + std::string node_id;
+  + std::string payload;
+  + std::string prev_hash;
+  + std::string event_hash;
+}
+class "smo::NodeHistoryEntry\ncore/runtime/history.hpp:65" as c17e0ff63eb9a766b <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/history.hpp#L65]] {
+  + std::string node_id;
+  + std::string display_name;
+  + std::string mesh_name;
+  + std::string role;
+  + std::vector<std::string> tags;
+  + std::string platform;
+  + std::string arch;
+  + std::string version;
+  + int64_t last_seen;
+  + int ping_misses;
+  + double rtt_ms;
+}
+class "smo::PolicyHistoryEntry\ncore/runtime/history.hpp:80" as ca6b6196328d5c1a2 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/history.hpp#L80]] {
+  + uint64_t sequence;
+  + std::string policy_name;
+  + std::string actor_id;
+  + std::string target_id;
+  + std::string details;
+  + int64_t timestamp_ns;
+}
+class "smo::MeshHistoryEntry\ncore/runtime/history.hpp:90" as c9076b06ea2ddb74c <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/history.hpp#L90]] {
+  + std::string mesh_id;
+  + std::string mesh_name;
+  + int64_t epoch;
+  + std::string authority;
+  + std::string action;
+  + int64_t timestamp_ns;
+}
+@enduml

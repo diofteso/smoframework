@@ -1,0 +1,18 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title examples / source paths 1-1
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "examples/runtime_embedding.cpp\nproject" as neee65aab83734 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/examples/runtime_embedding.cpp]]
+package "core/runtime / other files" as n21736609ff6de #F1F3F7
+neee65aab83734 ..> n21736609ff6de : include
+@enduml

@@ -1,0 +1,115 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/runtime / C++ type declarations 13-18
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::runtime::ContractRegistryService::Dependencies\ncore/runtime/contract_registry_service.hpp:51" as cee4a719c0e124f93 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/contract_registry_service.hpp#L51]] {
+  + MeshManager& mesh_manager;
+  + authority::MeshAuthority& authority;
+  + GovernanceEngine& governance_engine;
+  + recovery::CRL& crl;
+  + SessionManager& session_mgr;
+  + TrustManager& trust_mgr;
+  + recovery::RecoveryEngine& recovery_engine;
+  + Dispatcher& runtime_dispatcher;
+  + RuntimeBridge& runtime_bridge;
+  + MiddlewarePipeline& middleware_pipeline;
+  + network::PacketDispatcher& packet_dispatcher;
+  + NodeLifecycleFSM& node_fsm;
+  + ProtocolService& protocol_service;
+  + EventBus& event_bus;
+  + MembershipTable& membership;
+  + const CryptoProvider* crypto = nullptr;
+  + Identity& identity;
+  + EventStore* event_store = nullptr;
+  + Scheduler* scheduler = nullptr;
+  + AuditService* audit_service = nullptr;
+  + std::string local_node_id;
+}
+class "smo::runtime::BootstrapContract\ncore/runtime/contracts/bootstrap_contract.hpp:27" as c5d881674d357db89 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/contracts/bootstrap_contract.hpp#L27]] {
+  + BootstrapContract(smo::MeshManager& mesh_mgr, smo::authority::MeshAuthority& authority, smo::GovernanceEngine* governance, smo::recovery::CRL* crl);
+  + ContractCapabilities required_capabilities() const override
+  + Result<ContractResult> execute(const ContractInput& input, const RuntimeContext& ctx) override;
+  + static ContractMetadata default_metadata();
+  - smo::MeshManager& mesh_mgr_;
+  - smo::authority::MeshAuthority& authority_;
+  - smo::GovernanceEngine* governance_;
+  - smo::recovery::CRL* crl_;
+  - Result<ContractResult> handle_snapshot(const ContractInput& input, const RuntimeContext& ctx);
+  - Result<ContractResult> handle_request(const ContractInput& input, const RuntimeContext& ctx);
+  - Result<ContractResult> handle_info(const ContractInput& input, const RuntimeContext& ctx);
+  - Result<ContractResult> handle_bootstrap_sync(const ContractInput& input, const RuntimeContext& ctx);
+}
+class "base: NativeContract" as c5d881674d357db89b0 <<unresolved expression>> #F1F3F7
+c5d881674d357db89 --|> c5d881674d357db89b0
+class "smo::runtime::DeploymentContract\ncore/runtime/contracts/deployment_contract.hpp:26" as c1c4ed77e696f96cc <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/contracts/deployment_contract.hpp#L26]] {
+  + explicit DeploymentContract(std::string data_dir);
+  + Result<ContractResult> execute(const ContractInput& input, const RuntimeContext& ctx) override;
+  + ContractCapabilities required_capabilities() const override;
+  + static ContractMetadata default_metadata();
+  - struct DeployedContract
+  - Result<ContractResult> handle_deploy(const ContractInput& input);
+  - Result<ContractResult> handle_undeploy(const ContractInput& input);
+  - Result<ContractResult> handle_status(const ContractInput& input);
+  - Result<ContractResult> handle_list(const ContractInput& input);
+  - Result<ContractResult> handle_trace(const ContractInput& input);
+  - void load_state();
+  - void persist_state();
+  - static std::string json_escape(const std::string& s);
+  - static std::string describe_state(ContractLifecycleState s);
+  - std::string data_dir_;
+  - std::unordered_map<std::string, DeployedContract> deployed_;
+  - std::vector<std::string> order_;
+}
+class "base: NativeContract" as c1c4ed77e696f96ccb0 <<unresolved expression>> #F1F3F7
+c1c4ed77e696f96cc --|> c1c4ed77e696f96ccb0
+class "smo::runtime::DeploymentContract::DeployedContract\ncore/runtime/contracts/deployment_contract.hpp:38" as c79c36f7a3d5310b2 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/contracts/deployment_contract.hpp#L38]] {
+  + std::string contract_id;
+  + std::string name;
+  + std::string version;
+  + std::string publisher;
+  + std::string description;
+  + std::string entry_point;
+  + ContractLifecycleState state = ContractLifecycleState::Registered;
+  + int64_t registered_at_ns = 0;
+  + int64_t last_execution_at_ns = 0;
+  + std::vector<std::pair<int64_t, std::string>> events;
+}
+class "smo::runtime::EchoContract\ncore/runtime/contracts/echo_contract.hpp:14" as c6121ecd4f040e661 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/contracts/echo_contract.hpp#L14]] {
+  + EchoContract() : NativeContract(ContractMetadata
+  + Result<ContractResult> execute(const ContractInput& input, const RuntimeContext& ctx) override
+}
+class "base: NativeContract" as c6121ecd4f040e661b0 <<unresolved expression>> #F1F3F7
+c6121ecd4f040e661 --|> c6121ecd4f040e661b0
+class "smo::runtime::FileContract\ncore/runtime/contracts/file_contract.hpp:12" as cf7a7423939b30c9f <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/contracts/file_contract.hpp#L12]] {
+  + FileContract();
+  + Result<ContractResult> execute(const ContractInput& input, const RuntimeContext& ctx) override;
+  + ContractCapabilities required_capabilities() const override;
+  - static ContractMetadata default_metadata();
+  - Result<ContractResult> handle_list(const ContractInput& input, const RuntimeContext& ctx);
+  - Result<ContractResult> handle_mkdir(const ContractInput& input, const RuntimeContext& ctx);
+  - Result<ContractResult> handle_remove(const ContractInput& input, const RuntimeContext& ctx);
+  - Result<ContractResult> handle_copy(const ContractInput& input, const RuntimeContext& ctx);
+  - Result<ContractResult> handle_move(const ContractInput& input, const RuntimeContext& ctx);
+  - Result<ContractResult> handle_stat(const ContractInput& input, const RuntimeContext& ctx);
+  - Result<ContractResult> handle_read(const ContractInput& input, const RuntimeContext& ctx);
+  - Result<ContractResult> handle_write(const ContractInput& input, const RuntimeContext& ctx);
+  - Result<ContractResult> handle_chmod(const ContractInput& input, const RuntimeContext& ctx);
+  - Result<ContractResult> handle_chown(const ContractInput& input, const RuntimeContext& ctx);
+  - Result<ContractResult> handle_symlink(const ContractInput& input, const RuntimeContext& ctx);
+  - Result<ContractResult> handle_readlink(const ContractInput& input, const RuntimeContext& ctx);
+  - Result<ContractResult> handle_realpath(const ContractInput& input, const RuntimeContext& ctx);
+  - Result<ContractResult> handle_info(const ContractInput& input, const RuntimeContext& ctx);
+}
+class "base: NativeContract" as cf7a7423939b30c9fb0 <<unresolved expression>> #F1F3F7
+cf7a7423939b30c9f --|> cf7a7423939b30c9fb0
+@enduml

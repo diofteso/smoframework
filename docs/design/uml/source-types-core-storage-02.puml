@@ -1,0 +1,97 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/storage / C++ type declarations 7-12
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::AuditStore::Config\ncore/storage/audit_store.hpp:78" as cd0f5bff2b4a1f9c5 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/storage/audit_store.hpp#L78]] {
+  + std::string db_path;
+  + size_t max_records = 10000000;
+  + bool enable_wal = true;
+}
+class "smo::DatabaseHandle\ncore/storage/database.hpp:20" as c8661eb33ce46ab7e <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/storage/database.hpp#L20]] {
+  + DatabaseHandle() = default;
+  + ~DatabaseHandle()
+  + DatabaseHandle(DatabaseHandle&& other) noexcept : db_(other.db_), path_(std::move(other.path_))
+  + DatabaseHandle& operator=(DatabaseHandle&& other) noexcept
+  + DatabaseHandle(const DatabaseHandle&) = delete;
+  + DatabaseHandle& operator=(const DatabaseHandle&) = delete;
+  + Result<void> open(const std::string& path);
+  + void close();
+  + Result<void> exec(const char* sql);
+  + Result<void> exec(const std::string& sql)
+  + Result<Statement> prepare(const char* sql) const;
+  + void rollback()
+  + sqlite3* handle() const
+  + bool is_open() const
+  + const std::string& path() const
+  + int64_t last_insert_rowid() const
+  + int changes() const
+  - sqlite3* db_ = nullptr;
+  - std::string path_;
+}
+class "smo::Statement\ncore/storage/database.hpp:80" as cdbbee3d1dfb7c3c5 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/storage/database.hpp#L80]] {
+  + Statement() = default;
+  + Statement(sqlite3* db, sqlite3_stmt* stmt) : db_(db), stmt_(stmt)
+  + ~Statement()
+  + Statement(Statement&& other) noexcept : db_(other.db_), stmt_(other.stmt_)
+  + Statement& operator=(Statement&& other) noexcept
+  + Statement(const Statement&) = delete;
+  + Statement& operator=(const Statement&) = delete;
+  + void finalize()
+  + Result<int> step();
+  + Result<void> bind_blob(int index, const void* data, int size);
+  + Result<void> bind_blob(int index, BytesView data)
+  + Result<void> bind_int64(int index, int64_t val);
+  + Result<void> bind_text(int index, const std::string& val);
+  + Bytes column_blob(int index) const;
+  + int64_t column_int64(int index) const;
+  + std::string column_text(int index) const;
+  + sqlite3_stmt* handle()
+  + explicit operator bool() const
+  - sqlite3* db_ = nullptr;
+  - sqlite3_stmt* stmt_ = nullptr;
+}
+class "smo::ManifestRecord\ncore/storage/manifest_store.hpp:12" as c21e34155b26db1b8 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/storage/manifest_store.hpp#L12]] {
+  + uint64_t epoch = 0;
+  + Bytes manifest_cbor;
+  + std::string hash_hex;
+  + int64_t created_at = 0;
+}
+class "smo::ManifestStore\ncore/storage/manifest_store.hpp:20" as c69fb6176a5af0979 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/storage/manifest_store.hpp#L20]] {
+  + ManifestStore() = default;
+  + ManifestStore(ManifestStore&&) = default;
+  + ManifestStore& operator=(ManifestStore&&) = default;
+  + ManifestStore(const ManifestStore&) = delete;
+  + ManifestStore& operator=(const ManifestStore&) = delete;
+  + Result<void> open(std::string_view base_path);
+  + void close();
+  + bool is_open() const
+  + Result<void> put(const ManifestRecord& rec);
+  + Result<ManifestRecord> get(uint64_t epoch) const;
+  + Result<ManifestRecord> latest() const;
+  + Result<std::vector<uint64_t>> list_epochs() const;
+  + Result<uint64_t> latest_epoch() const;
+  + Result<std::vector<ManifestRecord>> since(uint64_t since_epoch) const;
+  - bool opened_ = false;
+  - std::string manifests_dir_;
+  - std::string manifest_path(uint64_t epoch) const;
+  - std::string latest_path() const;
+  - Result<void> update_latest_symlink(uint64_t epoch);
+}
+class "smo::MigrationRunner\ncore/storage/migration.hpp:15" as ce1dc284bd8ea5568 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/storage/migration.hpp#L15]] {
+  + explicit MigrationRunner(DatabaseHandle& db) : db_(db)
+  + explicit MigrationRunner(const DatabaseHandle& db) : db_(const_cast<DatabaseHandle&>(db))
+  + Result<int> current_version();
+  + Result<void> ensure_schema(const StoreInfo& info, const char* create_sql);
+  - DatabaseHandle& db_;
+}
+@enduml

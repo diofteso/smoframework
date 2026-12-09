@@ -1,0 +1,81 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/network / C++ type declarations 19-24
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::RawProtocolHandler\ncore/network/raw_protocol_handler.hpp:13" as cd16c93e3f280cfcd <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/raw_protocol_handler.hpp#L13]] {
+  + DiscoveryEngine& discovery_engine;
+  + NodeID local_id;
+  + PeerRecord self_record;
+  + MeshManager& mesh_manager;
+  + authority::MeshAuthority& authority;
+  + recovery::CRL& crl;
+  + RawProtocolHandler(DiscoveryEngine& de, NodeID lid, const PeerRecord& sr, MeshManager& mm, authority::MeshAuthority& auth, recovery::CRL& c) : discovery_engine(de), local_id(lid), self_record(sr), mesh_manager(mm), authority(auth), crl(c)
+  + Result<void> operator()(BytesView raw, TransportSession& session, const Endpoint& remote) const
+}
+class "smo::network::relay::RelaySession\ncore/network/relay/relay_service.hpp:20" as c129e1720b6da7946 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/relay/relay_service.hpp#L20]] {
+  + NodeID peer_id;
+  + NodeID relay_node_id;
+  + Endpoint relay_endpoint;
+  + int64_t created_at_ns = 0;
+  + int64_t last_activity_ns = 0;
+  + uint64_t bytes_forwarded = 0;
+  + bool active = false;
+}
+class "smo::network::relay::RelayService\ncore/network/relay/relay_service.hpp:31" as c57129867483452fe <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/relay/relay_service.hpp#L31]] {
+  + struct Config
+  + struct MetricsCallback
+  + explicit RelayService(const Config& cfg = default_config());
+  + ~RelayService() = default;
+  + RelayService(const RelayService&) = delete;
+  + RelayService& operator=(const RelayService&) = delete;
+  + static Config default_config();
+  + Result<void> start(MembershipTable& membership, Transport& transport, MetricsCallback* metrics = nullptr);
+  + void stop();
+  + void tick(int64_t now_ns);
+  + Result<Endpoint> allocate_relay_session(const NodeID& peer_id);
+  + Result<void> forward_frame(const NodeID& peer_id, BytesView frame);
+  + Result<void> handle_relayed_frame(const NodeID& from_relay, BytesView frame);
+  + bool has_active_session(const NodeID& peer_id) const;
+  + std::vector<RelaySession> get_active_sessions() const;
+  + uint64_t total_bytes_forwarded() const noexcept
+  + uint32_t active_peer_count() const noexcept;
+  + using SessionCallback = std::function<void(const NodeID& peer_id, const Endpoint& relay_ep)>;
+  + void set_session_callback(SessionCallback cb)
+  - Config config_;
+  - MembershipTable* membership_ = nullptr;
+  - Transport* transport_ = nullptr;
+  - MetricsCallback* metrics_ = nullptr;
+  - std::atomic<bool> running_
+  - mutable std::mutex sessions_mutex_;
+  - std::unordered_map<uint64_t, RelaySession> sessions_;
+  - std::atomic<uint64_t> total_bytes_forwarded_
+  - SessionCallback session_cb_;
+  - uint64_t peer_key(const NodeID& id) const;
+  - Result<NodeID> find_relay_candidate(const NodeID& exclude_peer =
+  - bool check_budget(const RelaySession& session, size_t frame_size) const;
+  - void cleanup_expired_sessions(int64_t now_ns);
+}
+class "smo::network::relay::RelayService::Config\ncore/network/relay/relay_service.hpp:34" as c1ca2a1a62b732e38 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/relay/relay_service.hpp#L34]] {
+  + uint64_t bandwidth_bps_per_peer = 1'000'000;
+  + uint32_t session_timeout_ms = 300000;
+  + uint32_t max_sessions = 100;
+}
+class "smo::network::relay::RelayService::MetricsCallback\ncore/network/relay/relay_service.hpp:42" as cf2c0bc693501cabd <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/relay/relay_service.hpp#L42]] {
+  + virtual ~MetricsCallback() = default;
+  + virtual void increment_counter(const std::string& name, const std::string& labels, int64_t delta) = 0;
+  + virtual void set_gauge(const std::string& name, double value, const std::string& labels) = 0;
+}
+class "smo::network::stun::TransactionId\ncore/network/stun/stun_client.hpp:46" as c69bb4ae8e9a9cbae <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/stun/stun_client.hpp#L46]] {
+  + std::array<uint8_t, 12> bytes
+}
+@enduml

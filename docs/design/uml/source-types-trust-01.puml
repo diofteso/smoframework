@@ -1,0 +1,31 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title trust / C++ type declarations 1-2
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::TrustComponents\ntrust/trust.h:12" as c5d12baeb26a17022 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/trust/trust.h#L12]] {
+  + double citizen
+  + double execution
+  + double witness
+  + double consistency
+}
+class "smo::TrustConfig\ntrust/trust.h:23" as cd965cbcdd4fc259a <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/trust/trust.h#L23]] {
+  + double weight_citizen
+  + double weight_execution
+  + double weight_witness
+  + double weight_consistency
+  + double decay_half_life_days
+  + double citizen_penalty_offline
+  + double requester_penalty_rejected
+  + double requester_penalty_no_authority
+}
+@enduml

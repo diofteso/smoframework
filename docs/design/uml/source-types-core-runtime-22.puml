@@ -1,0 +1,78 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/runtime / C++ type declarations 127-132
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::runtime::ContractLifecycle\ncore/runtime/runtime_types.hpp:649" as cd923697576013eb5 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_types.hpp#L649]] {
+  + ContractLifecycleState state = ContractLifecycleState::Registered;
+  + std::string error_message;
+  + uint64_t loaded_at_ns = 0;
+  + uint64_t initialized_at_ns = 0;
+  + uint64_t last_execution_at_ns = 0;
+  + uint64_t total_executions = 0;
+  + uint64_t failed_executions = 0;
+  + uint64_t crash_count = 0;
+  + uint64_t next_retry_at_ns = 0;
+}
+class "smo::runtime::RuntimeRequest\ncore/runtime/runtime_types.hpp:665" as cba00399d33d16b12 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_types.hpp#L665]] {
+  + std::string contract_id;
+  + std::string requester;
+  + ContractInput input;
+  + RuntimeContext* context = nullptr;
+  + bool async = false;
+  + uint64_t deadline_ns = 0;
+  + uint32_t flags = 0;
+  + std::string request_id;
+  + enum Flag : uint32_t
+  + bool is_async() const
+  + bool no_audit() const
+  + bool dry_run() const
+  + bool no_retry() const
+}
+class "smo::runtime::RuntimeRequest::Flag\ncore/runtime/runtime_types.hpp:675" as cca0bac799ee4ead2 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_types.hpp#L675]] {
+  + ASYNC = 1
+  + NO_AUDIT = 2
+  + DRY_RUN = 4
+  + NO_RETRY = 8
+  + PRIORITY = 16
+}
+class "smo::runtime::RuntimeResult\ncore/runtime/runtime_types.hpp:689" as ccbd72cf145833cb1 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_types.hpp#L689]] {
+  + enum class Status
+  + Status status = Status::Error;
+  + std::string request_id;
+  + std::string execution_id;
+  + std::optional<ContractResult> output;
+  + std::vector<NextAction> next_actions;
+  + RuntimeError error;
+  + std::unordered_map<std::string, ContextValue> metrics;
+  + std::vector<std::string> events_emitted;
+  + uint64_t elapsed_ns = 0;
+  + bool is_success() const
+  + bool is_retryable() const
+  + RuntimeResult() noexcept = default;
+  + explicit RuntimeResult(Status s) noexcept : status(s)
+}
+class "smo::runtime::RuntimeResult::Status\ncore/runtime/runtime_types.hpp:691" as c3aa1ab37afb14a98 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_types.hpp#L691]] {
+  + Success
+  + Denied
+  + Timeout
+  + Error
+  + Pending
+  + Compensated
+}
+class "smo::runtime::MiddlewareStage\ncore/runtime/runtime_types.hpp:720" as cf0e245292c3a87f2 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_types.hpp#L720]] {
+  + BeforeResolve
+  + BeforeDispatch
+  + AfterDispatch
+  + AfterCommit
+}
+@enduml

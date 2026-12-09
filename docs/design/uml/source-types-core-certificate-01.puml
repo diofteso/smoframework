@@ -1,0 +1,72 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/certificate / C++ type declarations 1-5
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::Role\ncore/certificate/certificate.hpp:21" as ccebc4d0ac7665085 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/certificate/certificate.hpp#L21]] {
+  + Root = 0
+  + Authority = 1
+  + Contributor = 2
+  + Reader = 3
+  + Observer = 4
+  + Member = 5
+  + Recovery = 6
+}
+class "smo::CertStatus\ncore/certificate/certificate.hpp:63" as ca5d4b9d4e311746b <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/certificate/certificate.hpp#L63]] {
+  + Active = 1
+  + Revoked = 0
+  + Suspended = -1
+}
+class "smo::Certificate\ncore/certificate/certificate.hpp:73" as c34c64efda0701e8d <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/certificate/certificate.hpp#L73]] {
+  + Bytes subject_pubkey;
+  + Bytes issuer_pubkey;
+  + Bytes mesh_id;
+  + Role role = Role::Reader;
+  + std::string display_name;
+  + Bytes capabilities;
+  + uint64_t epoch = 0;
+  + int64_t not_before = 0;
+  + int64_t not_after = 0;
+  + Bytes signature;
+  + Certificate() = default;
+  + Bytes serialize() const;
+  + Bytes serialize_full() const;
+  + static Result<Certificate> deserialize(BytesView data);
+  + Result<Bytes> cert_hash(const HashImpl& hash) const;
+  + Result<bool> verify(const SignerImpl& signer) const;
+  + bool is_valid_at(int64_t timestamp) const noexcept
+}
+class "smo::CertificateChain\ncore/certificate/certificate.hpp:112" as c62bec38124206226 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/certificate/certificate.hpp#L112]] {
+  + std::vector<Certificate> certs;
+  + Result<void> verify(const CryptoProvider& crypto, BytesView root_pubkey) const;
+  + Result<void> verify_with_intermediates(const CryptoProvider& crypto, BytesView root_pubkey, const std::vector<Certificate>& intermediates) const;
+  + bool is_valid_at(int64_t timestamp) const noexcept;
+  + void push_back(Certificate cert)
+  + size_t size() const
+  + bool empty() const
+}
+class "smo::CertificateSigningRequest\ncore/certificate/certificate.hpp:140" as c7177d36b9f462364 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/certificate/certificate.hpp#L140]] {
+  + Bytes new_public_key;
+  + Bytes mesh_id;
+  + Bytes old_cert_hash;
+  + std::string display_name;
+  + std::string platform;
+  + std::string version;
+  + int64_t timestamp = 0;
+  + Bytes signature;
+  + Bytes serialize() const;
+  + Bytes serialize_body() const;
+  + static Result<CertificateSigningRequest> deserialize(BytesView data);
+  + Result<bool> verify(const SignerImpl& signer, BytesView signer_pubkey) const;
+  + Result<void> sign(const SignerImpl& signer, BytesView secret_key, RngRef& rng);
+}
+@enduml

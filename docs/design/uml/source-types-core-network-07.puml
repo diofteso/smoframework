@@ -1,0 +1,90 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/network / C++ type declarations 37-42
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::sync::MerkleTree\ncore/network/sync/merkle_tree.hpp:62" as c232ef207fed5ca62 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/sync/merkle_tree.hpp#L62]] {
+  + TreeID id;
+  + uint64_t epoch = 0;
+  + VersionVector version_vector;
+  + std::array<uint8_t, 32> root_hash
+  + std::vector<MerkleNode> buckets;
+  + MerkleTree() = default;
+  + explicit MerkleTree(TreeID tid);
+  + void rebuild();
+  + bool operator==(const MerkleTree& o) const;
+  + bool operator!=(const MerkleTree& o) const
+  + Bytes serialize() const;
+  + static Result<MerkleTree> deserialize(BytesView data);
+}
+class "smo::sync::Delta\ncore/network/sync/sync_backend.hpp:10" as ca9816fbe3ffdd803 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/sync/sync_backend.hpp#L10]] {
+  + TreeID tree_id;
+  + uint64_t base_epoch = 0;
+  + Bytes data;
+  + uint32_t entry_count = 0;
+  + bool is_snapshot = false;
+  + Bytes serialize() const;
+  + static Result<Delta> deserialize(BytesView data);
+}
+class "smo::sync::SyncBackend\ncore/network/sync/sync_backend.hpp:23" as c50ca52610fec1219 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/sync/sync_backend.hpp#L23]] {
+  + virtual ~SyncBackend() = default;
+  + virtual Delta get_membership_delta(const VersionVector& vv) = 0;
+  + virtual Delta get_crl_delta(const VersionVector& vv) = 0;
+  + virtual Delta get_policy_delta(const VersionVector& vv) = 0;
+  + virtual Delta get_contract_delta(const VersionVector& vv) = 0;
+  + virtual Delta get_full_snapshot(TreeID id) = 0;
+  + virtual MerkleTree compute_tree(TreeID id) = 0;
+}
+class "smo::sync::SyncService::Impl\ncore/network/sync/sync_service.cpp:11" as c00c8bbfcd25d5db2 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/sync/sync_service.cpp#L11]] {
+  + GossipEngine& gossip;
+  + recovery::CRL* crl;
+  + SyncSchedule schedule;
+  + int64_t last_heartbeat_sync = 0;
+  + int64_t last_membership_sync = 0;
+  + int64_t last_policy_sync = 0;
+  + int64_t last_crl_sync = 0;
+  + int64_t last_manifest_sync = 0;
+  + int64_t last_routing_sync = 0;
+  + int64_t last_contracts_sync = 0;
+  + std::unordered_map<std::string, DeltaCallback> delta_callbacks;
+  + Impl(GossipEngine& g, recovery::CRL* c, SyncSchedule s) : gossip(g), crl(c), schedule(s)
+  + uint32_t tick(int64_t now_ns)
+}
+class "smo::sync::SyncSchedule\ncore/network/sync/sync_service.hpp:29" as c296f2524f6c648a7 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/sync/sync_service.hpp#L29]] {
+  + uint64_t heartbeat_ns = 20'000'000'000ULL;
+  + uint64_t membership_ns = 45'000'000'000ULL;
+  + uint64_t policy_ns = 60'000'000'000ULL;
+  + uint64_t crl_ns = 600'000'000'000ULL;
+  + uint64_t manifest_ns = 0;
+  + uint64_t routing_ns = 15'000'000'000ULL;
+  + uint64_t contracts_ns = 0;
+  + void apply_policy(const std::string& policy_cbor);
+}
+class "smo::sync::SyncService\ncore/network/sync/sync_service.hpp:46" as c130b9b938c076809 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/sync/sync_service.hpp#L46]] {
+  + using DeltaCallback = std::function<Result<void>(const std::string& delta_type)>;
+  + SyncService(GossipEngine& gossip, recovery::CRL* crl = nullptr, SyncSchedule schedule =
+  + ~SyncService();
+  + SyncService(SyncService&&) = default;
+  + SyncService& operator=(SyncService&&) = default;
+  + SyncService(const SyncService&) = delete;
+  + SyncService& operator=(const SyncService&) = delete;
+  + void start();
+  + void stop();
+  + bool is_running() const
+  + uint32_t tick(int64_t now_ns);
+  + void on_delta(const std::string& delta_type, DeltaCallback cb);
+  + Result<void> sync_now(const std::string& delta_type);
+  - struct Impl;
+  - std::unique_ptr<Impl> impl_;
+  - bool running_ = false;
+}
+@enduml

@@ -1,0 +1,3281 @@
+{
+  "revision": "667c5c0d98ad5788d226b951abf61a0b30102562",
+  "diagrams": [
+    {
+      "name": "source-files-acl-01",
+      "kind": "file/include",
+      "group": "acl",
+      "sourcePaths": [
+        "acl/acl.h"
+      ]
+    },
+    {
+      "name": "source-types-acl-01",
+      "kind": "class syntax",
+      "group": "acl",
+      "typeIds": [
+        "a62f53eff1f9b18d",
+        "a08750731ccabedd"
+      ]
+    },
+    {
+      "name": "source-files-acl-presets-01",
+      "kind": "file/include",
+      "group": "acl/presets",
+      "sourcePaths": [
+        "acl/presets/presets.h"
+      ]
+    },
+    {
+      "name": "source-files-bench-01",
+      "kind": "file/include",
+      "group": "bench",
+      "sourcePaths": [
+        "bench/tests/benchmark_validation.cpp"
+      ]
+    },
+    {
+      "name": "source-files-bench-anti-entropy-01",
+      "kind": "file/include",
+      "group": "bench/anti_entropy",
+      "sourcePaths": [
+        "bench/anti_entropy/anti_entropy.cpp"
+      ]
+    },
+    {
+      "name": "source-types-bench-anti-entropy-01",
+      "kind": "class syntax",
+      "group": "bench/anti_entropy",
+      "typeIds": [
+        "87846ea157c1939b",
+        "97d69929c3f5e0d1",
+        "611654fc7cea76c8"
+      ]
+    },
+    {
+      "name": "source-files-bench-gossip-throughput-01",
+      "kind": "file/include",
+      "group": "bench/gossip_throughput",
+      "sourcePaths": [
+        "bench/gossip_throughput/gossip_throughput.cpp"
+      ]
+    },
+    {
+      "name": "source-files-bench-tcp-sessions-01",
+      "kind": "file/include",
+      "group": "bench/tcp_sessions",
+      "sourcePaths": [
+        "bench/tcp_sessions/tcp_sessions.cpp"
+      ]
+    },
+    {
+      "name": "source-files-bench-udp-targets-01",
+      "kind": "file/include",
+      "group": "bench/udp_targets",
+      "sourcePaths": [
+        "bench/udp_targets/udp_targets.cpp"
+      ]
+    },
+    {
+      "name": "source-files-cmd-smo-01",
+      "kind": "file/include",
+      "group": "cmd/smo",
+      "sourcePaths": [
+        "cmd/smo/main.cpp",
+        "cmd/smo/main.hpp"
+      ]
+    },
+    {
+      "name": "source-files-cmd-smo-admin-01",
+      "kind": "file/include",
+      "group": "cmd/smo-admin",
+      "sourcePaths": [
+        "cmd/smo-admin/main.cpp"
+      ]
+    },
+    {
+      "name": "source-files-cmd-smo-cli-01",
+      "kind": "file/include",
+      "group": "cmd/smo-cli",
+      "sourcePaths": [
+        "cmd/smo-cli/cli_application.cpp",
+        "cmd/smo-cli/cli_application.hpp",
+        "cmd/smo-cli/cli_context.cpp",
+        "cmd/smo-cli/cli_context.hpp",
+        "cmd/smo-cli/intent_parser.cpp",
+        "cmd/smo-cli/intent_parser.hpp",
+        "cmd/smo-cli/main.cpp"
+      ]
+    },
+    {
+      "name": "source-types-cmd-smo-cli-01",
+      "kind": "class syntax",
+      "group": "cmd/smo-cli",
+      "typeIds": [
+        "98abb75b932aef8c",
+        "c72c9b1e2a68778b",
+        "06b5a12411f97225",
+        "e5bd113cce24d231",
+        "d9da4862af1c7add",
+        "26d3e1fd808e6c99"
+      ]
+    },
+    {
+      "name": "source-types-cmd-smo-cli-02",
+      "kind": "class syntax",
+      "group": "cmd/smo-cli",
+      "typeIds": [
+        "c1a8f9f95dcff956",
+        "0486e6b404bdeb00",
+        "c4ce0ad89896c2dd",
+        "5c16bf2ef5775c9e",
+        "505473ca914a955a",
+        "ee511816ed182fb5"
+      ]
+    },
+    {
+      "name": "source-types-cmd-smo-cli-03",
+      "kind": "class syntax",
+      "group": "cmd/smo-cli",
+      "typeIds": [
+        "aa24127c5353f974",
+        "2611b701a7b0555c",
+        "e1a535921aaada5c",
+        "94264a65fb8887d0"
+      ]
+    },
+    {
+      "name": "source-files-cmd-smo-debug-01",
+      "kind": "file/include",
+      "group": "cmd/smo-debug",
+      "sourcePaths": [
+        "cmd/smo-debug/main.cpp"
+      ]
+    },
+    {
+      "name": "source-files-cmd-smo-node-01",
+      "kind": "file/include",
+      "group": "cmd/smo-node",
+      "sourcePaths": [
+        "cmd/smo-node/main.cpp"
+      ]
+    },
+    {
+      "name": "source-files-compiler-01",
+      "kind": "file/include",
+      "group": "compiler",
+      "sourcePaths": [
+        "compiler/compiler.cpp",
+        "compiler/compiler.h",
+        "compiler/wasm/wasm_emitter.cpp"
+      ]
+    },
+    {
+      "name": "source-types-compiler-01",
+      "kind": "class syntax",
+      "group": "compiler",
+      "typeIds": [
+        "468b2eb5e78f3d51",
+        "188f64c34a207c1e",
+        "817c221c9f7836f3"
+      ]
+    },
+    {
+      "name": "source-files-compiler-ast-01",
+      "kind": "file/include",
+      "group": "compiler/ast",
+      "sourcePaths": [
+        "compiler/ast/ast.cpp",
+        "compiler/ast/ast.hpp"
+      ]
+    },
+    {
+      "name": "source-types-compiler-ast-01",
+      "kind": "class syntax",
+      "group": "compiler/ast",
+      "typeIds": [
+        "b42be9d33a3132e0",
+        "b772dca40b7d44d1",
+        "9abd123079713609"
+      ]
+    },
+    {
+      "name": "source-files-compiler-graph-01",
+      "kind": "file/include",
+      "group": "compiler/graph",
+      "sourcePaths": [
+        "compiler/graph/builder.cpp",
+        "compiler/graph/builder.hpp",
+        "compiler/graph/graph.h"
+      ]
+    },
+    {
+      "name": "source-types-compiler-graph-01",
+      "kind": "class syntax",
+      "group": "compiler/graph",
+      "typeIds": [
+        "8b7f4504aea00314",
+        "f818150c03da201b",
+        "bcda460c932b8439"
+      ]
+    },
+    {
+      "name": "source-files-compiler-optimizer-01",
+      "kind": "file/include",
+      "group": "compiler/optimizer",
+      "sourcePaths": [
+        "compiler/optimizer/optimizer.cpp",
+        "compiler/optimizer/optimizer.hpp"
+      ]
+    },
+    {
+      "name": "source-types-compiler-optimizer-01",
+      "kind": "class syntax",
+      "group": "compiler/optimizer",
+      "typeIds": [
+        "ce9c79b847dd4668"
+      ]
+    },
+    {
+      "name": "source-files-compiler-parser-01",
+      "kind": "file/include",
+      "group": "compiler/parser",
+      "sourcePaths": [
+        "compiler/parser/parser.cpp",
+        "compiler/parser/parser.hpp"
+      ]
+    },
+    {
+      "name": "source-types-compiler-parser-01",
+      "kind": "class syntax",
+      "group": "compiler/parser",
+      "typeIds": [
+        "ac3c89ad51e00bc1"
+      ]
+    },
+    {
+      "name": "source-files-compiler-planner-01",
+      "kind": "file/include",
+      "group": "compiler/planner",
+      "sourcePaths": [
+        "compiler/planner/planner.cpp",
+        "compiler/planner/planner.hpp"
+      ]
+    },
+    {
+      "name": "source-types-compiler-planner-01",
+      "kind": "class syntax",
+      "group": "compiler/planner",
+      "typeIds": [
+        "5d1600e05328ea06",
+        "a282f00d4a8b980f"
+      ]
+    },
+    {
+      "name": "source-files-compiler-smir-01",
+      "kind": "file/include",
+      "group": "compiler/smir",
+      "sourcePaths": [
+        "compiler/smir/smir.cpp",
+        "compiler/smir/smir.hpp"
+      ]
+    },
+    {
+      "name": "source-types-compiler-smir-01",
+      "kind": "class syntax",
+      "group": "compiler/smir",
+      "typeIds": [
+        "fbcbb089adc3cf1c",
+        "edf566e542088e93",
+        "9644f6dcd65fe26c",
+        "81f22aaf6a881a51",
+        "ee193e11ee31cb96",
+        "fbb377466b388602"
+      ]
+    },
+    {
+      "name": "source-files-compiler-validator-01",
+      "kind": "file/include",
+      "group": "compiler/validator",
+      "sourcePaths": [
+        "compiler/validator/final.cpp",
+        "compiler/validator/final.hpp",
+        "compiler/validator/semantic.cpp",
+        "compiler/validator/semantic.hpp"
+      ]
+    },
+    {
+      "name": "source-types-compiler-validator-01",
+      "kind": "class syntax",
+      "group": "compiler/validator",
+      "typeIds": [
+        "49fe1b829029e6d0",
+        "ce9fcd7beaa40b1e",
+        "33f4d5f372b60654"
+      ]
+    },
+    {
+      "name": "source-files-contract-factory-01",
+      "kind": "file/include",
+      "group": "contract/factory",
+      "sourcePaths": [
+        "contract/factory/contract_factory.cpp",
+        "contract/factory/contract_factory.hpp"
+      ]
+    },
+    {
+      "name": "source-types-contract-factory-01",
+      "kind": "class syntax",
+      "group": "contract/factory",
+      "typeIds": [
+        "ce3d1bcffd819a8e"
+      ]
+    },
+    {
+      "name": "source-files-contract-kernel-01",
+      "kind": "file/include",
+      "group": "contract/kernel",
+      "sourcePaths": [
+        "contract/kernel/kernel_contracts.cpp",
+        "contract/kernel/kernel_contracts.hpp"
+      ]
+    },
+    {
+      "name": "source-types-contract-kernel-01",
+      "kind": "class syntax",
+      "group": "contract/kernel",
+      "typeIds": [
+        "c86c061069000dfa",
+        "d3319d578dcd08de",
+        "d3b00826b583a279",
+        "43b78ff4d5cb8597",
+        "7bc7695ce2d98765",
+        "10b9ebe5431fd045"
+      ]
+    },
+    {
+      "name": "source-types-contract-kernel-02",
+      "kind": "class syntax",
+      "group": "contract/kernel",
+      "typeIds": [
+        "70738f355f3adcb5"
+      ]
+    },
+    {
+      "name": "source-files-contract-registry-01",
+      "kind": "file/include",
+      "group": "contract/registry",
+      "sourcePaths": [
+        "contract/registry/contract_registry.cpp",
+        "contract/registry/contract_registry.hpp",
+        "contract/registry/native.cpp",
+        "contract/registry/native.hpp"
+      ]
+    },
+    {
+      "name": "source-types-contract-registry-01",
+      "kind": "class syntax",
+      "group": "contract/registry",
+      "typeIds": [
+        "6fe1d8d5a2e4c8ab"
+      ]
+    },
+    {
+      "name": "source-files-core-01",
+      "kind": "file/include",
+      "group": "core",
+      "sourcePaths": [
+        "core/types.hpp"
+      ]
+    },
+    {
+      "name": "source-types-core-01",
+      "kind": "class syntax",
+      "group": "core",
+      "typeIds": [
+        "788bd7389add1492"
+      ]
+    },
+    {
+      "name": "source-files-core-acl-01",
+      "kind": "file/include",
+      "group": "core/acl",
+      "sourcePaths": [
+        "core/acl/policy_engine.cpp",
+        "core/acl/policy_engine.hpp"
+      ]
+    },
+    {
+      "name": "source-types-core-acl-01",
+      "kind": "class syntax",
+      "group": "core/acl",
+      "typeIds": [
+        "040b044590904432",
+        "40a34c9393cdaf0b",
+        "9eee010fb059ca73",
+        "4afec373a0d22d45",
+        "8a523d01b1be9567",
+        "766a18241be2c28d"
+      ]
+    },
+    {
+      "name": "source-types-core-acl-02",
+      "kind": "class syntax",
+      "group": "core/acl",
+      "typeIds": [
+        "049581d5c3f90ac7",
+        "02100625200dd643",
+        "1f0286bb525bf010",
+        "84e50d1065e5d2c5"
+      ]
+    },
+    {
+      "name": "source-files-core-authority-01",
+      "kind": "file/include",
+      "group": "core/authority",
+      "sourcePaths": [
+        "core/authority/authority.cpp",
+        "core/authority/authority.hpp",
+        "core/authority/authority_store.cpp",
+        "core/authority/authority_store.hpp",
+        "core/authority/enroll_server.cpp",
+        "core/authority/enroll_server.hpp",
+        "core/authority/registry.cpp",
+        "core/authority/registry.hpp"
+      ]
+    },
+    {
+      "name": "source-types-core-authority-01",
+      "kind": "class syntax",
+      "group": "core/authority",
+      "typeIds": [
+        "6d5a1c09d464e95c",
+        "4bcecd752a375055",
+        "90ee6d2d8b44c4b3",
+        "e2c27580474bc43a",
+        "828bd5333f0ba3d7",
+        "3da5f577edc5be57"
+      ]
+    },
+    {
+      "name": "source-types-core-authority-02",
+      "kind": "class syntax",
+      "group": "core/authority",
+      "typeIds": [
+        "625eac06422a9d2c",
+        "cf78c6ea42ac601a",
+        "799f68b6b24e74f6",
+        "23a1eab008594a44",
+        "9b6274018fe74cfe",
+        "eff6b4b0f37cc8e0"
+      ]
+    },
+    {
+      "name": "source-types-core-authority-03",
+      "kind": "class syntax",
+      "group": "core/authority",
+      "typeIds": [
+        "3729a2a336a89580",
+        "ca07f3f4a613ad48",
+        "36052acff50c1750",
+        "733949aba0eb30ce",
+        "b9bdd6faa9cc5902",
+        "94a5599e9ecc8ad6"
+      ]
+    },
+    {
+      "name": "source-types-core-authority-04",
+      "kind": "class syntax",
+      "group": "core/authority",
+      "typeIds": [
+        "b0d866e31f573fa1",
+        "e280bbdc225a20f9"
+      ]
+    },
+    {
+      "name": "source-files-core-bootstrap-01",
+      "kind": "file/include",
+      "group": "core/bootstrap",
+      "sourcePaths": [
+        "core/bootstrap/bootstrap_client.cpp",
+        "core/bootstrap/bootstrap_client.hpp",
+        "core/bootstrap/bootstrap_protocol.cpp",
+        "core/bootstrap/bootstrap_protocol.hpp",
+        "core/bootstrap/bootstrap_protocol_inline.hpp",
+        "core/bootstrap/bootstrap_service.cpp",
+        "core/bootstrap/bootstrap_service.hpp",
+        "core/bootstrap/bootstrap_snapshot.cpp",
+        "core/bootstrap/bootstrap_snapshot.hpp",
+        "core/bootstrap/cbor.cpp",
+        "core/bootstrap/cbor.hpp"
+      ]
+    },
+    {
+      "name": "source-types-core-bootstrap-01",
+      "kind": "class syntax",
+      "group": "core/bootstrap",
+      "typeIds": [
+        "b08421d391bb962e",
+        "635dbe828ac7a302",
+        "6837849b4607218f",
+        "617c1093b1f5aec0",
+        "160b7360e9883768",
+        "180e6d3d0f5e20ac"
+      ]
+    },
+    {
+      "name": "source-types-core-bootstrap-02",
+      "kind": "class syntax",
+      "group": "core/bootstrap",
+      "typeIds": [
+        "b4b1e72a163dedbd",
+        "c389e15da61e374d",
+        "ffc7400ac0a3995f",
+        "b7143a7ac4860b3f"
+      ]
+    },
+    {
+      "name": "source-files-core-capability-01",
+      "kind": "file/include",
+      "group": "core/capability",
+      "sourcePaths": [
+        "core/capability/capability.h"
+      ]
+    },
+    {
+      "name": "source-types-core-capability-01",
+      "kind": "class syntax",
+      "group": "core/capability",
+      "typeIds": [
+        "bceeaffb27127122"
+      ]
+    },
+    {
+      "name": "source-files-core-cbor-01",
+      "kind": "file/include",
+      "group": "core/cbor",
+      "sourcePaths": [
+        "core/cbor/context_value.cpp",
+        "core/cbor/context_value.hpp"
+      ]
+    },
+    {
+      "name": "source-types-core-cbor-01",
+      "kind": "class syntax",
+      "group": "core/cbor",
+      "typeIds": [
+        "c8926da8b0f83089",
+        "9f74a1c0cb659ad0",
+        "c00b78062090ea98",
+        "fa05c2b08bdc0e26",
+        "cfeab143ee528f45",
+        "9033b080d7c6038c"
+      ]
+    },
+    {
+      "name": "source-types-core-cbor-02",
+      "kind": "class syntax",
+      "group": "core/cbor",
+      "typeIds": [
+        "b13484732831a5a4",
+        "4498bcd5ffd6246e"
+      ]
+    },
+    {
+      "name": "source-files-core-certificate-01",
+      "kind": "file/include",
+      "group": "core/certificate",
+      "sourcePaths": [
+        "core/certificate/certificate.cpp",
+        "core/certificate/certificate.hpp"
+      ]
+    },
+    {
+      "name": "source-types-core-certificate-01",
+      "kind": "class syntax",
+      "group": "core/certificate",
+      "typeIds": [
+        "cebc4d0ac7665085",
+        "a5d4b9d4e311746b",
+        "34c64efda0701e8d",
+        "62bec38124206226",
+        "7177d36b9f462364"
+      ]
+    },
+    {
+      "name": "source-files-core-consensus-01",
+      "kind": "file/include",
+      "group": "core/consensus",
+      "sourcePaths": [
+        "core/consensus/raft_log.cpp",
+        "core/consensus/raft_log.hpp"
+      ]
+    },
+    {
+      "name": "source-types-core-consensus-01",
+      "kind": "class syntax",
+      "group": "core/consensus",
+      "typeIds": [
+        "dd0382b3a59459c9",
+        "b4fc52327864672c",
+        "b2688d75b5b9d70a",
+        "a4a08bf2786dbe52",
+        "90ce078d436ce26b",
+        "56abfa2f756c077e"
+      ]
+    },
+    {
+      "name": "source-types-core-consensus-02",
+      "kind": "class syntax",
+      "group": "core/consensus",
+      "typeIds": [
+        "e2ece09ddbd2c45a"
+      ]
+    },
+    {
+      "name": "source-files-core-contract-01",
+      "kind": "file/include",
+      "group": "core/contract",
+      "sourcePaths": [
+        "core/contract/contract.hpp",
+        "core/contract/contract_abi.cpp",
+        "core/contract/contract_abi.hpp",
+        "core/contract/contract_definition.cpp",
+        "core/contract/contract_definition.hpp",
+        "core/contract/contract_id.cpp",
+        "core/contract/contract_id.hpp",
+        "core/contract/contract_interface.hpp",
+        "core/contract/native/fs_contracts.cpp",
+        "core/contract/native/fs_contracts.hpp",
+        "core/contract/native/process_contracts.cpp",
+        "core/contract/native/transfer_contracts.cpp",
+        "core/contract/native/transfer_contracts.hpp",
+        "core/contract/native/workflow_contracts.cpp",
+        "core/contract/native/workflow_contracts.hpp",
+        "core/contract/registry.cpp",
+        "core/contract/registry.hpp"
+      ]
+    },
+    {
+      "name": "source-types-core-contract-01",
+      "kind": "class syntax",
+      "group": "core/contract",
+      "typeIds": [
+        "45577da7e8bd66cb",
+        "6fcba6fb528e2228",
+        "50f383325513b525",
+        "eb33dd4dbbc895ed",
+        "41bc56009d5eea44",
+        "044dc1b88fa43e6d"
+      ]
+    },
+    {
+      "name": "source-types-core-contract-02",
+      "kind": "class syntax",
+      "group": "core/contract",
+      "typeIds": [
+        "8be3aa90c2e2c2ec",
+        "cd3c9260e7a058d6",
+        "ca248e02d98b7239",
+        "43ab4594fe644d67",
+        "919455511fb0a8ee",
+        "ba8a81deb85ceafb"
+      ]
+    },
+    {
+      "name": "source-types-core-contract-03",
+      "kind": "class syntax",
+      "group": "core/contract",
+      "typeIds": [
+        "7bf3e16b1f9dd322",
+        "2a4af6800cc5cdda",
+        "7e400b2f12ccb3db",
+        "74eadb3df5ba3a33",
+        "c9e817612b52a4bb",
+        "c0c533c9471a7fa1"
+      ]
+    },
+    {
+      "name": "source-types-core-contract-04",
+      "kind": "class syntax",
+      "group": "core/contract",
+      "typeIds": [
+        "05854efb83083af8",
+        "bcacf764d6c42a73",
+        "f604b3aceed663a8",
+        "f66211e892505a35",
+        "753e224b8ab3ec93",
+        "865214c8f53d97fa"
+      ]
+    },
+    {
+      "name": "source-types-core-contract-05",
+      "kind": "class syntax",
+      "group": "core/contract",
+      "typeIds": [
+        "d4f0829dae17adfa",
+        "5506def2b9f2f88f",
+        "71f98a392ff3cc83",
+        "becda1cae523a869",
+        "f1d5d59c9ac5198c",
+        "cf3c28ea91327f24"
+      ]
+    },
+    {
+      "name": "source-types-core-contract-06",
+      "kind": "class syntax",
+      "group": "core/contract",
+      "typeIds": [
+        "2610f5ccf3dcabc8",
+        "4e1f7d1cab72fbc4",
+        "e6ae53621f43cc81",
+        "58d755c88540c79b",
+        "0cbeac3e04b5a1f9",
+        "cb65bac304e10370"
+      ]
+    },
+    {
+      "name": "source-types-core-contract-07",
+      "kind": "class syntax",
+      "group": "core/contract",
+      "typeIds": [
+        "11f5a7509f2e6895",
+        "ee5778cd8bb179e1",
+        "5464601c68035d91",
+        "d64969c2e61e7457",
+        "81e22b5ead7f5a44",
+        "d81a57e505e8624e"
+      ]
+    },
+    {
+      "name": "source-types-core-contract-08",
+      "kind": "class syntax",
+      "group": "core/contract",
+      "typeIds": [
+        "70ae16fcde417524",
+        "fb60ef4277c4c727",
+        "afa1b4315189915d",
+        "ef8737fed066e842",
+        "9ce2b80ff1a9f802",
+        "cc400c35003c3d6f"
+      ]
+    },
+    {
+      "name": "source-types-core-contract-09",
+      "kind": "class syntax",
+      "group": "core/contract",
+      "typeIds": [
+        "2301559ad7499405",
+        "a893984d96ebb6a2",
+        "4dd6b51e8965b797",
+        "400732e3d5088b21",
+        "8fe57eb5a6beb589",
+        "4cfbbf8aca4abf23"
+      ]
+    },
+    {
+      "name": "source-types-core-contract-10",
+      "kind": "class syntax",
+      "group": "core/contract",
+      "typeIds": [
+        "83168d0fb71fb456",
+        "42491ed9cad9e9f6",
+        "311510914a23b23d",
+        "12e57866fedf0a64",
+        "6c33bb14f86de37b",
+        "450659433650ec52"
+      ]
+    },
+    {
+      "name": "source-types-core-contract-11",
+      "kind": "class syntax",
+      "group": "core/contract",
+      "typeIds": [
+        "98e093a7b710925d",
+        "64a4dfe7695e1933",
+        "bedd7b4fae1de84a",
+        "f31bcb3a34dd216f",
+        "9356b4a5c8b00c7f",
+        "d1ddcaae96001aa0"
+      ]
+    },
+    {
+      "name": "source-types-core-contract-12",
+      "kind": "class syntax",
+      "group": "core/contract",
+      "typeIds": [
+        "2aeda3596369247d",
+        "5bd2b2c9ecc765ce",
+        "2dad8ffa67a5dfcf",
+        "435e83184cb133e3",
+        "d18b1a9dd3fbf14d",
+        "b5e1293acc6ecdbe"
+      ]
+    },
+    {
+      "name": "source-types-core-contract-13",
+      "kind": "class syntax",
+      "group": "core/contract",
+      "typeIds": [
+        "25ace977e1a5b76c",
+        "9757f818a4126a66",
+        "248864c43ffc047c",
+        "182f2de866985f17",
+        "d2d4244dad9c93ab",
+        "7ee13a6e7fb918c6"
+      ]
+    },
+    {
+      "name": "source-types-core-contract-14",
+      "kind": "class syntax",
+      "group": "core/contract",
+      "typeIds": [
+        "4999927895d49676",
+        "4f868945c35ebe34",
+        "a11a42e167409b37",
+        "caf2f0064d7574f9",
+        "52ce4e5b3e8675e7",
+        "965c1a5475bf4b4a"
+      ]
+    },
+    {
+      "name": "source-types-core-contract-15",
+      "kind": "class syntax",
+      "group": "core/contract",
+      "typeIds": [
+        "e6ba383801db7310",
+        "4997177cb1d8cacf",
+        "db774b514ff250d6",
+        "fccd82b09798e83e",
+        "5d869d7c010719aa",
+        "5701d2a90aaafcec"
+      ]
+    },
+    {
+      "name": "source-types-core-contract-16",
+      "kind": "class syntax",
+      "group": "core/contract",
+      "typeIds": [
+        "1b53a1d8ddec3f02",
+        "8869fd453568e1d3",
+        "e65bc7b4afd79e8f",
+        "e587ecbf9f87a39b",
+        "852eab64ae8ab570",
+        "bfaaea00720b868f"
+      ]
+    },
+    {
+      "name": "source-types-core-contract-17",
+      "kind": "class syntax",
+      "group": "core/contract",
+      "typeIds": [
+        "8b2c9f9d10866e3e",
+        "0a4b2b02c6cfaf37",
+        "0bc6bcaddb71abe0",
+        "943ca9a3c2ea4c4a"
+      ]
+    },
+    {
+      "name": "source-files-core-crypto-01",
+      "kind": "file/include",
+      "group": "core/crypto",
+      "sourcePaths": [
+        "core/crypto/aead/aes256_gcm_provider.cpp",
+        "core/crypto/aead/aes256_gcm_provider.hpp",
+        "core/crypto/aead/xchacha20_provider.cpp",
+        "core/crypto/aead/xchacha20_provider.hpp",
+        "core/crypto/fwd.hpp",
+        "core/crypto/hash/sha256.cpp",
+        "core/crypto/hash/sha256.hpp",
+        "core/crypto/hash_provider.cpp",
+        "core/crypto/hash_provider.hpp",
+        "core/crypto/impl.hpp",
+        "core/crypto/kdf/argon2id.cpp",
+        "core/crypto/kdf/argon2id.hpp",
+        "core/crypto/kdf/hkdf.cpp",
+        "core/crypto/kdf/hkdf.hpp",
+        "core/crypto/kem/mlkem_provider.cpp",
+        "core/crypto/kem/mlkem_provider.hpp",
+        "core/crypto/kem/x25519_provider.cpp",
+        "core/crypto/kem/x25519_provider.hpp"
+      ]
+    },
+    {
+      "name": "source-files-core-crypto-02",
+      "kind": "file/include",
+      "group": "core/crypto",
+      "sourcePaths": [
+        "core/crypto/random/getrandom.cpp",
+        "core/crypto/random/getrandom.hpp",
+        "core/crypto/recovery_crypto.cpp",
+        "core/crypto/recovery_crypto.hpp",
+        "core/crypto/registry.cpp",
+        "core/crypto/registry.hpp",
+        "core/crypto/secure/secure_compare.cpp",
+        "core/crypto/secure/secure_compare.hpp",
+        "core/crypto/secure/zeroize.cpp",
+        "core/crypto/secure/zeroize.hpp",
+        "core/crypto/shamir.cpp",
+        "core/crypto/shamir.hpp",
+        "core/crypto/signer/ed25519_provider.cpp",
+        "core/crypto/signer/ed25519_provider.hpp",
+        "core/crypto/signer/mldsa_provider.cpp",
+        "core/crypto/signer/mldsa_provider.hpp",
+        "core/crypto/signer_context.hpp",
+        "core/crypto/suite.hpp"
+      ]
+    },
+    {
+      "name": "source-types-core-crypto-01",
+      "kind": "class syntax",
+      "group": "core/crypto",
+      "typeIds": [
+        "87e26d84c622cfd5",
+        "bc260f0969c3edd7",
+        "1b37ed459763ef85",
+        "563c9710ca70efb8",
+        "2e1a116c3717c7f7",
+        "c4c0c152255aabfc"
+      ]
+    },
+    {
+      "name": "source-types-core-crypto-02",
+      "kind": "class syntax",
+      "group": "core/crypto",
+      "typeIds": [
+        "50668a8b3a91d568",
+        "70bc2fe6c44bcff5",
+        "384b16d9f37d1286",
+        "0fcc170f835cb3a0",
+        "0b197885f77c75cd",
+        "292382adc8aa05db"
+      ]
+    },
+    {
+      "name": "source-types-core-crypto-03",
+      "kind": "class syntax",
+      "group": "core/crypto",
+      "typeIds": [
+        "94024bee3410ac6e",
+        "83fe02381086fb36",
+        "890f9c0973565506",
+        "a5936b43fa65cc8f",
+        "d817d63aa894f23d",
+        "1bed9b076fc46790"
+      ]
+    },
+    {
+      "name": "source-types-core-crypto-04",
+      "kind": "class syntax",
+      "group": "core/crypto",
+      "typeIds": [
+        "c03f24293e4e3b6f",
+        "d0ae42668564ea33",
+        "c324c69cb78b1c4b",
+        "acc31b7d5ca0395b",
+        "63509f06ebc59345",
+        "04d95c8e48653bad"
+      ]
+    },
+    {
+      "name": "source-types-core-crypto-05",
+      "kind": "class syntax",
+      "group": "core/crypto",
+      "typeIds": [
+        "5822f48ac8abafaf",
+        "4704c1c4d51521f2",
+        "b1ef8c067f086a06",
+        "bf7c091d6380d9fe",
+        "fc75684eb40a899d"
+      ]
+    },
+    {
+      "name": "source-files-core-discovery-01",
+      "kind": "file/include",
+      "group": "core/discovery",
+      "sourcePaths": [
+        "core/discovery/discovery.cpp",
+        "core/discovery/discovery.hpp",
+        "core/discovery/gossip.cpp",
+        "core/discovery/gossip.hpp",
+        "core/discovery/peer_store.cpp",
+        "core/discovery/peer_store.hpp",
+        "core/discovery/seed_store.cpp",
+        "core/discovery/seed_store.hpp"
+      ]
+    },
+    {
+      "name": "source-types-core-discovery-01",
+      "kind": "class syntax",
+      "group": "core/discovery",
+      "typeIds": [
+        "b2382d3ef7b4f3da",
+        "38901fdae8ae2cc0",
+        "c9a72708f84ab152",
+        "851eb29a25b5198b",
+        "78bc275bd69b5934",
+        "25afe574b481aa63"
+      ]
+    },
+    {
+      "name": "source-types-core-discovery-02",
+      "kind": "class syntax",
+      "group": "core/discovery",
+      "typeIds": [
+        "4e9ff3a0ddaa1b19",
+        "de08f7a4aa8a1d9a",
+        "aaef055529e65208",
+        "07433c8576a141fc",
+        "7729a847c0026242",
+        "17675141e174f580"
+      ]
+    },
+    {
+      "name": "source-types-core-discovery-03",
+      "kind": "class syntax",
+      "group": "core/discovery",
+      "typeIds": [
+        "f40cbe8a1661311a",
+        "53e0ea65a1f0a594",
+        "5e862dddbc9c1b71",
+        "1e50e2e9b14b76f2",
+        "46bc06d687e21e64",
+        "7a5f329ec665e105"
+      ]
+    },
+    {
+      "name": "source-types-core-discovery-04",
+      "kind": "class syntax",
+      "group": "core/discovery",
+      "typeIds": [
+        "f1a5ded2b23a517f",
+        "9a497e831f519f3c",
+        "c249f21042a28c60",
+        "3734a870c79e503f",
+        "6f3bd7624033c7d1",
+        "42f950e6499e2a02"
+      ]
+    },
+    {
+      "name": "source-files-core-enroll-01",
+      "kind": "file/include",
+      "group": "core/enroll",
+      "sourcePaths": [
+        "core/enroll/auto_enroll.cpp",
+        "core/enroll/auto_enroll.hpp",
+        "core/enroll/join_token.cpp",
+        "core/enroll/join_token.hpp"
+      ]
+    },
+    {
+      "name": "source-types-core-enroll-01",
+      "kind": "class syntax",
+      "group": "core/enroll",
+      "typeIds": [
+        "1986f84c153bb042",
+        "a88948b0d6df8559",
+        "a42e2d7814c384f8",
+        "0c73b1b698d87aeb",
+        "1d1cfbe8b78cfaa9"
+      ]
+    },
+    {
+      "name": "source-files-core-errors-01",
+      "kind": "file/include",
+      "group": "core/errors",
+      "sourcePaths": [
+        "core/errors/error.cpp",
+        "core/errors/error.hpp",
+        "core/errors/errors.h"
+      ]
+    },
+    {
+      "name": "source-types-core-errors-01",
+      "kind": "class syntax",
+      "group": "core/errors",
+      "typeIds": [
+        "6585f678e87bc6e2",
+        "faab3610279d55f8",
+        "76bbf7c352374f83",
+        "043ab2e2e5a95f96",
+        "11a1c1280097d787",
+        "8bc12f5dbd88bd40"
+      ]
+    },
+    {
+      "name": "source-types-core-errors-02",
+      "kind": "class syntax",
+      "group": "core/errors",
+      "typeIds": [
+        "bc87d66decb555ec",
+        "fa98cbd3c38f0724",
+        "7c3654b1c368cbbb",
+        "42d2d55c882e9281",
+        "0e12ee64bb96f70d",
+        "afc866bcc6e07d30"
+      ]
+    },
+    {
+      "name": "source-files-core-federation-01",
+      "kind": "file/include",
+      "group": "core/federation",
+      "sourcePaths": [
+        "core/federation/cross_mesh_router.cpp",
+        "core/federation/cross_mesh_router.hpp",
+        "core/federation/federation_handshake.cpp",
+        "core/federation/federation_handshake.hpp",
+        "core/federation/gateway.cpp",
+        "core/federation/gateway.hpp",
+        "core/federation/policy_federation.cpp",
+        "core/federation/policy_federation.hpp"
+      ]
+    },
+    {
+      "name": "source-types-core-federation-01",
+      "kind": "class syntax",
+      "group": "core/federation",
+      "typeIds": [
+        "709a9e5d7cb803c1",
+        "6c5eb4a34977160f",
+        "e835ebf358ed0abb",
+        "45d9abfa64f2e0cc",
+        "52d9effbea11ca5d",
+        "8dfaed27a7c18e9a"
+      ]
+    },
+    {
+      "name": "source-types-core-federation-02",
+      "kind": "class syntax",
+      "group": "core/federation",
+      "typeIds": [
+        "eef73a499d7baebe",
+        "57c17fcb899a2d3a",
+        "29b5b2c29e04a60c",
+        "6d52fd78b405270a",
+        "d01cf43856483732",
+        "078c1bbb25af2da0"
+      ]
+    },
+    {
+      "name": "source-types-core-federation-03",
+      "kind": "class syntax",
+      "group": "core/federation",
+      "typeIds": [
+        "f5508160b0b4fac2",
+        "93a1c68ccc6bc8af",
+        "9e793b60e8e9683e",
+        "74c521895493df78",
+        "e9378af2c5ef3c4d",
+        "3a34af87bf8404e5"
+      ]
+    },
+    {
+      "name": "source-types-core-federation-04",
+      "kind": "class syntax",
+      "group": "core/federation",
+      "typeIds": [
+        "1abca7a749defc64",
+        "a11fde51236f06bf",
+        "bb286e66d0d511fc",
+        "4071ad8ce6f51d2a",
+        "b1013430458b4b93",
+        "2e35b1a580e3ded3"
+      ]
+    },
+    {
+      "name": "source-types-core-federation-05",
+      "kind": "class syntax",
+      "group": "core/federation",
+      "typeIds": [
+        "4fad3352344227d5",
+        "dcc698734358d06e"
+      ]
+    },
+    {
+      "name": "source-files-core-fsm-01",
+      "kind": "file/include",
+      "group": "core/fsm",
+      "sourcePaths": [
+        "core/fsm/fsm.cpp",
+        "core/fsm/fsm.hpp",
+        "core/fsm/node_lifecycle_fsm.cpp",
+        "core/fsm/node_lifecycle_fsm.hpp"
+      ]
+    },
+    {
+      "name": "source-types-core-fsm-01",
+      "kind": "class syntax",
+      "group": "core/fsm",
+      "typeIds": [
+        "46fa5e28416616fe",
+        "62c92ee79718e557",
+        "9c7e1ddcfe919f13",
+        "178c5b80f4fa6e91",
+        "e76e786b54ab322c",
+        "77915e47f11d8edf"
+      ]
+    },
+    {
+      "name": "source-types-core-fsm-02",
+      "kind": "class syntax",
+      "group": "core/fsm",
+      "typeIds": [
+        "5eab0a0957c6c2ce",
+        "c4a4acdb288c5759"
+      ]
+    },
+    {
+      "name": "source-files-core-genesis-01",
+      "kind": "file/include",
+      "group": "core/genesis",
+      "sourcePaths": [
+        "core/genesis/bootstrap_slot.cpp",
+        "core/genesis/bootstrap_slot.hpp",
+        "core/genesis/genesis.cpp",
+        "core/genesis/genesis.hpp",
+        "core/genesis/genesis_manifest.cpp",
+        "core/genesis/genesis_manifest.hpp",
+        "core/genesis/recovery_engine.cpp",
+        "core/genesis/recovery_engine.hpp",
+        "core/genesis/recovery_package.cpp",
+        "core/genesis/recovery_package.hpp",
+        "core/genesis/root_session.cpp",
+        "core/genesis/root_session.hpp"
+      ]
+    },
+    {
+      "name": "source-types-core-genesis-01",
+      "kind": "class syntax",
+      "group": "core/genesis",
+      "typeIds": [
+        "7d14fb7c8951e498",
+        "64c54f80e9d6e301",
+        "95e8dc4e8984a00a",
+        "4db07b7f0d51e19e",
+        "b5fae81644147162",
+        "c025a26b3cc20030"
+      ]
+    },
+    {
+      "name": "source-types-core-genesis-02",
+      "kind": "class syntax",
+      "group": "core/genesis",
+      "typeIds": [
+        "1837e536234ada06",
+        "ae44abdc2ffe8003",
+        "5099647002c409d6",
+        "62a8a10efbfe2137",
+        "6e89efe1a8a23c26",
+        "0089c4bfa6f58421"
+      ]
+    },
+    {
+      "name": "source-types-core-genesis-03",
+      "kind": "class syntax",
+      "group": "core/genesis",
+      "typeIds": [
+        "dc269b73ba2475e4",
+        "ae64434efa46957e",
+        "82b86cf05d21ac2a",
+        "9f992ce60b20ab29",
+        "b99f937f35b247d5",
+        "5e0565fbf8c7cb42"
+      ]
+    },
+    {
+      "name": "source-types-core-genesis-04",
+      "kind": "class syntax",
+      "group": "core/genesis",
+      "typeIds": [
+        "301f42bdf3907ab9",
+        "9226ae2c764ca1b1",
+        "40cf8de5b24386ea",
+        "0e5b243a39822833",
+        "355dd632408bbfd1",
+        "dcb34fe8e28dcddc"
+      ]
+    },
+    {
+      "name": "source-types-core-genesis-05",
+      "kind": "class syntax",
+      "group": "core/genesis",
+      "typeIds": [
+        "2cd0bbabf77b2f03",
+        "3bcdab23a66934cf",
+        "16d60368c84f355a",
+        "cf4fd7f306080eea",
+        "b8ce5c0d9ed40a8b",
+        "dae3e37587933978"
+      ]
+    },
+    {
+      "name": "source-types-core-genesis-06",
+      "kind": "class syntax",
+      "group": "core/genesis",
+      "typeIds": [
+        "6259ea04fcb91947",
+        "0ec551f735a66018"
+      ]
+    },
+    {
+      "name": "source-files-core-governance-01",
+      "kind": "file/include",
+      "group": "core/governance",
+      "sourcePaths": [
+        "core/governance/governance.cpp",
+        "core/governance/governance.hpp"
+      ]
+    },
+    {
+      "name": "source-types-core-governance-01",
+      "kind": "class syntax",
+      "group": "core/governance",
+      "typeIds": [
+        "8354e4139b6c0c24",
+        "4a51b6e0369731ee",
+        "b5cd2734acd23a23",
+        "9af7c62c3f2b23fc",
+        "1ebfdc8a229c929d",
+        "da83863286144842"
+      ]
+    },
+    {
+      "name": "source-types-core-governance-02",
+      "kind": "class syntax",
+      "group": "core/governance",
+      "typeIds": [
+        "b3a639f09771bafd",
+        "94622f256566eba7",
+        "415a6f7d2f56b73d",
+        "93bd377a9e282fbc",
+        "050d5b06e3131eae",
+        "fcd4ce04e0be3468"
+      ]
+    },
+    {
+      "name": "source-types-core-governance-03",
+      "kind": "class syntax",
+      "group": "core/governance",
+      "typeIds": [
+        "e4aa51ff86ff1721",
+        "00bb6ee58604e9fd"
+      ]
+    },
+    {
+      "name": "source-files-core-identity-01",
+      "kind": "file/include",
+      "group": "core/identity",
+      "sourcePaths": [
+        "core/identity/identity.cpp",
+        "core/identity/identity.hpp"
+      ]
+    },
+    {
+      "name": "source-types-core-identity-01",
+      "kind": "class syntax",
+      "group": "core/identity",
+      "typeIds": [
+        "2f393bd5aa0fe076",
+        "bb2395ff45922ad6",
+        "995024bebfd2ba8f",
+        "8919f5ed64e61cc3"
+      ]
+    },
+    {
+      "name": "source-files-core-intent-01",
+      "kind": "file/include",
+      "group": "core/intent",
+      "sourcePaths": [
+        "core/intent/intent.h"
+      ]
+    },
+    {
+      "name": "source-types-core-intent-01",
+      "kind": "class syntax",
+      "group": "core/intent",
+      "typeIds": [
+        "d062442078f2ae59",
+        "81a4c78dd9b70c40"
+      ]
+    },
+    {
+      "name": "source-files-core-join-01",
+      "kind": "file/include",
+      "group": "core/join",
+      "sourcePaths": [
+        "core/join/join_protocol.cpp",
+        "core/join/join_protocol.hpp",
+        "core/join/join_service.cpp",
+        "core/join/join_service.hpp"
+      ]
+    },
+    {
+      "name": "source-types-core-join-01",
+      "kind": "class syntax",
+      "group": "core/join",
+      "typeIds": [
+        "82ea653f48fd1b72",
+        "2113be0b48dc3c7e",
+        "6019c9452550a4ce",
+        "81d4e8b49c31e631",
+        "ce6ad411eb1b5f22",
+        "fb7bd8ede1f9a0b0"
+      ]
+    },
+    {
+      "name": "source-types-core-join-02",
+      "kind": "class syntax",
+      "group": "core/join",
+      "typeIds": [
+        "b76d0c0a8a40b82d",
+        "200a1d0d52e3934d",
+        "2627f25d972ad586",
+        "1b75cdda144c4e01"
+      ]
+    },
+    {
+      "name": "source-files-core-mesh-01",
+      "kind": "file/include",
+      "group": "core/mesh",
+      "sourcePaths": [
+        "core/mesh/mesh_fsm.cpp",
+        "core/mesh/mesh_fsm.hpp",
+        "core/mesh/mesh_manager.cpp",
+        "core/mesh/mesh_manager.hpp",
+        "core/mesh/mesh_resolver.hpp",
+        "core/mesh/mesh_state.hpp"
+      ]
+    },
+    {
+      "name": "source-types-core-mesh-01",
+      "kind": "class syntax",
+      "group": "core/mesh",
+      "typeIds": [
+        "884b1556d1d32ce3",
+        "71b45133d9834e63",
+        "dcdfa3b36d6706a8",
+        "ebc82034cbe90960",
+        "ee4edd58cef9d410",
+        "5af42e63ad10b470"
+      ]
+    },
+    {
+      "name": "source-types-core-mesh-02",
+      "kind": "class syntax",
+      "group": "core/mesh",
+      "typeIds": [
+        "2abbca72ed9bc3bc",
+        "620aba702eaff587",
+        "5605166db2ab32c8",
+        "ccbf030f6c056d2c",
+        "b6fbdb1275fb8d49",
+        "5bb757af91f69310"
+      ]
+    },
+    {
+      "name": "source-files-core-network-01",
+      "kind": "file/include",
+      "group": "core/network",
+      "sourcePaths": [
+        "core/network/bootstrap/peer_cache.hpp",
+        "core/network/bootstrap/seed_resolver.hpp",
+        "core/network/connection_manager.cpp",
+        "core/network/connection_manager.hpp",
+        "core/network/dns.cpp",
+        "core/network/dns.hpp",
+        "core/network/ice/ice_candidate.cpp",
+        "core/network/ice/ice_candidate.hpp",
+        "core/network/interface.cpp",
+        "core/network/interface.hpp",
+        "core/network/listener_bindings.cpp",
+        "core/network/listener_bindings.hpp",
+        "core/network/nat_detect.cpp",
+        "core/network/nat_detect.hpp",
+        "core/network/packet_dispatcher.cpp",
+        "core/network/packet_dispatcher.hpp",
+        "core/network/port_check.cpp",
+        "core/network/port_check.hpp"
+      ]
+    },
+    {
+      "name": "source-files-core-network-02",
+      "kind": "file/include",
+      "group": "core/network",
+      "sourcePaths": [
+        "core/network/public_ip.cpp",
+        "core/network/public_ip.hpp",
+        "core/network/raw_protocol_handler.hpp",
+        "core/network/relay/relay_service.cpp",
+        "core/network/relay/relay_service.hpp",
+        "core/network/stun/stun_client.cpp",
+        "core/network/stun/stun_client.hpp",
+        "core/network/sync/anti_entropy.cpp",
+        "core/network/sync/anti_entropy.hpp",
+        "core/network/sync/membership_sync.cpp",
+        "core/network/sync/membership_sync.hpp",
+        "core/network/sync/merkle_tree.cpp",
+        "core/network/sync/merkle_tree.hpp",
+        "core/network/sync/sync_backend.cpp",
+        "core/network/sync/sync_backend.hpp",
+        "core/network/sync/sync_errors.hpp",
+        "core/network/sync/sync_service.cpp",
+        "core/network/sync/sync_service.hpp"
+      ]
+    },
+    {
+      "name": "source-files-core-network-03",
+      "kind": "file/include",
+      "group": "core/network",
+      "sourcePaths": [
+        "core/network/sync/version_vector.cpp",
+        "core/network/sync/version_vector.hpp",
+        "core/network/tcp/connector.hpp",
+        "core/network/tcp/listener.hpp",
+        "core/network/tcp/session.hpp",
+        "core/network/transport/address_resolver.hpp",
+        "core/network/transport/dispatcher.hpp",
+        "core/network/transport/selector.hpp",
+        "core/network/turn/turn_client.cpp",
+        "core/network/turn/turn_client.hpp",
+        "core/network/udp/discovery.hpp",
+        "core/network/udp/gossip.hpp",
+        "core/network/udp/heartbeat.cpp",
+        "core/network/udp/heartbeat.hpp",
+        "core/network/udp/heartbeat_service.cpp",
+        "core/network/udp/heartbeat_service.hpp",
+        "core/network/udp/udp_transport.cpp",
+        "core/network/udp/udp_transport.hpp"
+      ]
+    },
+    {
+      "name": "source-files-core-network-04",
+      "kind": "file/include",
+      "group": "core/network",
+      "sourcePaths": [
+        "core/network/udp_server.cpp",
+        "core/network/udp_server.hpp"
+      ]
+    },
+    {
+      "name": "source-types-core-network-01",
+      "kind": "class syntax",
+      "group": "core/network",
+      "typeIds": [
+        "bcf800837998a650",
+        "b892cf5ffb1b8a8d",
+        "1e319a172f4430c9",
+        "5593ded5fcf818c9",
+        "5e0d0b722d4e4623",
+        "d6e88bbb429deb6d"
+      ]
+    },
+    {
+      "name": "source-types-core-network-02",
+      "kind": "class syntax",
+      "group": "core/network",
+      "typeIds": [
+        "65405fd8d2a9fe96",
+        "1d4e10b16388ec3a",
+        "05ff00213ad6b15d",
+        "4868f7d8e363e5b6",
+        "e2ff9004cdca4ea6",
+        "7259370874b9e541"
+      ]
+    },
+    {
+      "name": "source-types-core-network-03",
+      "kind": "class syntax",
+      "group": "core/network",
+      "typeIds": [
+        "a54fd06337e63565",
+        "3ba4e5e9ad8dff46",
+        "ffb8339baa891d86",
+        "27b592765b395dff",
+        "941cd3c064ad7dbe",
+        "040f05e2fe5e0ec3"
+      ]
+    },
+    {
+      "name": "source-types-core-network-04",
+      "kind": "class syntax",
+      "group": "core/network",
+      "typeIds": [
+        "d16c93e3f280cfcd",
+        "129e1720b6da7946",
+        "57129867483452fe",
+        "1ca2a1a62b732e38",
+        "f2c0bc693501cabd",
+        "69bb4ae8e9a9cbae"
+      ]
+    },
+    {
+      "name": "source-types-core-network-05",
+      "kind": "class syntax",
+      "group": "core/network",
+      "typeIds": [
+        "53603b7e08ca36c2",
+        "e24386d158fd4ced",
+        "8aadc030334db37a",
+        "2761c32926539ac0",
+        "ce0bc4f048d468d4",
+        "44103ecd54d4fbc0"
+      ]
+    },
+    {
+      "name": "source-types-core-network-06",
+      "kind": "class syntax",
+      "group": "core/network",
+      "typeIds": [
+        "d5d301a161a24fe3",
+        "f43adc812847858c",
+        "62bf3d79cfefcdab",
+        "9956932250260faa",
+        "7e1aa50c1243dc7d",
+        "731c3f3716fc642a"
+      ]
+    },
+    {
+      "name": "source-types-core-network-07",
+      "kind": "class syntax",
+      "group": "core/network",
+      "typeIds": [
+        "232ef207fed5ca62",
+        "a9816fbe3ffdd803",
+        "50ca52610fec1219",
+        "00c8bbfcd25d5db2",
+        "296f2524f6c648a7",
+        "130b9b938c076809"
+      ]
+    },
+    {
+      "name": "source-types-core-network-08",
+      "kind": "class syntax",
+      "group": "core/network",
+      "typeIds": [
+        "35b00eae4dad8b3b",
+        "b5734977fc42ad1a",
+        "8d67ed3756dfa66f",
+        "dbed41e089bf3e4e",
+        "95cd23028885f06c",
+        "2ad300c9e6ed9175"
+      ]
+    },
+    {
+      "name": "source-types-core-network-09",
+      "kind": "class syntax",
+      "group": "core/network",
+      "typeIds": [
+        "e662872a79712062",
+        "95049883edefb6d4",
+        "94af5cbf6eeef08b",
+        "f34a0296d180354a",
+        "8ffa3507eaafa65a",
+        "5881ac2d709e9b63"
+      ]
+    },
+    {
+      "name": "source-types-core-network-10",
+      "kind": "class syntax",
+      "group": "core/network",
+      "typeIds": [
+        "558d62e19fb3a2d1",
+        "3f9e4aa612c17b0e",
+        "5a1bbf5b779ebd14",
+        "403e6ce1db503dc4",
+        "bd91980516f50a8d",
+        "0bcf938fce0f062d"
+      ]
+    },
+    {
+      "name": "source-types-core-network-11",
+      "kind": "class syntax",
+      "group": "core/network",
+      "typeIds": [
+        "efa483d6631f48f1",
+        "51ca515407f2b30d",
+        "8d40358d109926a5"
+      ]
+    },
+    {
+      "name": "source-files-core-observability-01",
+      "kind": "file/include",
+      "group": "core/observability",
+      "sourcePaths": [
+        "core/observability/http_server.cpp",
+        "core/observability/http_server.hpp",
+        "core/observability/metrics_server.cpp",
+        "core/observability/metrics_server.hpp",
+        "core/observability/otlp_exporter.cpp",
+        "core/observability/otlp_exporter.hpp"
+      ]
+    },
+    {
+      "name": "source-types-core-observability-01",
+      "kind": "class syntax",
+      "group": "core/observability",
+      "typeIds": [
+        "4f3fe0c3fa91d299",
+        "c1929817079beb53",
+        "fbfcf40cba16c1a0",
+        "ffb06a8c0d10a355",
+        "f85281694d64f0d8",
+        "5a05ba84f8e8b4b4"
+      ]
+    },
+    {
+      "name": "source-types-core-observability-02",
+      "kind": "class syntax",
+      "group": "core/observability",
+      "typeIds": [
+        "1da846ca640f9ed1",
+        "fa4159d0802bd3b4"
+      ]
+    },
+    {
+      "name": "source-files-core-opcode-01",
+      "kind": "file/include",
+      "group": "core/opcode",
+      "sourcePaths": [
+        "core/opcode/opcode.h",
+        "core/opcode/opcode_registry.cpp",
+        "core/opcode/opcode_registry.hpp"
+      ]
+    },
+    {
+      "name": "source-types-core-opcode-01",
+      "kind": "class syntax",
+      "group": "core/opcode",
+      "typeIds": [
+        "d1d0bc824f072585",
+        "c849713cb943d769",
+        "db16bbf166f65dbb",
+        "bc4cc045edd60b34",
+        "772f62ff5bf4286d"
+      ]
+    },
+    {
+      "name": "source-files-core-recovery-01",
+      "kind": "file/include",
+      "group": "core/recovery",
+      "sourcePaths": [
+        "core/recovery/crl.cpp",
+        "core/recovery/crl.hpp"
+      ]
+    },
+    {
+      "name": "source-types-core-recovery-01",
+      "kind": "class syntax",
+      "group": "core/recovery",
+      "typeIds": [
+        "c6a4daac746a3c65",
+        "8d4065b1a4e13c9e",
+        "f9acabe29d4a1c23",
+        "eadc16a7013bb144"
+      ]
+    },
+    {
+      "name": "source-files-core-runtime-01",
+      "kind": "file/include",
+      "group": "core/runtime",
+      "sourcePaths": [
+        "core/runtime/action_executor.cpp",
+        "core/runtime/action_executor.hpp",
+        "core/runtime/authority_mesh_service.cpp",
+        "core/runtime/authority_mesh_service.hpp",
+        "core/runtime/contract_interface.hpp",
+        "core/runtime/contract_registry.cpp",
+        "core/runtime/contract_registry.hpp",
+        "core/runtime/contract_registry_service.cpp",
+        "core/runtime/contract_registry_service.hpp",
+        "core/runtime/contracts/bootstrap_contract.cpp",
+        "core/runtime/contracts/bootstrap_contract.hpp",
+        "core/runtime/contracts/deployment_contract.cpp",
+        "core/runtime/contracts/deployment_contract.hpp",
+        "core/runtime/contracts/echo_contract.hpp",
+        "core/runtime/contracts/file_contract.cpp",
+        "core/runtime/contracts/file_contract.hpp",
+        "core/runtime/contracts/governance_contract.cpp",
+        "core/runtime/contracts/governance_contract.hpp"
+      ]
+    },
+    {
+      "name": "source-files-core-runtime-02",
+      "kind": "file/include",
+      "group": "core/runtime",
+      "sourcePaths": [
+        "core/runtime/contracts/join_contract.cpp",
+        "core/runtime/contracts/join_contract.hpp",
+        "core/runtime/contracts/process_contract.cpp",
+        "core/runtime/contracts/process_contract.hpp",
+        "core/runtime/contracts/recovery_contract.cpp",
+        "core/runtime/contracts/recovery_contract.hpp",
+        "core/runtime/contracts/trust_contract.cpp",
+        "core/runtime/contracts/trust_contract.hpp",
+        "core/runtime/dispatcher.cpp",
+        "core/runtime/dispatcher.hpp",
+        "core/runtime/event_bus.cpp",
+        "core/runtime/event_bus.hpp",
+        "core/runtime/event_registry_service.cpp",
+        "core/runtime/event_registry_service.hpp",
+        "core/runtime/event_store.cpp",
+        "core/runtime/event_store.hpp",
+        "core/runtime/execution_engine.cpp",
+        "core/runtime/execution_engine.hpp"
+      ]
+    },
+    {
+      "name": "source-files-core-runtime-03",
+      "kind": "file/include",
+      "group": "core/runtime",
+      "sourcePaths": [
+        "core/runtime/governance_middleware_service.cpp",
+        "core/runtime/governance_middleware_service.hpp",
+        "core/runtime/history.cpp",
+        "core/runtime/history.hpp",
+        "core/runtime/middleware.cpp",
+        "core/runtime/middleware.hpp",
+        "core/runtime/middleware_pipeline.cpp",
+        "core/runtime/middleware_pipeline.hpp",
+        "core/runtime/node_runtime.cpp",
+        "core/runtime/node_runtime.hpp",
+        "core/runtime/output_manager.cpp",
+        "core/runtime/output_manager.hpp",
+        "core/runtime/plan_executor.cpp",
+        "core/runtime/plan_executor.hpp",
+        "core/runtime/policy_middleware.cpp",
+        "core/runtime/policy_middleware.hpp",
+        "core/runtime/protocol_service.cpp",
+        "core/runtime/protocol_service.hpp"
+      ]
+    },
+    {
+      "name": "source-files-core-runtime-04",
+      "kind": "file/include",
+      "group": "core/runtime",
+      "sourcePaths": [
+        "core/runtime/recovery_trust_service.cpp",
+        "core/runtime/recovery_trust_service.hpp",
+        "core/runtime/runtime_bridge.cpp",
+        "core/runtime/runtime_bridge.hpp",
+        "core/runtime/runtime_context.cpp",
+        "core/runtime/runtime_context.hpp",
+        "core/runtime/runtime_kernel.cpp",
+        "core/runtime/runtime_kernel.hpp",
+        "core/runtime/runtime_kernel_service.cpp",
+        "core/runtime/runtime_kernel_service.hpp",
+        "core/runtime/runtime_request.hpp",
+        "core/runtime/runtime_types.hpp",
+        "core/runtime/scheduler.cpp",
+        "core/runtime/scheduler.hpp",
+        "core/runtime/service_registry.hpp",
+        "core/runtime/services/audit_service.hpp",
+        "core/runtime/services/clock_service.hpp",
+        "core/runtime/services/crypto_service.hpp"
+      ]
+    },
+    {
+      "name": "source-files-core-runtime-05",
+      "kind": "file/include",
+      "group": "core/runtime",
+      "sourcePaths": [
+        "core/runtime/services/file_service.hpp",
+        "core/runtime/services/history_service.hpp",
+        "core/runtime/services/identity_service.hpp",
+        "core/runtime/services/logger_service.hpp",
+        "core/runtime/services/metrics_service.hpp",
+        "core/runtime/services/network_service.hpp",
+        "core/runtime/services/random_service.hpp",
+        "core/runtime/services/scheduler_service.hpp",
+        "core/runtime/services/storage_service.hpp",
+        "core/runtime/services/transport_service.hpp",
+        "core/runtime/services/vault_service.hpp",
+        "core/runtime/session_manager_service.cpp",
+        "core/runtime/session_manager_service.hpp",
+        "core/runtime/span.hpp",
+        "core/runtime/structured_logger.cpp",
+        "core/runtime/structured_logger.hpp",
+        "core/runtime/sync_delta_service.cpp",
+        "core/runtime/sync_delta_service.hpp"
+      ]
+    },
+    {
+      "name": "source-files-core-runtime-06",
+      "kind": "file/include",
+      "group": "core/runtime",
+      "sourcePaths": [
+        "core/runtime/telemetry.cpp",
+        "core/runtime/telemetry.hpp",
+        "core/runtime/telemetry_service.cpp",
+        "core/runtime/telemetry_service.hpp",
+        "core/runtime/wasm/wasm_host_functions.cpp",
+        "core/runtime/wasm/wasm_runtime.cpp"
+      ]
+    },
+    {
+      "name": "source-types-core-runtime-01",
+      "kind": "class syntax",
+      "group": "core/runtime",
+      "typeIds": [
+        "4bb38054880537ce",
+        "6c2e6ba842445c4e",
+        "fb38b90ca91e45a1",
+        "82161339f2542389",
+        "6b2519bc623632df",
+        "6d63f512a26f557b"
+      ]
+    },
+    {
+      "name": "source-types-core-runtime-02",
+      "kind": "class syntax",
+      "group": "core/runtime",
+      "typeIds": [
+        "5961d24234db595d",
+        "b9f9e284d8fd9aeb",
+        "870444bf2f2d18c6",
+        "899459492aa9be0b",
+        "3757158ea2b3639b",
+        "675b286799d7d59b"
+      ]
+    },
+    {
+      "name": "source-types-core-runtime-03",
+      "kind": "class syntax",
+      "group": "core/runtime",
+      "typeIds": [
+        "ee4a719c0e124f93",
+        "5d881674d357db89",
+        "1c4ed77e696f96cc",
+        "79c36f7a3d5310b2",
+        "6121ecd4f040e661",
+        "f7a7423939b30c9f"
+      ]
+    },
+    {
+      "name": "source-types-core-runtime-04",
+      "kind": "class syntax",
+      "group": "core/runtime",
+      "typeIds": [
+        "10bbcc56f200f6e6",
+        "6addc41c83abe4fd",
+        "6744fc690d4e19d8",
+        "7fb9e7196e2fa8e7",
+        "97f675c8b6e54011",
+        "834d2407f5f8ea95"
+      ]
+    },
+    {
+      "name": "source-types-core-runtime-05",
+      "kind": "class syntax",
+      "group": "core/runtime",
+      "typeIds": [
+        "f61d02adf5b0ab5b",
+        "b84c7a23f40b1987",
+        "2b900a91f434e8b5",
+        "4aec8dc40c54bd22",
+        "4350a9de2173b52d",
+        "ac765552030e500f"
+      ]
+    },
+    {
+      "name": "source-types-core-runtime-06",
+      "kind": "class syntax",
+      "group": "core/runtime",
+      "typeIds": [
+        "2d1b2fadf1ffd1ac",
+        "980b91770fd08f27",
+        "9def04aa54b46127",
+        "ae4f756f56dbacc0",
+        "12297d99cda22d07",
+        "f412604fefe4dc39"
+      ]
+    },
+    {
+      "name": "source-types-core-runtime-07",
+      "kind": "class syntax",
+      "group": "core/runtime",
+      "typeIds": [
+        "99864942f282ce28",
+        "4fbde2c0866e860a",
+        "ffb3640d301bc130",
+        "9fc2cc35a24fbb90",
+        "9add0a2142721c00",
+        "5c3474b5b289a3b8"
+      ]
+    },
+    {
+      "name": "source-types-core-runtime-08",
+      "kind": "class syntax",
+      "group": "core/runtime",
+      "typeIds": [
+        "41e9021dcedcfc51",
+        "330619aba6ee7b3e",
+        "a19491bbd9f2122b",
+        "6de96da67048b860",
+        "9cd61aa49bd79764",
+        "26bf2537295f2c54"
+      ]
+    },
+    {
+      "name": "source-types-core-runtime-09",
+      "kind": "class syntax",
+      "group": "core/runtime",
+      "typeIds": [
+        "b9311eaddb3b1b68",
+        "61182162a825673b",
+        "4f6a53d50c199b89",
+        "17e0ff63eb9a766b",
+        "a6b6196328d5c1a2",
+        "9076b06ea2ddb74c"
+      ]
+    },
+    {
+      "name": "source-types-core-runtime-10",
+      "kind": "class syntax",
+      "group": "core/runtime",
+      "typeIds": [
+        "f45adb73f3cb21bd",
+        "096ee9b1dd6b2012",
+        "fea28008f943c1c1",
+        "ae42a17f39588ae2",
+        "9a9bc8d6b5f67f7a",
+        "1d5b4b66df4ff8fa"
+      ]
+    },
+    {
+      "name": "source-types-core-runtime-11",
+      "kind": "class syntax",
+      "group": "core/runtime",
+      "typeIds": [
+        "5efb350db195d1e2",
+        "750de97331b577b0",
+        "4275c4887dbe55d8",
+        "bb4c1a27c29ca98f",
+        "cd6005b046aa2a2c",
+        "7a258a18e2362b6c"
+      ]
+    },
+    {
+      "name": "source-types-core-runtime-12",
+      "kind": "class syntax",
+      "group": "core/runtime",
+      "typeIds": [
+        "be4f63c28ba8ecd4",
+        "7de81cffab18c07d",
+        "ca5a365a8a5d575d",
+        "24e41aca7a828b8d",
+        "1511e29274bc49b1",
+        "13b4ea93c6a33047"
+      ]
+    },
+    {
+      "name": "source-types-core-runtime-13",
+      "kind": "class syntax",
+      "group": "core/runtime",
+      "typeIds": [
+        "15339be5126aa5d4",
+        "64ce9da5b1a4624e",
+        "80d745f7cc8493ce",
+        "132126ca3069abdc",
+        "d30cda816ffe0eb2",
+        "878d87f523b20914"
+      ]
+    },
+    {
+      "name": "source-types-core-runtime-14",
+      "kind": "class syntax",
+      "group": "core/runtime",
+      "typeIds": [
+        "b38785a1f6e25359",
+        "9fcc1b60a29916c5",
+        "d1bdb703642d7fa7",
+        "9d095009cef3f971",
+        "1ef8a0d3023900c6",
+        "9caa699d5e65ce40"
+      ]
+    },
+    {
+      "name": "source-types-core-runtime-15",
+      "kind": "class syntax",
+      "group": "core/runtime",
+      "typeIds": [
+        "0b1626f65a7003da",
+        "5368010d6a2d7e22",
+        "856b3771c3dff8b5",
+        "c1c9471ca2430809",
+        "741563154f8c8cb0",
+        "85d96a4d0f4ce049"
+      ]
+    },
+    {
+      "name": "source-types-core-runtime-16",
+      "kind": "class syntax",
+      "group": "core/runtime",
+      "typeIds": [
+        "86061e6b31546175",
+        "021bca392312dfcc",
+        "4e2aaaee7996fad7",
+        "de8513d59f258586",
+        "c9f719c45fddac23",
+        "6cdb3f922850ee92"
+      ]
+    },
+    {
+      "name": "source-types-core-runtime-17",
+      "kind": "class syntax",
+      "group": "core/runtime",
+      "typeIds": [
+        "24a5ab34290dd2f0",
+        "167b4a4e9cb32feb",
+        "e25ff447803038a4",
+        "23f89940804951d7",
+        "438e3a533a69afee",
+        "be6469d9a4fb2b0a"
+      ]
+    },
+    {
+      "name": "source-types-core-runtime-18",
+      "kind": "class syntax",
+      "group": "core/runtime",
+      "typeIds": [
+        "425bed9ca1d544c9",
+        "c7492be4a2d7b936",
+        "b588df597290b858",
+        "597a40ebee8530fd",
+        "2d1937c550d25f43",
+        "37dba832537460bc"
+      ]
+    },
+    {
+      "name": "source-types-core-runtime-19",
+      "kind": "class syntax",
+      "group": "core/runtime",
+      "typeIds": [
+        "3c0b0e5807449aa4",
+        "0e87b7c8342cf7cd",
+        "969e3b4ab31b96f9",
+        "954aa4bf9bcf26df",
+        "a401e38e4d020f8e",
+        "df95c7ae73e48c46"
+      ]
+    },
+    {
+      "name": "source-types-core-runtime-20",
+      "kind": "class syntax",
+      "group": "core/runtime",
+      "typeIds": [
+        "3e328f557e280b68",
+        "0ad02fb2c84eaa9e",
+        "03def2dbaf34b5e8",
+        "7f4f1567998fa919",
+        "cde6989a911d459b",
+        "f50d7f5e5579c7d9"
+      ]
+    },
+    {
+      "name": "source-types-core-runtime-21",
+      "kind": "class syntax",
+      "group": "core/runtime",
+      "typeIds": [
+        "03f33e4df7aa5022",
+        "d7f28fd4925f702b",
+        "f70187a5ce31737b",
+        "495c759a33cfdf2d",
+        "e6a27ff0b6bd1727",
+        "4335ae4de145d151"
+      ]
+    },
+    {
+      "name": "source-types-core-runtime-22",
+      "kind": "class syntax",
+      "group": "core/runtime",
+      "typeIds": [
+        "d923697576013eb5",
+        "ba00399d33d16b12",
+        "ca0bac799ee4ead2",
+        "cbd72cf145833cb1",
+        "3aa1ab37afb14a98",
+        "f0e245292c3a87f2"
+      ]
+    },
+    {
+      "name": "source-types-core-runtime-23",
+      "kind": "class syntax",
+      "group": "core/runtime",
+      "typeIds": [
+        "3bc7a72ddf379cf4",
+        "984932bf162e7031",
+        "ec16351113961c13",
+        "c9283b2116a06c94",
+        "db954ccf3a81a0d3",
+        "585a635d5f028bfc"
+      ]
+    },
+    {
+      "name": "source-types-core-runtime-24",
+      "kind": "class syntax",
+      "group": "core/runtime",
+      "typeIds": [
+        "3cad2fb44ed58910",
+        "b67d08eb58066194",
+        "1e4113850072cd3e",
+        "52e16853fbbabbb9",
+        "5c909a77e2011685",
+        "b82090b72b9d32ab"
+      ]
+    },
+    {
+      "name": "source-types-core-runtime-25",
+      "kind": "class syntax",
+      "group": "core/runtime",
+      "typeIds": [
+        "d1a8a9a529fb8544",
+        "454c9805994a0535",
+        "ce8b39e03b1b57c5",
+        "1956c71b3f7e0338",
+        "f971012d19ad2665",
+        "7a05736a050a7b81"
+      ]
+    },
+    {
+      "name": "source-types-core-runtime-26",
+      "kind": "class syntax",
+      "group": "core/runtime",
+      "typeIds": [
+        "2948d0a8b6a36375",
+        "0e479284a2e521ed",
+        "3568ba3a121d4ddb",
+        "ad9f0a4cd34fbd56",
+        "edec953342d9e5b7",
+        "b0cc80e9e15eaa00"
+      ]
+    },
+    {
+      "name": "source-types-core-runtime-27",
+      "kind": "class syntax",
+      "group": "core/runtime",
+      "typeIds": [
+        "c561a2e44b175303",
+        "7c580c78f795c962",
+        "7ad04d85f169d113",
+        "ca42bb0024690904",
+        "f8e3100c3d584131",
+        "104b88300bee3f75"
+      ]
+    },
+    {
+      "name": "source-types-core-runtime-28",
+      "kind": "class syntax",
+      "group": "core/runtime",
+      "typeIds": [
+        "5e91b328caf0af24",
+        "d9672bc820119017",
+        "f9cc5f98ebf29ff9",
+        "0a7efd557fee58f5",
+        "961fe6df86a15ce0",
+        "f86da9f471c8e767"
+      ]
+    },
+    {
+      "name": "source-types-core-runtime-29",
+      "kind": "class syntax",
+      "group": "core/runtime",
+      "typeIds": [
+        "0d008b75bdced7a6",
+        "e1b5ce43f801ad0d",
+        "fa6bc99e3dce11c1",
+        "e675ccfe33b38a18",
+        "a9635e727bdce678",
+        "c5addfda714e8786"
+      ]
+    },
+    {
+      "name": "source-types-core-runtime-30",
+      "kind": "class syntax",
+      "group": "core/runtime",
+      "typeIds": [
+        "28049b9a62c2da59",
+        "1231b461dab64ec7",
+        "a681373b2cb98af7",
+        "167015682f53cc1a",
+        "1d3793911961a217",
+        "957e3bc365d43d42"
+      ]
+    },
+    {
+      "name": "source-types-core-runtime-31",
+      "kind": "class syntax",
+      "group": "core/runtime",
+      "typeIds": [
+        "ad53bae1e05158ab",
+        "0fe44aca8f401a17"
+      ]
+    },
+    {
+      "name": "source-files-core-select-01",
+      "kind": "file/include",
+      "group": "core/select",
+      "sourcePaths": [
+        "core/select/query_parser.cpp",
+        "core/select/query_parser.hpp",
+        "core/select/selector.cpp",
+        "core/select/selector.hpp"
+      ]
+    },
+    {
+      "name": "source-types-core-select-01",
+      "kind": "class syntax",
+      "group": "core/select",
+      "typeIds": [
+        "6c8162a469205361",
+        "bd766e1c06238c07",
+        "9098c595974280fa",
+        "dcb94475d4cef863",
+        "8038cb76201a0668",
+        "70991f6282904373"
+      ]
+    },
+    {
+      "name": "source-types-core-select-02",
+      "kind": "class syntax",
+      "group": "core/select",
+      "typeIds": [
+        "f4dabc4ba8e4aa08",
+        "2fa4eecbd724cc21",
+        "a1a3f6c83882cc35",
+        "5a3b461fbf2515e1",
+        "6b04abcabe3b9ec7"
+      ]
+    },
+    {
+      "name": "source-files-core-session-01",
+      "kind": "file/include",
+      "group": "core/session",
+      "sourcePaths": [
+        "core/session/channel.cpp",
+        "core/session/channel.hpp",
+        "core/session/session.cpp",
+        "core/session/session.h",
+        "core/session/session.hpp",
+        "core/session/session_crypto_context.cpp",
+        "core/session/session_crypto_context.hpp",
+        "core/session/session_id.cpp",
+        "core/session/session_id.hpp",
+        "core/session/session_security.cpp",
+        "core/session/session_security.hpp"
+      ]
+    },
+    {
+      "name": "source-types-core-session-01",
+      "kind": "class syntax",
+      "group": "core/session",
+      "typeIds": [
+        "0ea7f96289804574",
+        "106eb5a4bc0920ac",
+        "2942c1caee93e1fd",
+        "4c2a1e96bfb3ac13",
+        "c6add5f8b9d96178",
+        "69ff8eae667a1412"
+      ]
+    },
+    {
+      "name": "source-types-core-session-02",
+      "kind": "class syntax",
+      "group": "core/session",
+      "typeIds": [
+        "67c152710e007e2f",
+        "0d8005f111ec7065",
+        "7b2a4630c93b9e58",
+        "d06f8c268fdf2262",
+        "86e877db4206cd16",
+        "567fce90b87f59cb"
+      ]
+    },
+    {
+      "name": "source-types-core-session-03",
+      "kind": "class syntax",
+      "group": "core/session",
+      "typeIds": [
+        "6bb1234cffed381c",
+        "e96b5a5116315c8b",
+        "f94834bd73491867",
+        "eae8c6a740189ee9",
+        "a65f67ccc3f5e566"
+      ]
+    },
+    {
+      "name": "source-files-core-state-01",
+      "kind": "file/include",
+      "group": "core/state",
+      "sourcePaths": [
+        "core/state/state.h"
+      ]
+    },
+    {
+      "name": "source-types-core-state-01",
+      "kind": "class syntax",
+      "group": "core/state",
+      "typeIds": [
+        "1c98e0fa82b030e9",
+        "e5cc7590d3bb003f"
+      ]
+    },
+    {
+      "name": "source-files-core-storage-01",
+      "kind": "file/include",
+      "group": "core/storage",
+      "sourcePaths": [
+        "core/storage/audit_store.cpp",
+        "core/storage/audit_store.hpp",
+        "core/storage/database.cpp",
+        "core/storage/database.hpp",
+        "core/storage/manifest_store.cpp",
+        "core/storage/manifest_store.hpp",
+        "core/storage/migration.cpp",
+        "core/storage/migration.hpp",
+        "core/storage/schemas.hpp",
+        "core/storage/sqlite_store.cpp",
+        "core/storage/sqlite_store.hpp",
+        "core/storage/store_id.hpp"
+      ]
+    },
+    {
+      "name": "source-types-core-storage-01",
+      "kind": "class syntax",
+      "group": "core/storage",
+      "typeIds": [
+        "cacca2b88978e609",
+        "8c9cf55c3d765d3b",
+        "824084c556af2b11",
+        "279285ddcd42aa1a",
+        "b721933b7c858aa5",
+        "553fb73e5f25aa42"
+      ]
+    },
+    {
+      "name": "source-types-core-storage-02",
+      "kind": "class syntax",
+      "group": "core/storage",
+      "typeIds": [
+        "d0f5bff2b4a1f9c5",
+        "8661eb33ce46ab7e",
+        "dbbee3d1dfb7c3c5",
+        "21e34155b26db1b8",
+        "69fb6176a5af0979",
+        "e1dc284bd8ea5568"
+      ]
+    },
+    {
+      "name": "source-types-core-storage-03",
+      "kind": "class syntax",
+      "group": "core/storage",
+      "typeIds": [
+        "413a0ec0722c93db",
+        "cc2a325c016b2e2e",
+        "31516fd60806e338",
+        "a65d0adb93d5149d"
+      ]
+    },
+    {
+      "name": "source-files-core-transport-01",
+      "kind": "file/include",
+      "group": "core/transport",
+      "sourcePaths": [
+        "core/transport/framing.cpp",
+        "core/transport/framing.hpp",
+        "core/transport/secure_session.cpp",
+        "core/transport/secure_session.hpp",
+        "core/transport/socket_platform.cpp",
+        "core/transport/socket_platform.hpp",
+        "core/transport/tcp_transport.cpp",
+        "core/transport/tcp_transport.hpp",
+        "core/transport/transport.cpp",
+        "core/transport/transport.hpp"
+      ]
+    },
+    {
+      "name": "source-types-core-transport-01",
+      "kind": "class syntax",
+      "group": "core/transport",
+      "typeIds": [
+        "244ae4da4c79fafc",
+        "d110e9f6900ebf63",
+        "2d76ae20aae51e63",
+        "6c76222d5dd259d8",
+        "f3e1f27e43610875",
+        "2e87e5ffac538432"
+      ]
+    },
+    {
+      "name": "source-types-core-transport-02",
+      "kind": "class syntax",
+      "group": "core/transport",
+      "typeIds": [
+        "632b463c7ebd17c0",
+        "2153aaa9930f4879",
+        "c89bc28ca8c11825",
+        "28f61fba8bd8059f",
+        "0e87eef08e1eb2f3",
+        "3ae377c728956685"
+      ]
+    },
+    {
+      "name": "source-types-core-transport-03",
+      "kind": "class syntax",
+      "group": "core/transport",
+      "typeIds": [
+        "9276d3c24a6a36d7",
+        "7ad680125f0cd2c9",
+        "3fee97dfcc253cf8"
+      ]
+    },
+    {
+      "name": "source-files-core-trust-01",
+      "kind": "file/include",
+      "group": "core/trust",
+      "sourcePaths": [
+        "core/trust/trust.cpp",
+        "core/trust/trust.hpp",
+        "core/trust/witness.cpp",
+        "core/trust/witness.hpp"
+      ]
+    },
+    {
+      "name": "source-types-core-trust-01",
+      "kind": "class syntax",
+      "group": "core/trust",
+      "typeIds": [
+        "390d47832ffc6717",
+        "4b11ed0a2e6fb91e",
+        "56e1c64e3ad9adac",
+        "084fe16d9df52e33",
+        "2e9d56190e358f3f",
+        "ff2b6b7e9636c653"
+      ]
+    },
+    {
+      "name": "source-types-core-trust-02",
+      "kind": "class syntax",
+      "group": "core/trust",
+      "typeIds": [
+        "4a8437fced1dd889",
+        "4dc02974a9bc537f",
+        "92ace53abe2bb457",
+        "7aa3eda31ddae528"
+      ]
+    },
+    {
+      "name": "source-files-examples-01",
+      "kind": "file/include",
+      "group": "examples",
+      "sourcePaths": [
+        "examples/runtime_embedding.cpp"
+      ]
+    },
+    {
+      "name": "source-types-examples-01",
+      "kind": "class syntax",
+      "group": "examples",
+      "typeIds": [
+        "8f98e0c59e1a0b4c"
+      ]
+    },
+    {
+      "name": "source-files-protocol-encryption-01",
+      "kind": "file/include",
+      "group": "protocol/encryption",
+      "sourcePaths": [
+        "protocol/encryption/encryption.cpp",
+        "protocol/encryption/encryption.h"
+      ]
+    },
+    {
+      "name": "source-types-protocol-encryption-01",
+      "kind": "class syntax",
+      "group": "protocol/encryption",
+      "typeIds": [
+        "59497500c2216bfd",
+        "5cb26dbdcfccb59a"
+      ]
+    },
+    {
+      "name": "source-files-protocol-packet-01",
+      "kind": "file/include",
+      "group": "protocol/packet",
+      "sourcePaths": [
+        "protocol/packet/packet.cpp",
+        "protocol/packet/packet.h",
+        "protocol/packet/packet_crypto.cpp",
+        "protocol/packet/packet_crypto.hpp",
+        "protocol/packet/packet_route.cpp",
+        "protocol/packet/packet_route.hpp"
+      ]
+    },
+    {
+      "name": "source-types-protocol-packet-01",
+      "kind": "class syntax",
+      "group": "protocol/packet",
+      "typeIds": [
+        "41b79a685a35e619",
+        "acbfe8c67d44482e",
+        "d5a7cfbe4b3d8c6f"
+      ]
+    },
+    {
+      "name": "source-files-protocol-replay-01",
+      "kind": "file/include",
+      "group": "protocol/replay",
+      "sourcePaths": [
+        "protocol/replay/replay.cpp",
+        "protocol/replay/replay.h"
+      ]
+    },
+    {
+      "name": "source-types-protocol-replay-01",
+      "kind": "class syntax",
+      "group": "protocol/replay",
+      "typeIds": [
+        "6a080520f99f7aad",
+        "7981fd1aa58c808c",
+        "074dd73891104cab"
+      ]
+    },
+    {
+      "name": "source-files-protocol-schema-01",
+      "kind": "file/include",
+      "group": "protocol/schema",
+      "sourcePaths": [
+        "protocol/schema/schema.cpp",
+        "protocol/schema/schema.h"
+      ]
+    },
+    {
+      "name": "source-types-protocol-schema-01",
+      "kind": "class syntax",
+      "group": "protocol/schema",
+      "typeIds": [
+        "d8da2b74e4f4b568",
+        "d44d3f7fb17d45b4"
+      ]
+    },
+    {
+      "name": "source-files-protocol-signing-01",
+      "kind": "file/include",
+      "group": "protocol/signing",
+      "sourcePaths": [
+        "protocol/signing/signing.cpp",
+        "protocol/signing/signing.h"
+      ]
+    },
+    {
+      "name": "source-types-protocol-signing-01",
+      "kind": "class syntax",
+      "group": "protocol/signing",
+      "typeIds": [
+        "d3956aeb01a6b4c5",
+        "80a14c1b7e131264",
+        "db5a5085e89f0858"
+      ]
+    },
+    {
+      "name": "source-files-providers-blake3-provider-01",
+      "kind": "file/include",
+      "group": "providers/blake3_provider",
+      "sourcePaths": [
+        "providers/blake3_provider/blake3_provider.cpp",
+        "providers/blake3_provider/blake3_provider.hpp"
+      ]
+    },
+    {
+      "name": "source-types-providers-blake3-provider-01",
+      "kind": "class syntax",
+      "group": "providers/blake3_provider",
+      "typeIds": [
+        "36251ab0b4e5e459"
+      ]
+    },
+    {
+      "name": "source-files-providers-suite1-classical-01",
+      "kind": "file/include",
+      "group": "providers/suite1_classical",
+      "sourcePaths": [
+        "providers/suite1_classical/suite1_classical_provider.cpp",
+        "providers/suite1_classical/suite1_classical_provider.hpp"
+      ]
+    },
+    {
+      "name": "source-files-providers-suite2-modern-01",
+      "kind": "file/include",
+      "group": "providers/suite2_modern",
+      "sourcePaths": [
+        "providers/suite2_modern/suite2_modern_provider.cpp",
+        "providers/suite2_modern/suite2_modern_provider.hpp"
+      ]
+    },
+    {
+      "name": "source-files-providers-suite3-purepqc-01",
+      "kind": "file/include",
+      "group": "providers/suite3_purepqc",
+      "sourcePaths": [
+        "providers/suite3_purepqc/suite3_purepqc_provider.cpp",
+        "providers/suite3_purepqc/suite3_purepqc_provider.hpp"
+      ]
+    },
+    {
+      "name": "source-files-runtime-fsm-01",
+      "kind": "file/include",
+      "group": "runtime/fsm",
+      "sourcePaths": [
+        "runtime/fsm/fsm.h"
+      ]
+    },
+    {
+      "name": "source-types-runtime-fsm-01",
+      "kind": "class syntax",
+      "group": "runtime/fsm",
+      "typeIds": [
+        "61e13bdff5a8c5eb",
+        "252b898a2aaff92d"
+      ]
+    },
+    {
+      "name": "source-files-runtime-workerpool-01",
+      "kind": "file/include",
+      "group": "runtime/workerpool",
+      "sourcePaths": [
+        "runtime/workerpool/workerpool.cpp",
+        "runtime/workerpool/workerpool.hpp"
+      ]
+    },
+    {
+      "name": "source-types-runtime-workerpool-01",
+      "kind": "class syntax",
+      "group": "runtime/workerpool",
+      "typeIds": [
+        "9a962ad4fc633ec5",
+        "13843a0ff093e6df"
+      ]
+    },
+    {
+      "name": "source-files-sdk-client-01",
+      "kind": "file/include",
+      "group": "sdk/client",
+      "sourcePaths": [
+        "sdk/client/client.h"
+      ]
+    },
+    {
+      "name": "source-types-sdk-client-01",
+      "kind": "class syntax",
+      "group": "sdk/client",
+      "typeIds": [
+        "30dd02a1a3e44681"
+      ]
+    },
+    {
+      "name": "source-files-sdk-plugin-01",
+      "kind": "file/include",
+      "group": "sdk/plugin",
+      "sourcePaths": [
+        "sdk/plugin/plugin.h"
+      ]
+    },
+    {
+      "name": "source-types-sdk-plugin-01",
+      "kind": "class syntax",
+      "group": "sdk/plugin",
+      "typeIds": [
+        "f3fa52f0fd51af46",
+        "4ad13674f8f572a6"
+      ]
+    },
+    {
+      "name": "source-files-storage-01",
+      "kind": "file/include",
+      "group": "storage",
+      "sourcePaths": [
+        "storage/storage.h"
+      ]
+    },
+    {
+      "name": "source-types-storage-01",
+      "kind": "class syntax",
+      "group": "storage",
+      "typeIds": [
+        "e0fd0b8bc5bc297b"
+      ]
+    },
+    {
+      "name": "source-files-storage-audit-store-01",
+      "kind": "file/include",
+      "group": "storage/audit_store",
+      "sourcePaths": [
+        "storage/audit_store/audit_store.cpp",
+        "storage/audit_store/audit_store.h"
+      ]
+    },
+    {
+      "name": "source-types-storage-audit-store-01",
+      "kind": "class syntax",
+      "group": "storage/audit_store",
+      "typeIds": [
+        "2c8cf9bbace4701e",
+        "bbe7b8184197505d"
+      ]
+    },
+    {
+      "name": "source-files-storage-dag-store-01",
+      "kind": "file/include",
+      "group": "storage/dag_store",
+      "sourcePaths": [
+        "storage/dag_store/dag_store.cpp",
+        "storage/dag_store/dag_store.h"
+      ]
+    },
+    {
+      "name": "source-types-storage-dag-store-01",
+      "kind": "class syntax",
+      "group": "storage/dag_store",
+      "typeIds": [
+        "dfc7bb11b0781979",
+        "0bd36404de5b6369"
+      ]
+    },
+    {
+      "name": "source-files-storage-node-store-01",
+      "kind": "file/include",
+      "group": "storage/node_store",
+      "sourcePaths": [
+        "storage/node_store/node_store.cpp",
+        "storage/node_store/node_store.h"
+      ]
+    },
+    {
+      "name": "source-types-storage-node-store-01",
+      "kind": "class syntax",
+      "group": "storage/node_store",
+      "typeIds": [
+        "d819089e1cb89c9c",
+        "57ed978d4cc80f1d",
+        "f0ced6c6a4d00477"
+      ]
+    },
+    {
+      "name": "source-files-storage-policy-store-01",
+      "kind": "file/include",
+      "group": "storage/policy_store",
+      "sourcePaths": [
+        "storage/policy_store/policy_store.cpp",
+        "storage/policy_store/policy_store.h"
+      ]
+    },
+    {
+      "name": "source-types-storage-policy-store-01",
+      "kind": "class syntax",
+      "group": "storage/policy_store",
+      "typeIds": [
+        "f9de4c888f4d40e3",
+        "cad7ed277ce9ab4e"
+      ]
+    },
+    {
+      "name": "source-files-storage-session-store-01",
+      "kind": "file/include",
+      "group": "storage/session_store",
+      "sourcePaths": [
+        "storage/session_store/session_store.cpp",
+        "storage/session_store/session_store.h"
+      ]
+    },
+    {
+      "name": "source-types-storage-session-store-01",
+      "kind": "class syntax",
+      "group": "storage/session_store",
+      "typeIds": [
+        "1088f5343cdccf4a"
+      ]
+    },
+    {
+      "name": "source-files-storage-trust-store-01",
+      "kind": "file/include",
+      "group": "storage/trust_store",
+      "sourcePaths": [
+        "storage/trust_store/trust_store.cpp",
+        "storage/trust_store/trust_store.h"
+      ]
+    },
+    {
+      "name": "source-types-storage-trust-store-01",
+      "kind": "class syntax",
+      "group": "storage/trust_store",
+      "typeIds": [
+        "e31522bb38784053",
+        "7ec265786f825cc8"
+      ]
+    },
+    {
+      "name": "source-files-tests-01",
+      "kind": "file/include",
+      "group": "tests",
+      "sourcePaths": [
+        "tests/unit/core/authority/test_authority_key_handling.cpp",
+        "tests/unit/core/certificate/test_certificate.cpp",
+        "tests/unit/core/contract/test_contract.cpp",
+        "tests/unit/core/crypto/test_crypto.cpp",
+        "tests/unit/core/crypto/test_shamir.cpp",
+        "tests/unit/core/discovery/test_discovery.cpp",
+        "tests/unit/core/errors/test_error.cpp",
+        "tests/unit/core/federation/test_cross_mesh_e2e.cpp",
+        "tests/unit/core/federation/test_cross_mesh_router.cpp",
+        "tests/unit/core/federation/test_federation_handshake.cpp",
+        "tests/unit/core/federation/test_gateway.cpp",
+        "tests/unit/core/federation/test_policy_federation.cpp",
+        "tests/unit/core/fsm/test_fsm.cpp",
+        "tests/unit/core/genesis/test_recovery_package.cpp",
+        "tests/unit/core/governance/test_governance.cpp",
+        "tests/unit/core/identity/test_identity.cpp",
+        "tests/unit/core/mesh/test_mesh_fsm.cpp",
+        "tests/unit/core/network/test_listener_bindings.cpp"
+      ]
+    },
+    {
+      "name": "source-files-tests-02",
+      "kind": "file/include",
+      "group": "tests",
+      "sourcePaths": [
+        "tests/unit/core/runtime/test_event_store.cpp",
+        "tests/unit/core/runtime/test_execution_engine.cpp",
+        "tests/unit/core/runtime/test_history.cpp",
+        "tests/unit/core/runtime/test_next_actions.cpp",
+        "tests/unit/core/runtime/test_node_runtime_lifecycle.cpp",
+        "tests/unit/core/runtime/test_runtime_context.cpp",
+        "tests/unit/core/runtime/test_runtime_kernel_service.cpp",
+        "tests/unit/core/runtime/test_scheduler.cpp",
+        "tests/unit/core/runtime/test_telemetry_health.cpp",
+        "tests/unit/core/session/test_session.cpp",
+        "tests/unit/core/session/test_session_security.cpp",
+        "tests/unit/core/storage/test_storage.cpp",
+        "tests/unit/core/transport/test_p0_s6_e2e.cpp",
+        "tests/unit/core/transport/test_secure_session.cpp",
+        "tests/unit/core/transport/test_tcp_portability.cpp",
+        "tests/unit/core/transport/test_transport.cpp",
+        "tests/unit/core/trust/test_trust.cpp",
+        "tests/unit/protocol/test_negative.cpp"
+      ]
+    },
+    {
+      "name": "source-files-tests-03",
+      "kind": "file/include",
+      "group": "tests",
+      "sourcePaths": [
+        "tests/unit/protocol/test_packet_crypto.cpp",
+        "tests/unit/protocol/test_pct.cpp",
+        "tests/unit/protocol/test_protocol.cpp",
+        "tests/unit/protocol/test_replay_enforcement.cpp",
+        "tests/unit/storage/test_storage_stores.cpp",
+        "tests/unit/tooling/test_clipboard.cpp",
+        "tests/unit/tooling/test_line_editor.cpp",
+        "tests/unit/transport/test_transport_highlevel.cpp",
+        "tests/unit/transport/test_transport_minimal.cpp"
+      ]
+    },
+    {
+      "name": "source-types-tests-01",
+      "kind": "class syntax",
+      "group": "tests",
+      "typeIds": [
+        "322a1f708d245704",
+        "f4e2288ad892fbbd",
+        "37c1ebfcc0efd974",
+        "49fd19c6da98880c",
+        "460691bf476e346e",
+        "83c31df314f44078"
+      ]
+    },
+    {
+      "name": "source-types-tests-02",
+      "kind": "class syntax",
+      "group": "tests",
+      "typeIds": [
+        "c6e7a12aba80f1ac",
+        "ce3d2ff9c5f8f679",
+        "eab0b8633bae7109",
+        "1b6fe3502c92e099",
+        "6c044c5a1688f3c4",
+        "545c732d450234d3"
+      ]
+    },
+    {
+      "name": "source-types-tests-03",
+      "kind": "class syntax",
+      "group": "tests",
+      "typeIds": [
+        "125ac23b98d2dfac",
+        "6812ec6f0328b103",
+        "b3207bf5d8899a26",
+        "e7517d5f652e5dfd",
+        "98cd8724bba0dc21",
+        "9544faae61bfc249"
+      ]
+    },
+    {
+      "name": "source-types-tests-04",
+      "kind": "class syntax",
+      "group": "tests",
+      "typeIds": [
+        "625015ea0f4b8d14",
+        "52c36096ac1659a0",
+        "f1ba4ef2779ff5f2",
+        "76109acc11b0977d",
+        "3a3fa3c4002a90fc",
+        "c91940ffaf7e3d63"
+      ]
+    },
+    {
+      "name": "source-types-tests-05",
+      "kind": "class syntax",
+      "group": "tests",
+      "typeIds": [
+        "3df30b83a474b876",
+        "72a6fdfb6a3d047b",
+        "4483b8082473d54f",
+        "64fc19c87aad3d71",
+        "3e45a016251cff1b",
+        "3e92b771c593e634"
+      ]
+    },
+    {
+      "name": "source-types-tests-06",
+      "kind": "class syntax",
+      "group": "tests",
+      "typeIds": [
+        "2463af0a6bc169d6",
+        "54bfd12ed3830772",
+        "c4054e6234a55a2f",
+        "90ebc03049e025f0",
+        "934c881f033c5f6d",
+        "925b30a5351eaeec"
+      ]
+    },
+    {
+      "name": "source-types-tests-07",
+      "kind": "class syntax",
+      "group": "tests",
+      "typeIds": [
+        "b35ccb98b438bde8",
+        "408571f50eeb8902",
+        "569c93cea5a169e9",
+        "e18c65ddb4de509e",
+        "7649f6fcdde0c60f",
+        "f39c9bfeeab4eaeb"
+      ]
+    },
+    {
+      "name": "source-types-tests-08",
+      "kind": "class syntax",
+      "group": "tests",
+      "typeIds": [
+        "34bd80b8f46adaf6",
+        "e647207b122c98dd",
+        "4be9502cfad52206",
+        "53b52b4104d7dfa4",
+        "cd827f3c20ce9192"
+      ]
+    },
+    {
+      "name": "source-files-tests-integration-observability-component-01",
+      "kind": "file/include",
+      "group": "tests/integration/observability_component",
+      "sourcePaths": [
+        "tests/integration/observability_component/main.cpp"
+      ]
+    },
+    {
+      "name": "source-files-tests-integration-runtime-package-consumer-01",
+      "kind": "file/include",
+      "group": "tests/integration/runtime_package_consumer",
+      "sourcePaths": [
+        "tests/integration/runtime_package_consumer/main.cpp"
+      ]
+    },
+    {
+      "name": "source-types-tests-integration-runtime-package-consumer-01",
+      "kind": "class syntax",
+      "group": "tests/integration/runtime_package_consumer",
+      "typeIds": [
+        "d8a9a62f24ddc5cc"
+      ]
+    },
+    {
+      "name": "source-files-third-party-blake3-01",
+      "kind": "file/include",
+      "group": "third_party/blake3",
+      "sourcePaths": [
+        "third_party/blake3/blake3.c",
+        "third_party/blake3/blake3.h",
+        "third_party/blake3/blake3_avx2.c",
+        "third_party/blake3/blake3_avx512.c",
+        "third_party/blake3/blake3_dispatch.c",
+        "third_party/blake3/blake3_impl.h",
+        "third_party/blake3/blake3_neon.c",
+        "third_party/blake3/blake3_portable.c",
+        "third_party/blake3/blake3_sse2.c",
+        "third_party/blake3/blake3_sse41.c"
+      ]
+    },
+    {
+      "name": "source-files-third-party-monocypher-01",
+      "kind": "file/include",
+      "group": "third_party/monocypher",
+      "sourcePaths": [
+        "third_party/monocypher/monocypher.c",
+        "third_party/monocypher/monocypher.h"
+      ]
+    },
+    {
+      "name": "source-files-third-party-sqlite3-01",
+      "kind": "file/include",
+      "group": "third_party/sqlite3",
+      "sourcePaths": [
+        "third_party/sqlite3/sqlite3.c",
+        "third_party/sqlite3/sqlite3.h",
+        "third_party/sqlite3/sqlite3ext.h"
+      ]
+    },
+    {
+      "name": "source-files-tooling-01",
+      "kind": "file/include",
+      "group": "tooling",
+      "sourcePaths": [
+        "tooling/clipboard.hpp"
+      ]
+    },
+    {
+      "name": "source-files-tooling-platform-01",
+      "kind": "file/include",
+      "group": "tooling/platform",
+      "sourcePaths": [
+        "tooling/platform/clipboard.cpp",
+        "tooling/platform/clipboard.hpp",
+        "tooling/platform/clipboard_detail.hpp",
+        "tooling/platform/line_editor.cpp",
+        "tooling/platform/line_editor.hpp"
+      ]
+    },
+    {
+      "name": "source-types-tooling-platform-01",
+      "kind": "class syntax",
+      "group": "tooling/platform",
+      "typeIds": [
+        "b063d1ad4688a111",
+        "40a2487381e48068",
+        "53109b0dbb331f9b",
+        "9e2ea9a09ec3328e",
+        "d17097f905d2a8ce",
+        "8404165829fbfab9"
+      ]
+    },
+    {
+      "name": "source-types-tooling-platform-02",
+      "kind": "class syntax",
+      "group": "tooling/platform",
+      "typeIds": [
+        "d2ecaeac9369cc3c",
+        "92d86d0eb87eaf7b",
+        "b4acabf974f7aa2f",
+        "e1c0c48dbc015d53",
+        "794e0791d3973d08",
+        "61a80f353db94712"
+      ]
+    },
+    {
+      "name": "source-types-tooling-platform-03",
+      "kind": "class syntax",
+      "group": "tooling/platform",
+      "typeIds": [
+        "08a8c75d9c6b78cf",
+        "d97dc360b9ca07c1",
+        "bb7159111efe7a49",
+        "cbe94e7acccc36b3",
+        "7fb1b873ed2ec3f9"
+      ]
+    },
+    {
+      "name": "source-files-transport-01",
+      "kind": "file/include",
+      "group": "transport",
+      "sourcePaths": [
+        "transport/transport.h"
+      ]
+    },
+    {
+      "name": "source-types-transport-01",
+      "kind": "class syntax",
+      "group": "transport",
+      "typeIds": [
+        "b4c0f801ea153f47",
+        "1d98f396769dbcd9"
+      ]
+    },
+    {
+      "name": "source-files-transport-framing-01",
+      "kind": "file/include",
+      "group": "transport/framing",
+      "sourcePaths": [
+        "transport/framing/framing.cpp",
+        "transport/framing/framing.h"
+      ]
+    },
+    {
+      "name": "source-types-transport-framing-01",
+      "kind": "class syntax",
+      "group": "transport/framing",
+      "typeIds": [
+        "af647d4da8ef8ecb"
+      ]
+    },
+    {
+      "name": "source-files-transport-serialization-01",
+      "kind": "file/include",
+      "group": "transport/serialization",
+      "sourcePaths": [
+        "transport/serialization/serialization.h"
+      ]
+    },
+    {
+      "name": "source-files-transport-tcp-01",
+      "kind": "file/include",
+      "group": "transport/tcp",
+      "sourcePaths": [
+        "transport/tcp/tcp_transport.cpp",
+        "transport/tcp/tcp_transport.h"
+      ]
+    },
+    {
+      "name": "source-types-transport-tcp-01",
+      "kind": "class syntax",
+      "group": "transport/tcp",
+      "typeIds": [
+        "b6799f60c64095c4",
+        "2c2f049145c6db91",
+        "a6bf10d76906b3e5"
+      ]
+    },
+    {
+      "name": "source-files-trust-01",
+      "kind": "file/include",
+      "group": "trust",
+      "sourcePaths": [
+        "trust/trust.h"
+      ]
+    },
+    {
+      "name": "source-types-trust-01",
+      "kind": "class syntax",
+      "group": "trust",
+      "typeIds": [
+        "5d12baeb26a17022",
+        "d965cbcdd4fc259a"
+      ]
+    }
+  ]
+}

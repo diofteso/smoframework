@@ -1,0 +1,25 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title sdk/client / C++ type declarations 1-1
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::SmoClient\nsdk/client/client.h:11" as c30dd02a1a3e44681 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/sdk/client/client.h#L11]] {
+  + explicit SmoClient(std::unique_ptr<Transport> transport);
+  + ~SmoClient();
+  + SmoClient(const SmoClient&) = delete;
+  + SmoClient& operator=(const SmoClient&) = delete;
+  + std::error_code submit(const Intent& intent);
+  + std::error_code connect(const Endpoint& node);
+  - class Impl;
+  - std::unique_ptr<Impl> impl_;
+}
+@enduml

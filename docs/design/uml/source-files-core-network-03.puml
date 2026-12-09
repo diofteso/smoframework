@@ -1,0 +1,69 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/network / source paths 37-54
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "core/network/sync/version_vector.cpp\nproject" as nfe14ed31ea954 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/sync/version_vector.cpp]]
+component "core/network/sync/version_vector.hpp\nproject" as n79cb5a977a01a [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/sync/version_vector.hpp]]
+component "core/network/tcp/connector.hpp\nproject" as n51d77f2659e07 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/tcp/connector.hpp]]
+component "core/network/tcp/listener.hpp\nproject" as n3c819888712a0 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/tcp/listener.hpp]]
+component "core/network/tcp/session.hpp\nproject" as n618346e1de79f [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/tcp/session.hpp]]
+component "core/network/transport/address_resolver.hpp\nproject" as nf720a7d4dc7b6 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/transport/address_resolver.hpp]]
+component "core/network/transport/dispatcher.hpp\nproject" as n984f22799ab8a [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/transport/dispatcher.hpp]]
+component "core/network/transport/selector.hpp\nproject" as n9439d576bf76a [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/transport/selector.hpp]]
+component "core/network/turn/turn_client.cpp\nproject" as nd9ff4b596b8c1 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/turn/turn_client.cpp]]
+component "core/network/turn/turn_client.hpp\nproject" as nd0157c8dc0569 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/turn/turn_client.hpp]]
+component "core/network/udp/discovery.hpp\nproject" as n113466e266201 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/udp/discovery.hpp]]
+component "core/network/udp/gossip.hpp\nproject" as n4117724c381cb [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/udp/gossip.hpp]]
+component "core/network/udp/heartbeat.cpp\nproject" as n18d2dc720f5eb [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/udp/heartbeat.cpp]]
+component "core/network/udp/heartbeat.hpp\nproject" as n201a2976fb01e [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/udp/heartbeat.hpp]]
+component "core/network/udp/heartbeat_service.cpp\nproject" as n92d0f6831efdb [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/udp/heartbeat_service.cpp]]
+component "core/network/udp/heartbeat_service.hpp\nproject" as n9af3ca28b71bb [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/udp/heartbeat_service.hpp]]
+component "core/network/udp/udp_transport.cpp\nproject" as ncc571d7029167 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/udp/udp_transport.cpp]]
+component "core/network/udp/udp_transport.hpp\nproject" as n183bceae4a84d [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/udp/udp_transport.hpp]]
+package "core/network / other files" as n3b842c0fb8b57 #F1F3F7
+package "core/errors / other files" as n843876b1829a9 #F1F3F7
+package "core / other files" as n829a60803dc88 #F1F3F7
+package "core/discovery / other files" as n2dcabe3ab938f #F1F3F7
+package "core/transport / other files" as nd335feea04fbe #F1F3F7
+package "core/runtime / other files" as n21736609ff6de #F1F3F7
+n113466e266201 ..> n829a60803dc88 : include
+n183bceae4a84d ..> n829a60803dc88 : include
+n183bceae4a84d ..> nd335feea04fbe : include
+n18d2dc720f5eb ..> n201a2976fb01e : include
+n201a2976fb01e ..> n2dcabe3ab938f : include
+n201a2976fb01e ..> n829a60803dc88 : include
+n201a2976fb01e ..> n843876b1829a9 : include
+n201a2976fb01e ..> nd335feea04fbe : include
+n3c819888712a0 ..> n829a60803dc88 : include
+n4117724c381cb ..> n829a60803dc88 : include
+n51d77f2659e07 ..> n829a60803dc88 : include
+n618346e1de79f ..> n829a60803dc88 : include
+n79cb5a977a01a ..> n829a60803dc88 : include
+n79cb5a977a01a ..> n843876b1829a9 : include
+n92d0f6831efdb ..> n9af3ca28b71bb : include
+n9439d576bf76a ..> n829a60803dc88 : include
+n984f22799ab8a ..> n829a60803dc88 : include
+n9af3ca28b71bb ..> n183bceae4a84d : include
+n9af3ca28b71bb ..> n21736609ff6de : include
+n9af3ca28b71bb ..> n3b842c0fb8b57 : include
+n9af3ca28b71bb ..> n829a60803dc88 : include
+ncc571d7029167 ..> n183bceae4a84d : include
+nd0157c8dc0569 ..> n829a60803dc88 : include
+nd0157c8dc0569 ..> n843876b1829a9 : include
+nd9ff4b596b8c1 ..> n843876b1829a9 : include
+nd9ff4b596b8c1 ..> nd0157c8dc0569 : include
+nf720a7d4dc7b6 ..> n829a60803dc88 : include
+nf720a7d4dc7b6 ..> n843876b1829a9 : include
+nfe14ed31ea954 ..> n3b842c0fb8b57 : include
+nfe14ed31ea954 ..> n79cb5a977a01a : include
+@enduml

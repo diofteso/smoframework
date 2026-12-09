@@ -1,0 +1,53 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/crypto / C++ type declarations 13-18
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::KemImpl\ncore/crypto/impl.hpp:61" as c94024bee3410ac6e <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/impl.hpp#L61]] {
+  + Result<KeypairResult> (*generate_keypair)(RngRef& rng) = nullptr;
+  + Result<EncapsResult> (*encapsulate)(BytesView pubkey, RngRef& rng) = nullptr;
+  + Result<Bytes> (*decapsulate)(BytesView privkey, BytesView ciphertext) = nullptr;
+}
+class "smo::SignerImpl\ncore/crypto/impl.hpp:71" as c83fe02381086fb36 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/impl.hpp#L71]] {
+  + Result<KeypairResult> (*generate_keypair)(RngRef& rng) = nullptr;
+  + Result<Bytes> (*sign)(BytesView msg, BytesView secret_key, RngRef& rng) = nullptr;
+  + Result<bool> (*verify)(BytesView msg, BytesView signature, BytesView public_key) = nullptr;
+}
+class "smo::CryptoProvider\ncore/crypto/impl.hpp:81" as c890f9c0973565506 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/impl.hpp#L81]] {
+  + CryptoSuiteID suite_id = 0;
+  + const char* name = nullptr;
+  + void* rng_ctx = nullptr;
+  + void (*rng_fill)(void* ctx, uint8_t* buf, size_t len) = nullptr;
+  + RngRef default_rng() const
+  + HashImpl hash;
+  + PerformanceHashImpl perf_hash;
+  + AeadImpl aead;
+  + KemImpl kem;
+  + SignerImpl signer;
+}
+class "smo::kdf::Argon2idParams\ncore/crypto/kdf/argon2id.hpp:19" as ca5936b43fa65cc8f <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/kdf/argon2id.hpp#L19]] {
+  + uint32_t memory_kib = 65536;
+  + uint32_t iterations = 3;
+  + uint32_t lanes = 4;
+}
+class "smo::kem::MLKEMProvider\ncore/crypto/kem/mlkem_provider.hpp:8" as cd817d63aa894f23d <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/kem/mlkem_provider.hpp#L8]] {
+  + static constexpr const char* kAlgorithm = "ML-KEM-768";
+  + static KeypairResult generate_keypair(RngRef& rng);
+  + static EncapsResult encapsulate(BytesView pubkey, RngRef& rng);
+  + static Bytes decapsulate(BytesView privkey, BytesView ciphertext);
+}
+class "smo::kem::X25519Provider\ncore/crypto/kem/x25519_provider.hpp:8" as c1bed9b076fc46790 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/kem/x25519_provider.hpp#L8]] {
+  + static KeypairResult generate_keypair(RngRef& rng);
+  + static EncapsResult encapsulate(BytesView pubkey, RngRef& rng);
+  + static Bytes decapsulate(BytesView privkey, BytesView ciphertext);
+}
+@enduml

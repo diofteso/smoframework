@@ -1,0 +1,28 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title runtime/fsm / C++ type declarations 1-2
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::FsmEvent\nruntime/fsm/fsm.h:17" as c61e13bdff5a8c5eb <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/runtime/fsm/fsm.h#L17]] {
+  + uint64_t sequence
+  + std::string contract_id;
+  + std::string trigger;
+  + std::string payload_json;
+  + int64_t timestamp
+}
+class "smo::Fsm\nruntime/fsm/fsm.h:25" as c252b898a2aaff92d <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/runtime/fsm/fsm.h#L25]] {
+  + virtual ~Fsm() = default;
+  + virtual NodeState current_state() const noexcept = 0;
+  + virtual std::error_code dispatch(const FsmEvent& event) = 0;
+  + virtual void reset() noexcept = 0;
+}
+@enduml

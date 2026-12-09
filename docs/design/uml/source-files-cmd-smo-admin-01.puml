@@ -1,0 +1,40 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title cmd/smo-admin / source paths 1-1
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "cmd/smo-admin/main.cpp\nproject" as n1c9d50c37301f [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/cmd/smo-admin/main.cpp]]
+package "core/authority / other files" as n9eb7ab59a592c #F1F3F7
+package "core/certificate / other files" as n566fb779d3c5f #F1F3F7
+package "core/crypto / other files" as n7bdbec3df43cd #F1F3F7
+package "core/enroll / other files" as n8dbee5c6f8f68 #F1F3F7
+package "core/errors / other files" as n843876b1829a9 #F1F3F7
+package "core/genesis / other files" as n4ed79a634258e #F1F3F7
+package "core / other files" as n829a60803dc88 #F1F3F7
+package "core/mesh / other files" as n1d89559a41247 #F1F3F7
+package "core/network / other files" as n3b842c0fb8b57 #F1F3F7
+package "providers/suite1_classical / other files" as n3f3cf3fb78eb8 #F1F3F7
+package "providers/suite3_purepqc / other files" as n0d91fc717b126 #F1F3F7
+package "tooling / other files" as nd2b9f8a911ab3 #F1F3F7
+n1c9d50c37301f ..> n0d91fc717b126 : include
+n1c9d50c37301f ..> n1d89559a41247 : include
+n1c9d50c37301f ..> n3b842c0fb8b57 : include
+n1c9d50c37301f ..> n3f3cf3fb78eb8 : include
+n1c9d50c37301f ..> n4ed79a634258e : include
+n1c9d50c37301f ..> n566fb779d3c5f : include
+n1c9d50c37301f ..> n7bdbec3df43cd : include
+n1c9d50c37301f ..> n829a60803dc88 : include
+n1c9d50c37301f ..> n843876b1829a9 : include
+n1c9d50c37301f ..> n8dbee5c6f8f68 : include
+n1c9d50c37301f ..> n9eb7ab59a592c : include
+n1c9d50c37301f ..> nd2b9f8a911ab3 : include
+@enduml

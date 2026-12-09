@@ -1,0 +1,81 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/transport / C++ type declarations 7-12
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::socket_platform::BlockingState\ncore/transport/socket_platform.hpp:46" as c632b463c7ebd17c0 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/transport/socket_platform.hpp#L46]] {
+  + int flags = 0;
+}
+class "smo::TcpSession\ncore/transport/tcp_transport.hpp:10" as c2153aaa9930f4879 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/transport/tcp_transport.hpp#L10]] {
+  + TcpSession(SocketHandle fd, Endpoint remote);
+  + TcpSession(SocketHandle fd, Endpoint remote, ConnectionType conn_type);
+  + ~TcpSession() noexcept override;
+  + TcpSession(const TcpSession&) = delete;
+  + TcpSession& operator=(const TcpSession&) = delete;
+  + Result<void> send(BytesView data) override;
+  + Result<Bytes> recv(size_t max_bytes) override;
+  + Result<void> close() override;
+  + Endpoint remote_endpoint() const override;
+  + bool is_open() const override;
+  + SocketHandle native_handle() const noexcept
+  + SocketHandle release_native_handle() noexcept
+  + SocketHandle fd() const
+  + SocketHandle release_fd()
+  + ConnectionType connection_type() const
+  - SocketHandle fd_;
+  - Endpoint remote_;
+  - ConnectionType conn_type_;
+  - bool open_;
+}
+class "base: TransportSession" as c2153aaa9930f4879b0 <<unresolved expression>> #F1F3F7
+c2153aaa9930f4879 --|> c2153aaa9930f4879b0
+class "smo::TcpListener\ncore/transport/tcp_transport.hpp:51" as cc89bc28ca8c11825 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/transport/tcp_transport.hpp#L51]] {
+  + TcpListener(SocketHandle fd, Endpoint local);
+  + ~TcpListener() noexcept override;
+  + TcpListener(const TcpListener&) = delete;
+  + TcpListener& operator=(const TcpListener&) = delete;
+  + Result<SessionPtr> accept() override;
+  + Result<void> close() override;
+  + Endpoint local_endpoint() const override;
+  - SocketHandle fd_;
+  - Endpoint local_;
+}
+class "base: TransportListener" as cc89bc28ca8c11825b0 <<unresolved expression>> #F1F3F7
+cc89bc28ca8c11825 --|> cc89bc28ca8c11825b0
+class "smo::TcpTransport\ncore/transport/tcp_transport.hpp:71" as c28f61fba8bd8059f <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/transport/tcp_transport.hpp#L71]] {
+  + TcpTransport() = default;
+  + std::string_view name() const override
+  + Result<ListenerPtr> listen(const Endpoint& ep) override;
+  + Result<SessionPtr> connect(const Endpoint& ep) override;
+  + Result<SessionPtr> connect(const Endpoint& ep, ConnectionType conn_type) override;
+}
+class "base: Transport" as c28f61fba8bd8059fb0 <<unresolved expression>> #F1F3F7
+c28f61fba8bd8059f --|> c28f61fba8bd8059fb0
+class "smo::Endpoint\ncore/transport/transport.hpp:53" as c0e87eef08e1eb2f3 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/transport/transport.hpp#L53]] {
+  + std::string scheme;
+  + std::string host;
+  + uint16_t port
+  + std::string path;
+  + std::string to_string() const;
+  + static Result<Endpoint> from_string(std::string_view s);
+}
+class "smo::TransportSession\ncore/transport/transport.hpp:78" as c3ae377c728956685 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/transport/transport.hpp#L78]] {
+  + virtual ~TransportSession() = default;
+  + virtual Result<void> send(BytesView data) = 0;
+  + virtual Result<Bytes> recv(size_t max_bytes = 65536) = 0;
+  + virtual Result<void> send_framed(BytesView payload)
+  + virtual Result<Bytes> recv_framed(size_t max_bytes = 65536)
+  + virtual Result<void> close() = 0;
+  + virtual Endpoint remote_endpoint() const = 0;
+  + virtual bool is_open() const = 0;
+}
+@enduml

@@ -1,0 +1,30 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title compiler/validator / source paths 1-4
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "compiler/validator/final.cpp\nproject" as n272219deb4957 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/compiler/validator/final.cpp]]
+component "compiler/validator/final.hpp\nproject" as n7bbdcef1d3ff9 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/compiler/validator/final.hpp]]
+component "compiler/validator/semantic.cpp\nproject" as nf03d9db6a84e5 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/compiler/validator/semantic.cpp]]
+component "compiler/validator/semantic.hpp\nproject" as n25dd82c96778a [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/compiler/validator/semantic.hpp]]
+package "compiler/graph / other files" as ne1bd9671b3715 #F1F3F7
+package "core/errors / other files" as n843876b1829a9 #F1F3F7
+package "compiler/ast / other files" as n3a6c10b280174 #F1F3F7
+package "compiler/smir / other files" as ne08b62e1365ce #F1F3F7
+n25dd82c96778a ..> n3a6c10b280174 : include
+n25dd82c96778a ..> n843876b1829a9 : include
+n25dd82c96778a ..> ne08b62e1365ce : include
+n272219deb4957 ..> n7bbdcef1d3ff9 : include
+n7bbdcef1d3ff9 ..> n843876b1829a9 : include
+n7bbdcef1d3ff9 ..> ne1bd9671b3715 : include
+nf03d9db6a84e5 ..> n25dd82c96778a : include
+@enduml

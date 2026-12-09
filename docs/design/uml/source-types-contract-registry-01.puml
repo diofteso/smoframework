@@ -1,0 +1,31 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title contract/registry / C++ type declarations 1-1
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::ContractRegistry\ncontract/registry/contract_registry.hpp:14" as c6fe1d8d5a2e4c8ab <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/contract/registry/contract_registry.hpp#L14]] {
+  + explicit ContractRegistry(std::string base_path);
+  + Result<void> open();
+  + ContractID publish(const std::string& canonical_json, const std::string& signature, const std::string& publisher_id);
+  + ContractID register_native(std::string_view canonical_json);
+  + Result<ContractDefinition> resolve(std::string_view opcode, std::string_view version_constraint = "");
+  + Result<ContractDefinition> resolve_by_name(std::string_view name);
+  + Result<ContractDefinition> get(const ContractID& id);
+  + Result<ContractDefinition> get(std::string_view contract_id_hex);
+  + Result<void> deprecate(const ContractID& id, std::string_view reason, std::string_view publisher_signature);
+  + std::vector<ContractDefinition> list(std::string_view opcode = "", std::string_view category = "", std::string_view status = "active");
+  - std::unique_ptr<SqliteStore> store_;
+  - std::string base_path_;
+  - void ensure_table();
+  - ContractID insert_contract(const ContractDefinition& def);
+}
+@enduml

@@ -1,0 +1,66 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/runtime / C++ type declarations 37-42
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::EventStore::Config\ncore/runtime/event_store.hpp:83" as c99864942f282ce28 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/event_store.hpp#L83]] {
+  + std::string db_path;
+  + size_t max_events = 1000000;
+  + bool enable_wal = true;
+  + bool memory_map = true;
+}
+class "smo::EventStore::Iterator\ncore/runtime/event_store.hpp:131" as c4fbde2c0866e860a <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/event_store.hpp#L131]] {
+  + virtual ~Iterator() = default;
+  + virtual bool next(EventRecord& out) = 0;
+}
+class "smo::ExecutionEngine::Impl\ncore/runtime/execution_engine.cpp:15" as cffb3640d301bc130 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/execution_engine.cpp#L15]] {
+  + Config config;
+  + mutable std::mutex mutex_;
+  + std::unordered_map<std::string, ExecutionResult> executions_;
+  + std::atomic<bool> running_
+  + Impl(const Config& cfg) : config(cfg)
+  + ~Impl()
+  + std::string generate_execution_id()
+  + int64_t now_ns()
+}
+class "smo::ExecutionConfig\ncore/runtime/execution_engine.hpp:15" as c9fc2cc35a24fbb90 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/execution_engine.hpp#L15]] {
+  + int64_t timeout_ns = 30'000'000'000;
+  + int32_t max_retries = 3;
+  + int32_t priority = 0;
+  + uint32_t control_level = 0;
+  + uint32_t scope = 0;
+  + std::string policy_name;
+}
+class "smo::ExecutionContext\ncore/runtime/execution_engine.hpp:25" as c9add0a2142721c00 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/execution_engine.hpp#L25]] {
+  + ContractID contract_id;
+  + std::string execution_id;
+  + std::string trace_id;
+  + std::string requester_id;
+  + std::string intent_hash;
+  + std::vector<std::string> selected_nodes;
+  + std::vector<std::string> witness_ids;
+  + ExecutionConfig config;
+  + std::string policy_name;
+}
+class "smo::ExecutionResult\ncore/runtime/execution_engine.hpp:38" as c5c3474b5b289a3b8 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/execution_engine.hpp#L38]] {
+  + std::string execution_id;
+  + std::string contract_id;
+  + std::string trace_id;
+  + std::string status;
+  + std::string result_hash;
+  + std::string error_message;
+  + int64_t created_ns = 0;
+  + int64_t started_ns = 0;
+  + int64_t completed_ns = 0;
+  + int32_t retry_count = 0;
+}
+@enduml

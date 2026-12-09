@@ -1,0 +1,51 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title tests / C++ type declarations 43-47
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "(anonymous@21)::Deadline\ntests/unit/core/transport/test_tcp_portability.cpp:26" as c34bd80b8f46adaf6 <<class / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/transport/test_tcp_portability.cpp#L26]] {
+  + Deadline() : worker_([this]
+  + ~Deadline()
+  - std::mutex mutex_;
+  - std::condition_variable condition_;
+  - bool finished_ = false;
+  - std::thread worker_;
+}
+class "(anonymous@21)::Options\ntests/unit/core/transport/test_tcp_portability.cpp:222" as ce647207b122c98dd <<struct / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/transport/test_tcp_portability.cpp#L222]] {
+  + std::string role;
+  + std::string host = "127.0.0.1";
+  + uint16_t port = 0;
+  + bool fields = false;
+}
+class "TestMetrics\ntests/unit/protocol/test_pct.cpp:1451" as c4be9502cfad52206 <<class / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/protocol/test_pct.cpp#L1451]] {
+  + std::string last_counter_name;
+  + std::string last_counter_labels;
+  + int64_t last_counter_delta = 0;
+  + std::string last_gauge_name;
+  + double last_gauge_value = 0.0;
+  + std::string last_gauge_labels;
+  + void increment_counter(const std::string& name, const std::string& labels, int64_t delta) override
+  + void set_gauge(const std::string& name, double value, const std::string& labels) override
+}
+class "base: RelayService::MetricsCallback" as c4be9502cfad52206b0 <<unresolved expression>> #F1F3F7
+c4be9502cfad52206 --|> c4be9502cfad52206b0
+class "TestCase\ntests/unit/protocol/test_protocol.cpp:248" as c53b52b4104d7dfa4 <<struct / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/protocol/test_protocol.cpp#L248]] {
+  + Opcode op;
+  + uint8_t expected_ns;
+  + uint16_t expected_mid;
+}
+class "TempDir\ntests/unit/storage/test_storage_stores.cpp:70" as ccd827f3c20ce9192 <<struct / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/storage/test_storage_stores.cpp#L70]] {
+  + std::string path;
+  + TempDir()
+  + ~TempDir()
+}
+@enduml

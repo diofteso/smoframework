@@ -1,0 +1,84 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/network / C++ type declarations 7-12
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::network::ice::CandidatePair\ncore/network/ice/ice_candidate.hpp:71" as c65405fd8d2a9fe96 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/ice/ice_candidate.hpp#L71]] {
+  + Candidate local;
+  + Candidate remote;
+  + uint64_t priority = 0;
+  + bool nominated = false;
+  + double rtt_ms = -1.0;
+  + int64_t checked_at = 0;
+  + bool empty() const noexcept
+}
+class "smo::network::ice::IceRole\ncore/network/ice/ice_candidate.hpp:84" as c1d4e10b16388ec3a <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/ice/ice_candidate.hpp#L84]] {
+  + Controlling = 0
+  + Controlled = 1
+}
+class "smo::network::ice::IceConfig\ncore/network/ice/ice_candidate.hpp:91" as c05ff00213ad6b15d <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/ice/ice_candidate.hpp#L91]] {
+  + std::string stun_server_host = "stun.l.google.com";
+  + uint16_t stun_server_port = 19302;
+  + int max_stun_attempts = 3;
+  + uint32_t stun_timeout_ms = 2000;
+  + bool enable_relay = true;
+  + uint32_t connectivity_check_timeout_ms = 5000;
+  + uint32_t max_checks_per_pair = 3;
+  + IceRole role = IceRole::Controlling;
+  + uint64_t tie_breaker = 0;
+}
+class "smo::network::ice::GatherResult\ncore/network/ice/ice_candidate.hpp:149" as c4868f7d8e363e5b6 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/ice/ice_candidate.hpp#L149]] {
+  + std::vector<Candidate> candidates;
+  + std::chrono::milliseconds gather_time;
+  + int host_candidates = 0;
+  + int srflx_candidates = 0;
+  + int relay_candidates = 0;
+}
+class "smo::network::ice::IceAgent\ncore/network/ice/ice_candidate.hpp:159" as ce2ff9004cdca4ea6 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/ice/ice_candidate.hpp#L159]] {
+  + explicit IceAgent(const IceConfig& cfg = IceConfig());
+  + ~IceAgent() = default;
+  + IceAgent(const IceAgent&) = delete;
+  + IceAgent& operator=(const IceAgent&) = delete;
+  + IceAgent(IceAgent&&) = default;
+  + IceAgent& operator=(IceAgent&&) = default;
+  + smo::Result<GatherResult> gather(const std::vector<Endpoint>& local_endpoints, const Endpoint& relay_endpoint = Endpoint
+  + const std::vector<Candidate>& local_candidates() const noexcept
+  + void set_remote_candidates(const std::vector<Candidate>& remote)
+  + const std::vector<Candidate>& remote_candidates() const noexcept
+  + std::vector<CandidatePair> form_pairs() const;
+  + smo::Result<CandidatePair> run_connectivity_checks(const Endpoint& local_bind_endpoint, bool controlling = true);
+  + std::optional<CandidatePair> nominated_pair() const;
+  + const IceConfig& config() const noexcept
+  + IceRole role() const noexcept
+  + void set_role(IceRole role)
+  + Bytes encode_candidates_cbor() const;
+  + static smo::Result<std::vector<Candidate>> decode_candidates_cbor(BytesView data);
+  - IceConfig config_;
+  - std::vector<Candidate> local_candidates_;
+  - std::vector<Candidate> remote_candidates_;
+  - std::optional<CandidatePair> nominated_pair_;
+  - bool checks_started_ = false;
+  - std::vector<Candidate> gather_host_candidates(const std::vector<Endpoint>& endpoints);
+  - std::vector<Candidate> gather_srflx_candidates(const std::vector<Endpoint>& endpoints);
+  - std::vector<Candidate> gather_relay_candidates(const Endpoint& relay_endpoint);
+  - smo::Result<double> check_connectivity(const Endpoint& local_bind, const Candidate& remote_cand, const Candidate& local_cand, bool use_candidate);
+  - Bytes build_check_request(std::array<uint8_t, 12>& out_tid, bool use_candidate) const;
+  - std::optional<double> parse_check_response(BytesView data, const std::array<uint8_t, 12>& expected_tid, int64_t sent_time_ns) const;
+  - bool handle_role_conflict(const CandidatePair& pair, bool& role_switched);
+}
+class "smo::net::InterfaceInfo\ncore/network/interface.hpp:10" as c7259370874b9e541 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/interface.hpp#L10]] {
+  + std::string name;
+  + std::string address;
+  + bool is_loopback = false;
+  + bool is_private = false;
+}
+@enduml

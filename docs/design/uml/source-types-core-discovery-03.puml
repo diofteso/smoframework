@@ -1,0 +1,115 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/discovery / C++ type declarations 13-18
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::OfflineMsg\ncore/discovery/discovery.hpp:221" as cf40cbe8a1661311a <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/discovery/discovery.hpp#L221]] {
+  + NodeID node_id;
+  + uint8_t reason = 0;
+  + Bytes serialize() const;
+  + static Result<OfflineMsg> deserialize(BytesView data);
+}
+class "smo::DiscoveryMsgType\ncore/discovery/discovery.hpp:237" as c53e0ea65a1f0a594 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/discovery/discovery.hpp#L237]] {
+  + Hello = 1
+  + Welcome = 2
+  + Ping = 3
+  + Pong = 4
+  + Discover = 5
+  + NodeInfo = 6
+  + Offline = 7
+}
+class "smo::Bootstrap\ncore/discovery/discovery.hpp:282" as c5e862dddbc9c1b71 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/discovery/discovery.hpp#L282]] {
+  + static Result<PeerRecord> find_seed(const std::vector<Endpoint>& seeds, Transport& transport, const NodeID& local_id, int64_t now);
+}
+class "smo::DiscoveryEngine\ncore/discovery/discovery.hpp:301" as c1e50e2e9b14b76f2 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/discovery/discovery.hpp#L301]] {
+  + DiscoveryEngine(MembershipTable& table, HealthMonitor& monitor, Transport& transport);
+  + void set_membership_sync(network::sync::MembershipSync* ms) noexcept
+  + Result<void> handle_hello(const HelloMsg& msg, const Endpoint& from, int64_t now);
+  + Result<void> handle_welcome(const WelcomeMsg& msg, int64_t now);
+  + Result<void> handle_ping(const PingMsg& msg, int64_t now);
+  + Result<void> handle_pong(const PongMsg& msg, int64_t now);
+  + Result<void> handle_discover(const DiscoverMsg& msg, const Endpoint& from, int64_t now);
+  + Result<void> handle_node_info(const NodeInfoMsg& msg, int64_t now);
+  + Result<void> handle_offline(const OfflineMsg& msg, int64_t now);
+  + void tick(int64_t now);
+  + const MembershipTable& table() const noexcept
+  + const HealthMonitor& monitor() const noexcept
+  - MembershipTable& table_;
+  - HealthMonitor& monitor_;
+  - Transport& transport_;
+  - network::sync::MembershipSync* membership_sync_ = nullptr;
+  - void send_node_info(const Endpoint& to) const;
+}
+class "smo::DeltaType\ncore/discovery/gossip.hpp:29" as c46bc06d687e21e64 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/discovery/gossip.hpp#L29]] {
+  + Membership = 0
+  + CRL = 1
+  + Policy = 2
+  + Manifest = 3
+  + Routing = 4
+  + Contracts = 5
+}
+class "smo::GossipEngine\ncore/discovery/gossip.hpp:39" as c7a5f329ec665e105 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/discovery/gossip.hpp#L39]] {
+  + using DeltaHandler = std::function<Result<void>(BytesView)>;
+  + using DeltaProvider = std::function<Bytes()>;
+  + static constexpr uint32_t kGossipOpcode = 0x010006;
+  + struct Config
+  + explicit GossipEngine(MembershipTable& table, const Config& cfg, runtime::Telemetry* telemetry = nullptr);
+  + void set_crl(recovery::CRL* crl);
+  + void set_membership_sync(network::sync::MembershipSync* ms);
+  + static Config default_config();
+  + ~GossipEngine();
+  + GossipEngine(const GossipEngine&) = delete;
+  + GossipEngine& operator=(const GossipEngine&) = delete;
+  + void start();
+  + void stop();
+  + void tick(int64_t now_ns);
+  + void on_recovery_approved(const runtime::Event& ev);
+  + Bytes pending_updates(uint64_t since_sequence) const;
+  + Result<void> apply_gossip(BytesView data);
+  + static Result<void> handle_gossip_message(BytesView payload, GossipEngine& engine);
+  + std::vector<Endpoint> test_select_fanout_peers()
+  + void queue_delta(DeltaType type, Bytes data);
+  + void set_delta_handler(DeltaType type, DeltaHandler handler);
+  + void set_delta_provider(DeltaType type, DeltaProvider provider);
+  + uint64_t current_sequence() const noexcept
+  + void set_gossip_interval(int64_t ns)
+  + uint64_t gossip_sent_count() const noexcept
+  + uint64_t gossip_received_count() const noexcept
+  + void clear_counts() noexcept
+  + void set_udp_listener(smo::network::udp::UdpListener* listener)
+  + size_t pending_delta_count() const noexcept
+  - void send_gossip_to_peer(const Endpoint& target);
+  - void send_gossip_to_peer_udp(const Endpoint& target, smo::network::udp::UdpListener& udp_listener);
+  - std::vector<Endpoint> select_fanout_peers();
+  - Bytes assemble_gossip_payload();
+  - void record_gossip_metrics(const std::string& transport, bool success);
+  - MembershipTable& table_;
+  - network::sync::MembershipSync* membership_sync_ = nullptr;
+  - Config config_;
+  - std::mt19937_64 rng_;
+  - uint64_t incarnation_ = 1;
+  - uint64_t local_sequence_ = 0;
+  - int64_t gossip_interval_ns_
+  - int64_t last_gossip_
+  - std::atomic<bool> running_
+  - smo::network::udp::UdpListener* udp_listener_ = nullptr;
+  - recovery::CRL* crl_ = nullptr;
+  - std::unordered_map<uint8_t, Bytes> pending_deltas_;
+  - std::unordered_map<uint8_t, DeltaHandler> delta_handlers_;
+  - std::unordered_map<uint8_t, DeltaProvider> delta_providers_;
+  - std::atomic<uint64_t> gossip_sent_
+  - std::atomic<uint64_t> gossip_received_
+  - runtime::Telemetry* telemetry_ = nullptr;
+  - Result<int> tcp_connect_to(const Endpoint& ep) const;
+  - static Result<bool> tcp_send(int fd, BytesView data);
+}
+@enduml

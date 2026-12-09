@@ -1,0 +1,42 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title compiler/ast / C++ type declarations 1-3
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::AstNodeType\ncompiler/ast/ast.hpp:12" as cb42be9d33a3132e0 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/compiler/ast/ast.hpp#L12]] {
+  + Contract
+  + OpcodeCall
+  + Parameter
+  + Condition
+  + Sequence
+  + Parallel
+  + InputBinding
+  + OutputBinding
+  + Literal
+  + Identifier
+}
+class "smo::AstNode\ncompiler/ast/ast.hpp:26" as cb772dca40b7d44d1 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/compiler/ast/ast.hpp#L26]] {
+  + AstNodeType type;
+  + std::string value;
+  + std::vector<std::unique_ptr<AstNode>> children;
+  + std::map<std::string, std::string> attributes;
+}
+class "smo::ContractAst\ncompiler/ast/ast.hpp:34" as c9abd123079713609 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/compiler/ast/ast.hpp#L34]] {
+  + std::string contract_id;
+  + std::string category;
+  + std::string opcode;
+  + std::string name;
+  + std::string semver;
+  + std::vector<std::unique_ptr<AstNode>> body;
+  + static std::unique_ptr<AstNode> make_node(AstNodeType type, std::string val = "");
+}
+@enduml

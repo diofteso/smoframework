@@ -1,0 +1,29 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/observability / C++ type declarations 7-8
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::observability::OtlpExporter::Config\ncore/observability/otlp_exporter.hpp:22" as c1da846ca640f9ed1 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/observability/otlp_exporter.hpp#L22]] {
+  + std::string endpoint = "http://localhost:4318/v1/traces";
+  + std::string service_name = "smo-node";
+  + uint32_t batch_size = 512;
+  + uint32_t flush_interval_ms = 5000;
+  + uint32_t max_queue_size = 2048;
+  + std::string protocol = "http";
+}
+class "smo::observability::OtlpExporter::Stats\ncore/observability/otlp_exporter.hpp:48" as cfa4159d0802bd3b4 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/observability/otlp_exporter.hpp#L48]] {
+  + uint64_t spans_exported = 0;
+  + uint64_t spans_dropped = 0;
+  + uint64_t export_failures = 0;
+  + uint64_t last_export_ns = 0;
+}
+@enduml

@@ -1,0 +1,74 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/crypto / C++ type declarations 19-24
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::crypto::RecoveryCryptoProvider\ncore/crypto/recovery_crypto.hpp:40" as cc03f24293e4e3b6f <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/recovery_crypto.hpp#L40]] {
+  + static constexpr size_t kSaltSize = 32;
+  + static constexpr size_t kNonceSize = 12;
+  + static constexpr size_t kTagSize = 16;
+  + static constexpr size_t kKeySize = 32;
+  + static constexpr size_t kEnvelopeHeaderSize = 60;
+  + static Bytes derive_key(BytesView passphrase, BytesView salt, const kdf::Argon2idParams& params);
+  + static Result<Bytes> seal(BytesView plaintext, BytesView aad, BytesView passphrase, const kdf::Argon2idParams& params, RngRef& rng);
+  + static Result<Bytes> open(BytesView envelope, BytesView aad, BytesView passphrase);
+  + static bool is_envelope(BytesView blob);
+  + static kdf::Argon2idParams parse_params(BytesView envelope);
+  + static Bytes build_envelope(const kdf::Argon2idParams& params, BytesView salt, BytesView nonce, BytesView ciphertext);
+  - static constexpr uint8_t kMagic[2] =
+  - static constexpr uint8_t kVersion = 1;
+}
+class "smo::CryptoRegistry\ncore/crypto/registry.hpp:10" as cd0ae42668564ea33 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/registry.hpp#L10]] {
+  + static CryptoRegistry& instance();
+  + Result<void> register_suite(const CryptoProvider& provider);
+  + Result<const CryptoProvider*> get_suite(CryptoSuiteID id) const;
+  + std::vector<CryptoSuiteID> available_suites() const;
+  - CryptoRegistry() = default;
+  - CryptoRegistry(const CryptoRegistry&) = delete;
+  - CryptoRegistry& operator=(const CryptoRegistry&) = delete;
+  - struct Entry
+  - std::vector<Entry> suites_;
+}
+class "smo::CryptoRegistry::Entry\ncore/crypto/registry.hpp:30" as cc324c69cb78b1c4b <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/registry.hpp#L30]] {
+  + CryptoSuiteID id;
+  + const CryptoProvider* provider;
+}
+class "smo::secure::SecureBuffer\ncore/crypto/secure/zeroize.hpp:17" as cacc31b7d5ca0395b <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/secure/zeroize.hpp#L17]] {
+  + SecureBuffer() = default;
+  + explicit SecureBuffer(size_t n) : data_(n, 0)
+  + SecureBuffer(const uint8_t* p, size_t n) : data_(p, p + n)
+  + ~SecureBuffer() noexcept
+  + SecureBuffer(const SecureBuffer&) = delete;
+  + SecureBuffer& operator=(const SecureBuffer&) = delete;
+  + SecureBuffer(SecureBuffer&& other) noexcept : data_(std::move(other.data_))
+  + SecureBuffer& operator=(SecureBuffer&& other) noexcept
+  + uint8_t* data() noexcept
+  + const uint8_t* data() const noexcept
+  + size_t size() const noexcept
+  + bool empty() const noexcept
+  + void resize(size_t n)
+  + void cleanse() noexcept
+  - std::vector<uint8_t> data_;
+}
+class "smo::crypto::ShamirShare\ncore/crypto/shamir.hpp:23" as c63509f06ebc59345 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/shamir.hpp#L23]] {
+  + uint8_t index;
+  + Bytes y;
+  + Result<Bytes> serialize() const;
+  + static Result<ShamirShare> deserialize(BytesView data);
+}
+class "smo::signer::Ed25519Provider\ncore/crypto/signer/ed25519_provider.hpp:8" as c04d95c8e48653bad <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/crypto/signer/ed25519_provider.hpp#L8]] {
+  + static KeypairResult generate_keypair(RngRef& rng);
+  + static Bytes sign(BytesView msg, BytesView secret_key, RngRef& rng);
+  + static bool verify(BytesView msg, BytesView signature, BytesView public_key);
+  + static Result<KeypairResult> derive_keypair_from_seed(BytesView seed);
+}
+@enduml

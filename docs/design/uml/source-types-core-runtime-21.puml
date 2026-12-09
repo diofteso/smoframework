@@ -1,0 +1,96 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/runtime / C++ type declarations 121-126
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::runtime::StepState\ncore/runtime/runtime_types.hpp:543" as c03f33e4df7aa5022 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_types.hpp#L543]] {
+  + Pending = 0
+  + Ready = 1
+  + Running = 2
+  + WaitingRetry = 3
+  + Compensating = 4
+  + Completed = 10
+  + Compensated = 11
+  + Failed = 20
+  + Cancelled = 21
+  + Skipped = 22
+  + CompFault = 23
+}
+class "smo::runtime::PlanState\ncore/runtime/runtime_types.hpp:558" as cd7f28fd4925f702b <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_types.hpp#L558]] {
+  + Resolving = 0
+  + Ready = 1
+  + Executing = 2
+  + Completed = 10
+  + PartiallyDone = 11
+  + Failed = 20
+  + Cancelled = 21
+  + Compensating = 30
+  + Compensated = 31
+}
+class "smo::runtime::StepStatus\ncore/runtime/runtime_types.hpp:571" as cf70187a5ce31737b <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_types.hpp#L571]] {
+  + StepState state = StepState::Pending;
+  + std::string output;
+  + ContractResult contract_result;
+  + std::string error_message;
+  + uint64_t started_at_ns = 0;
+  + uint64_t completed_at_ns = 0;
+  + uint64_t last_retry_at_ns = 0;
+  + int attempt = 0;
+  + int max_retries = 3;
+  + uint64_t retry_delay_ns = 1'000'000'000;
+  + uint64_t cumulative_wait_ns = 0;
+  + bool is_terminal() const
+  + bool is_success() const
+  + bool is_retryable() const
+}
+class "smo::runtime::PlanContext\ncore/runtime/runtime_types.hpp:593" as c495c759a33cfdf2d <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_types.hpp#L593]] {
+  + std::string request_id;
+  + std::string plan_id;
+  + std::string execution_id;
+  + uint64_t started_ns = 0;
+  + uint64_t deadline_ns = 0;
+  + PlanState plan_state = PlanState::Resolving;
+  + std::unordered_map<std::string, std::string> context;
+  + std::unordered_map<std::string, StepStatus> step_status;
+  + uint64_t steps_completed = 0;
+  + uint64_t steps_failed = 0;
+  + std::string current_step;
+  + bool aborted = false;
+  + std::string abort_reason;
+  + EventBus* event_bus = nullptr;
+  + class Dispatcher* dispatcher = nullptr;
+  + class OutputManager* output = nullptr;
+  + class PolicyEngine* policy = nullptr;
+  + class Scheduler* scheduler = nullptr;
+  + struct RuntimeServices* services = nullptr;
+}
+class "smo::runtime::StepTransitionEvent\ncore/runtime/runtime_types.hpp:622" as ce6a27ff0b6bd1727 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_types.hpp#L622]] {
+  + std::string execution_id;
+  + std::string step_id;
+  + StepState from;
+  + StepState to;
+  + std::string reason;
+  + uint64_t timestamp_ns;
+}
+class "smo::runtime::ContractLifecycleState\ncore/runtime/runtime_types.hpp:635" as c4335ae4de145d151 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_types.hpp#L635]] {
+  + Registered = 0
+  + Loaded = 1
+  + Initialized = 2
+  + Ready = 3
+  + Idle = 4
+  + Unloaded = 10
+  + LoadFailed = 20
+  + InitFailed = 21
+  + InitTimeout = 22
+  + CrashLoop = 23
+}
+@enduml

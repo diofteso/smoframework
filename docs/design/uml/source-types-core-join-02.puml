@@ -1,0 +1,66 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/join / C++ type declarations 7-10
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::join::JoinEvent\ncore/join/join_protocol.hpp:184" as cb76d0c0a8a40b82d <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/join/join_protocol.hpp#L184]] {
+  + TOKEN_PARSED = 100
+  + CSR_BUILT = 101
+  + MSG_SENT = 102
+  + RESPONSE_RCVD = 103
+  + CERT_VERIFIED = 104
+  + CERT_INVALID = 105
+  + SYNC_REQUESTED = 106
+  + SYNC_COMPLETE = 107
+  + GOSSIP_STARTED = 108
+  + GOSSIP_COMPLETE = 109
+  + GOSSIP_TIMEOUT = 113
+  + TIMEOUT = 110
+  + RETRY = 111
+  + FAIL = 112
+}
+class "smo::join::JoinService::Impl\ncore/join/join_service.cpp:11" as c200a1d0d52e3934d <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/join/join_service.cpp#L11]] {
+  + Impl(MeshManager& mesh_mgr, authority::MeshAuthority& authority, Config cfg) : mesh_mgr_(mesh_mgr), authority_(authority), config_(std::move(cfg))
+  + Result<void> initialize()
+  + Result<JoinResponse> handle_join_request(const JoinRequest& req)
+  + Result<BootstrapSyncResponse> handle_bootstrap_sync(const BootstrapSyncRequest& req)
+  + void reset_fsm()
+  + Result<void> save_fsm_state()
+  + Result<void> load_fsm_state()
+  + JoinState current_state() const
+  - MeshManager& mesh_mgr_;
+  - authority::MeshAuthority& authority_;
+  - Config config_;
+  - FsmInstance fsm_;
+}
+class "smo::join::JoinService\ncore/join/join_service.hpp:22" as c2627f25d972ad586 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/join/join_service.hpp#L22]] {
+  + struct Config
+  + explicit JoinService(MeshManager& mesh_mgr, authority::MeshAuthority& authority, Config config =
+  + ~JoinService();
+  + JoinService(JoinService&&) = default;
+  + JoinService& operator=(JoinService&&) = default;
+  + JoinService(const JoinService&) = delete;
+  + JoinService& operator=(const JoinService&) = delete;
+  + Result<void> initialize();
+  + Result<JoinResponse> handle_join_request(const JoinRequest& req);
+  + Result<BootstrapSyncResponse> handle_bootstrap_sync(const BootstrapSyncRequest& req);
+  + Result<void> reset_fsm();
+  + Result<void> save_fsm_state();
+  + Result<void> load_fsm_state();
+  + JoinState current_state() const;
+  - class Impl;
+  - std::unique_ptr<Impl> impl_;
+}
+class "smo::join::JoinService::Config\ncore/join/join_service.hpp:25" as c1b75cdda144c4e01 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/join/join_service.hpp#L25]] {
+  + std::string data_dir;
+}
+@enduml

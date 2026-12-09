@@ -1,0 +1,84 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/runtime / C++ type declarations 139-144
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::runtime::SchedulePriority\ncore/runtime/scheduler.hpp:22" as c3cad2fb44ed58910 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/scheduler.hpp#L22]] {
+  + Low = 0
+  + Normal = 50
+  + High = 100
+  + Critical = 255
+}
+class "smo::runtime::Task\ncore/runtime/scheduler.hpp:30" as cb67d08eb58066194 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/scheduler.hpp#L30]] {
+  + std::string task_id;
+  + std::string contract_id;
+  + std::string execution_id;
+  + std::string trace_id;
+  + std::vector<std::string> target_nodes;
+  + uint32_t priority = 50;
+  + int64_t deadline_ns = 0;
+  + int32_t max_retries = 3;
+  + std::unordered_map<std::string, std::string> payload;
+}
+class "smo::runtime::ScheduledTask\ncore/runtime/scheduler.hpp:43" as c1e4113850072cd3e <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/scheduler.hpp#L43]] {
+  + Task task;
+  + std::string assigned_node;
+  + int64_t scheduled_time_ns = 0;
+  + int64_t started_ns = 0;
+  + int64_t completed_ns = 0;
+  + int32_t retry_count = 0;
+  + std::string status;
+}
+class "smo::runtime::ResourceRequirements\ncore/runtime/scheduler.hpp:54" as c52e16853fbbabbb9 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/scheduler.hpp#L54]] {
+  + int64_t cpu_millis = 0;
+  + int64_t memory_bytes = 0;
+  + int64_t disk_bytes = 0;
+  + int64_t network_bps = 0;
+  + std::vector<std::string> required_devices;
+}
+class "smo::runtime::NodeCapacity\ncore/runtime/scheduler.hpp:63" as c5c909a77e2011685 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/scheduler.hpp#L63]] {
+  + std::string node_id;
+  + int64_t total_cpu_millis = 0;
+  + int64_t available_cpu_millis = 0;
+  + int64_t total_memory_bytes = 0;
+  + int64_t available_memory_bytes = 0;
+  + int64_t total_disk_bytes = 0;
+  + int64_t available_disk_bytes = 0;
+  + std::vector<std::string> available_devices;
+  + std::vector<std::string> labels;
+  + int64_t last_update_ns = 0;
+  + bool healthy = true;
+}
+class "smo::runtime::Scheduler\ncore/runtime/scheduler.hpp:82" as cb82090b72b9d32ab <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/scheduler.hpp#L82]] {
+  + struct Config
+  + Scheduler();
+  + explicit Scheduler(const Config& config);
+  + ~Scheduler();
+  + Scheduler(const Scheduler&) = delete;
+  + Scheduler& operator=(const Scheduler&) = delete;
+  + Scheduler(Scheduler&&) noexcept;
+  + Scheduler& operator=(Scheduler&&) noexcept;
+  + Result<std::string> submit(const Task& task);
+  + Result<void> cancel(const std::string& task_id);
+  + Result<std::string> status(const std::string& task_id) const;
+  + Result<std::string> result(const std::string& task_id) const;
+  + Result<void> register_node(const NodeCapacity& capacity);
+  + Result<void> unregister_node(const std::string& node_id);
+  + Result<NodeCapacity> get_node_status(const std::string& node_id) const;
+  + Result<std::vector<NodeCapacity>> list_nodes() const;
+  + Result<void> update_node_health(const std::string& node_id, bool healthy);
+  + struct Stats
+  + Result<Stats> get_stats() const;
+  - class Impl;
+  - std::unique_ptr<Impl> impl_;
+}
+@enduml

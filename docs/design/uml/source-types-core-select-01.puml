@@ -1,0 +1,66 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/select / C++ type declarations 1-6
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::select::(anonymous@19)::TokenType\ncore/select/selector.cpp:59" as c6c8162a469205361 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/select/selector.cpp#L59]] {
+  + Ident
+  + Str
+  + Number
+  + Eq
+  + Neq
+  + Lt
+  + Gt
+  + Le
+  + Ge
+  + And
+  + Or
+  + Not
+  + LParen
+  + RParen
+  + Eof
+}
+class "smo::select::(anonymous@19)::Token\ncore/select/selector.cpp:78" as cbd766e1c06238c07 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/select/selector.cpp#L78]] {
+  + TokenType type;
+  + std::string value;
+}
+class "smo::select::(anonymous@19)::Lexer\ncore/select/selector.cpp:84" as c9098c595974280fa <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/select/selector.cpp#L84]] {
+  + explicit Lexer(std::string_view src) : src_(src), pos_(0)
+  + Token peek()
+  + Token consume()
+  - std::string_view src_;
+  - size_t pos_ = 0;
+  - Token lookahead_
+  - Token advance()
+  - void skip_whitespace()
+  - Token scan_string()
+}
+class "smo::select::(anonymous@19)::EvalContext\ncore/select/selector.cpp:216" as cdcb94475d4cef863 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/select/selector.cpp#L216]] {
+  + const PeerRecord& rec;
+  + double trust = 0.0;
+  + std::string get_field(const std::string& name) const
+  + bool tags_contain(const std::string& tag) const
+}
+class "smo::select::(anonymous@19)::ExprParser\ncore/select/selector.cpp:265" as c8038cb76201a0668 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/select/selector.cpp#L265]] {
+  + explicit ExprParser(Lexer& lex) : lex_(lex)
+  + bool parse(const EvalContext& ctx)
+  - Lexer& lex_;
+  - bool or_expr(const EvalContext& ctx)
+  - bool and_expr(const EvalContext& ctx)
+  - bool primary(const EvalContext& ctx)
+}
+class "smo::select::(anonymous@19)::ScoredPeer\ncore/select/selector.cpp:410" as c70991f6282904373 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/select/selector.cpp#L410]] {
+  + const PeerRecord* rec;
+  + double trust;
+  + double score;
+}
+@enduml

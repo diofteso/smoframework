@@ -1,0 +1,71 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/runtime / C++ type declarations 43-48
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::ExecutionEngine\ncore/runtime/execution_engine.hpp:52" as c41e9021dcedcfc51 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/execution_engine.hpp#L52]] {
+  + struct Config
+  + ExecutionEngine();
+  + explicit ExecutionEngine(const Config& config);
+  + ~ExecutionEngine();
+  + ExecutionEngine(const ExecutionEngine&) = delete;
+  + ExecutionEngine& operator=(const ExecutionEngine&) = delete;
+  + ExecutionEngine(ExecutionEngine&&) = default;
+  + ExecutionEngine& operator=(ExecutionEngine&&) = default;
+  + Result<std::string> submit(const ExecutionContext& context);
+  + Result<std::string> get_status(const std::string& execution_id) const;
+  + Result<void> cancel(const std::string& execution_id);
+  + Result<ExecutionResult> get_result(const std::string& execution_id) const;
+  + Result<std::vector<std::string>> list_active() const;
+  + Result<std::vector<std::string>> get_history(const std::string& contract_id) const;
+  - class Impl;
+  - std::unique_ptr<Impl> impl_;
+}
+class "smo::ExecutionEngine::Config\ncore/runtime/execution_engine.hpp:55" as c330619aba6ee7b3e <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/execution_engine.hpp#L55]] {
+  + size_t max_concurrent_executions = 100;
+  + size_t worker_threads = 4;
+  + int64_t default_timeout_ns = 30'000'000'000;
+  + size_t max_retry_attempts = 3;
+}
+class "smo::TraceContext\ncore/runtime/execution_engine.hpp:96" as ca19491bbd9f2122b <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/execution_engine.hpp#L96]] {
+  + std::string trace_id;
+  + std::string span_id;
+  + std::string parent_span_id;
+  + std::string trace_flags;
+}
+class "smo::runtime::GovernanceMiddlewareService\ncore/runtime/governance_middleware_service.hpp:14" as c6de96da67048b860 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/governance_middleware_service.hpp#L14]] {
+  + struct Dependencies
+  + GovernanceMiddlewareService(MiddlewarePipeline& pipeline, Dependencies deps);
+  + Result<void> initialize();
+  + void tick(int64_t now_ns);
+  + void shutdown();
+  - MiddlewarePipeline& pipeline_;
+  - std::unique_ptr<PolicyMiddleware> policy_middleware_;
+  - GovernanceEngine* governance_engine_ = nullptr;
+}
+class "smo::runtime::GovernanceMiddlewareService::Dependencies\ncore/runtime/governance_middleware_service.hpp:17" as c9cd61aa49bd79764 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/governance_middleware_service.hpp#L17]] {
+  + GovernanceEngine* governance_engine = nullptr;
+  + TrustManager* trust_mgr = nullptr;
+  + acl::PolicyEngine* policy_engine = nullptr;
+  + NodeLifecycleFSM* lifecycle_fsm = nullptr;
+}
+class "smo::HistoryService::Impl\ncore/runtime/history.cpp:45" as c26bf2537295f2c54 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/history.cpp#L45]] {
+  + sqlite3* db = nullptr;
+  + Config config;
+  + uint64_t sequence_counter = 0;
+  + Impl(const Config& cfg) : config(cfg)
+  + ~Impl()
+  + Result<void> open()
+  + void close()
+  + template <typename T, typename Mapper> Result<std::vector<T>> exec_query(const std::string& base_sql, const std::vector<std::pair<int, std::string>>& bindings, uint64_t limit, Mapper&& row_mapper) const
+}
+@enduml

@@ -1,0 +1,110 @@
+@startuml sequence-observation
+title SMO current event, audit, history and telemetry propagation (667c5c0)
+autonumber
+hide footbox
+participant "NodeRuntime / registry setup" as Node
+participant "inline PlanExecutor" as Plan
+participant "ActionExecutor (host side)" as Action
+participant "EventBus" as Bus
+participant "EventRegistryService callbacks" as Registry
+database "EventStore (events.db)" as Store
+participant "optional AuditService" as Audit
+participant "Telemetry / TelemetryService" as Telemetry
+participant "MetricsServer / HttpServer" as HTTP
+participant "OtlpExporter" as OTLP
+participant "HistoryService (query surface)" as History
+participant "CLI handle_history / handle_trace" as CLI
+participant "CLIContextManager / DeploymentContract" as HistorySources
+actor "HTTP observer / CLI caller" as Observer
+Node -> Registry : register_all()
+Registry -> Bus : subscribe(event types, local callbacks)
+Registry -> Telemetry : register five daemon health callbacks returning true
+note right of Registry
+Subscription IDs are not retained for teardown here.
+ServiceRegistry also receives borrowed bus / copied live services;
+those registrations do not establish actual registry consumers.
+event_registry_service.cpp:11-174.
+end note
+opt plan receives ActionEmitEvent
+  Plan -> Bus : publish(type, source_id=plan execution_id, details)
+  Bus -> Registry : invoke matching local subscriber callbacks
+  Registry -> Registry : print/log or explicit domain effect by event type
+end
+opt returned ActionEmitEvent processed again by host ActionExecutor
+  Action -> Bus : publish(source_id=local_node_id,\ncorrelation_id=packet session ID, execution_id=packet intent ID)
+  Bus -> Registry : matching local callbacks
+  Action -> Store : append(EventRecord with execution_id=packet intent ID,\ntrace_id=packet session ID, contract_id="action_executor")
+  Store --> Action : Result ignored in this call site
+  opt AuditService supplied
+    Action -> Audit : emit(AuditEvent)
+  end
+end
+note over Plan,Store #FFF4DB
+These two source paths can both publish the same returned effect.
+Plan execution ID, packet intent ID and packet session ID differ;
+do not draw them as one canonical distributed execution identity.
+plan_executor.hpp:257-270; action_executor.cpp:194-240.
+end note
+note over Audit,History
+RuntimeKernel::audit is a no-op stage (runtime_kernel.cpp:437-443).
+AuditMiddleware::on_stage(AfterCommit) has a publication body
+(middleware.cpp:102-120); no invocation is inserted into the kernel
+without an observed pipeline call.
+HistoryService has SQLite query/open interfaces; no verified automatic
+EventBus -> HistoryService persistence producer is inferred.
+history.cpp:253-625 is not proof those rows are written by this path.
+end note
+note right of History #FFF4DB
+STOP: get_execution_history/get_trace_events source bodies exist,
+but no automatic producer/production query caller is inferred here.
+Do not draw a hypothetical consumer invocation as a product path.
+end note
+alt CLI history command
+  Observer -> CLI : handle_history(intent)
+  CLI -> HistorySources : context_.get_history()
+  HistorySources --> CLI : local CLI command-line history
+  CLI --> Observer : print last N command lines (not execution history)
+else CLI trace command and connected
+  Observer -> CLI : handle_trace(contract_id)
+  CLI -> HistorySources : network_execute(CONTRACT_MGMT,"trace",args)
+  ref over HistorySources : ordinary network/runtime route
+  HistorySources -> HistorySources : DeploymentContract::handle_trace(input)
+  HistorySources --> CLI : deployment catalog events (dc.events)
+  CLI --> Observer : print payload (not generic execution trace)
+end
+Node -> HTTP : MetricsServer::start(admin_port)
+HTTP -> HTTP : register /metrics and /health handlers
+Node -> OTLP : start()
+note right of OTLP #FFF4DB
+STOP at production collector/exporter bridge:
+starting an exporter is not supplying spans.
+Do not add Telemetry drain -> export_spans without a caller.
+end note
+loop periodic telemetry tick
+  Node -> Telemetry : tick(now, peer_count, uptime, repairs_done)
+  Telemetry -> Telemetry : set gauges; export_prometheus(); write metrics.prom
+  note right of Telemetry
+  membership_epoch currently uses now_ns % 1,000,000.
+  This is not a verified mesh epoch read.
+  telemetry_service.cpp:20-45.
+  end note
+end
+alt observer GET /metrics
+  Observer -> HTTP : HTTP request
+  HTTP -> Telemetry : export_prometheus()
+  HTTP --> Observer : text snapshot
+else observer GET /health
+  Observer -> HTTP : HTTP request
+  HTTP -> Telemetry : health_snapshot(); snapshot.to_json()
+  HTTP --> Observer : JSON, HTTP 200 or 503 by snapshot.healthy
+end
+note over Node,Observer
+Source: event_bus.cpp:5-29; event_registry_service.cpp:11-174;
+action_executor.cpp:194-240; metrics_server.cpp:9-34;
+node_runtime.cpp:882-916; otlp_exporter.cpp:119-158.
+CLI history/trace: cli_application.cpp:2581-2635;
+deployment_contract.cpp:281-312. History lifeline is deliberately unconnected.
+All observer arrows show actual available source bodies/call sites with
+explicit conditions; no new R0 endpoint or all-network log commit is claimed.
+end note
+@enduml

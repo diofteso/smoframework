@@ -1,0 +1,133 @@
+@startuml sequence-daemon-lifecycle
+title SMO daemon composition, startup and ordered stop (667c5c0)
+autonumber
+hide footbox
+actor "smo-node caller / signal flag" as Host
+participant "NodeRuntime facade" as Facade
+participant "NodeRuntime::Impl" as Impl
+participant "Identity / files" as Files
+participant "EventStore" as Store
+participant "ListenerBindings" as Listeners
+participant "PeerStore / MembershipTable" as Peers
+participant "heartbeat / relay" as Network
+participant "BootstrapClient" as Bootstrap
+participant "network::stun helper" as STUN
+participant "supplied runtime/domain services" as Services
+participant "ContractRegistryService" as Registry
+participant "EventRegistryService" as Events
+participant "SyncService / AntiEntropyService" as Sync
+Host -> Facade : initialize()
+Facade -> Impl : initialize()
+alt phase != Created
+  Impl --> Host : Error: requires fresh instance
+else Created
+  Impl -> Impl : phase=Initializing; initialize_components()
+  Impl -> Impl : ensure_crypto(); get_crypto(kSuitePurePQC)
+  Impl -> Files : Identity::load_from_file(data_dir/identity.json)
+  alt missing crypto or identity failure
+    Impl -> Impl : shutdown()
+    ref over Impl : failure teardown follows the stop block below
+    Impl --> Host : original Error
+  else prerequisites loaded
+    Impl -> Store : open(data_dir/events.db)
+    alt store open fails
+      Impl -> Impl : log warning and continue
+    end
+    Impl -> Files : load server cert / root public key / mesh config + epoch
+    Impl -> Listeners : bind_udp(udp_transport, endpoint)
+    alt UDP bind fails
+      Impl -> Impl : warn; UDP is optional
+    end
+    Impl -> Peers : open(data_dir); on success sync_to_membership()
+    opt UDP listener exists
+      Impl -> Network : heartbeat.start(listener,membership,health,relay)
+      Impl -> Network : relay.start(membership,udp,...)
+    end
+    Impl -> Listeners : bind_tcp(tcp_transport, endpoint)
+    alt TCP bind fails
+      Impl -> Impl : initialize() catches component Error; shutdown()
+      Impl -> Listeners : close() during shutdown_network()
+      Impl --> Host : initialization Error
+    else TCP bound
+      Impl -> STUN : discover_mapped_address(); update self_record if successful
+      note right of Impl : STUN failure is logged and non-fatal.
+      Impl -> Impl : construct remaining domain/registry services
+      opt seed_addr configured and parses
+        Impl -> Bootstrap : bootstrap(seed, crypto, identity, self_record,\ndiscovery, certificate config, mesh_id, epoch)
+        alt bootstrap reports failure
+          Impl -> Impl : log; continue as first node
+        end
+      end
+      Impl -> Impl : subscribe_membership_events(); phase=Wiring
+      Impl -> Services : initialize session / authority-mesh / recovery-trust /\ngovernance / kernel / telemetry services as present
+      note right of Services
+      wire_runtime has conditional calls and warning-only failures;
+      this aggregate is not an invented lifecycle manager.
+      See node_runtime.cpp:1084-1195.
+      end note
+      Impl -> Registry : register_all() [contracts, routes, packet handlers]
+      Impl -> Events : register_all() [subscriptions/registry/health]
+      Impl -> Services : start MetricsServer / OtlpExporter if present;\nattach telemetry to session manager and runtime Dispatcher
+      note right of Impl : Startup errors here are logged; source continues.
+      Impl -> Impl : phase=Ready
+      Impl --> Host : success
+    end
+  end
+end
+Host -> Facade : start()
+Facade -> Impl : start()
+alt phase != Ready
+  Impl --> Host : start Error / facade exit 1
+else Ready
+  Impl -> Events : start_anti_entropy(DaemonSyncBackend)
+  Events -> Sync : construct AntiEntropyService; start()
+  Impl -> Sync : SyncService::start()
+  Impl -> Impl : phase=Running
+  Host -> Facade : run()
+  Facade -> Impl : run()
+  loop running_flag exists and true
+    Impl -> Sync : tick(now)
+    opt five-second periodic block due
+      Impl -> Network : discovery/heartbeat/relay tick(now)
+      Impl -> Sync : anti_entropy.tick(now)
+      Impl -> Services : tick supplied session/recovery/governance/kernel/telemetry
+    end
+    ref over Impl : UDP/TCP I/O sequence + periodic PeerStore flush
+  end
+  Impl --> Facade : 0
+end
+Host -> Facade : shutdown()
+Facade -> Impl : shutdown()
+alt phase already Stopped
+  Impl --> Facade : return
+else first stop
+  Impl -> Impl : phase=Stopped; detect previous wired state
+  alt previous phase Created
+    Impl --> Facade : return without startup resources
+  else acquired resources possible
+    opt wired service lifecycle
+      Impl -> Services : telemetry/session/recovery/governance/kernel shutdown()
+    end
+    Impl -> Services : stop metrics server / OTLP exporter if present
+    Impl -> Sync : gossip.stop(); sync.stop(); anti_entropy.stop() if present
+    Impl -> Network : relay.stop(); heartbeat.stop(); gossip.set_udp_listener(nullptr)
+    Impl -> Listeners : close() [attempt acquired listeners]
+    opt wired
+      Impl -> Services : session_mgr.collect_garbage()
+    end
+    opt PeerStore open
+      Impl -> Peers : if wired sync_from_membership(); close()
+    end
+  end
+end
+note over Host,Sync
+Source: node_runtime.cpp:528-879,1037-1195,1354-1418,1583-1667;
+event_registry_service.cpp:188-196. Optional ancillary setup within these
+stages is not exhaustively expanded; methods are not a new lifecycle manager.
+EventStore has no explicit close in this shutdown body; destruction owns it.
+Listener rollback is not a promise every domain store closes before return.
+Impl destructor calls shutdown_network() only, followed by member RAII;
+it does not invoke this entire shutdown() sequence automatically.
+No runtime or signal test was executed to construct this diagram.
+end note
+@enduml

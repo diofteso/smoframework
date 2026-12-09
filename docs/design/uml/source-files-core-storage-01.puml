@@ -1,0 +1,55 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/storage / source paths 1-12
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "core/storage/audit_store.cpp\nproject" as n7dddcb6a7e443 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/storage/audit_store.cpp]]
+component "core/storage/audit_store.hpp\nproject" as n43a584c8e5ad0 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/storage/audit_store.hpp]]
+component "core/storage/database.cpp\nproject" as nff57b0437f51d [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/storage/database.cpp]]
+component "core/storage/database.hpp\nproject" as n5e75760c879b5 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/storage/database.hpp]]
+component "core/storage/manifest_store.cpp\nproject" as na1ad097dcf686 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/storage/manifest_store.cpp]]
+component "core/storage/manifest_store.hpp\nproject" as n8067168a5a79a [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/storage/manifest_store.hpp]]
+component "core/storage/migration.cpp\nproject" as nc1db32943ef8c [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/storage/migration.cpp]]
+component "core/storage/migration.hpp\nproject" as n12337a058c3df [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/storage/migration.hpp]]
+component "core/storage/schemas.hpp\nproject" as n928824df8c849 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/storage/schemas.hpp]]
+component "core/storage/sqlite_store.cpp\nproject" as ne62316977cf8d [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/storage/sqlite_store.cpp]]
+component "core/storage/sqlite_store.hpp\nproject" as n57d5a938d3c84 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/storage/sqlite_store.hpp]]
+component "core/storage/store_id.hpp\nproject" as n3fc0d2a8287e0 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/storage/store_id.hpp]]
+package "core / other files" as n829a60803dc88 #F1F3F7
+package "core/errors / other files" as n843876b1829a9 #F1F3F7
+package "core/crypto / other files" as n7bdbec3df43cd #F1F3F7
+package "core/runtime / other files" as n21736609ff6de #F1F3F7
+n12337a058c3df ..> n3fc0d2a8287e0 : include
+n12337a058c3df ..> n5e75760c879b5 : include
+n12337a058c3df ..> n843876b1829a9 : include
+n43a584c8e5ad0 ..> n21736609ff6de : include
+n43a584c8e5ad0 ..> n7bdbec3df43cd : include
+n43a584c8e5ad0 ..> n829a60803dc88 : include
+n43a584c8e5ad0 ..> n843876b1829a9 : include
+n57d5a938d3c84 ..> n12337a058c3df : include
+n57d5a938d3c84 ..> n3fc0d2a8287e0 : include
+n57d5a938d3c84 ..> n5e75760c879b5 : include
+n57d5a938d3c84 ..> n829a60803dc88 : include
+n57d5a938d3c84 ..> n843876b1829a9 : include
+n5e75760c879b5 ..> n3fc0d2a8287e0 : include
+n5e75760c879b5 ..> n829a60803dc88 : include
+n5e75760c879b5 ..> n843876b1829a9 : include
+n7dddcb6a7e443 ..> n43a584c8e5ad0 : include
+n8067168a5a79a ..> n829a60803dc88 : include
+n8067168a5a79a ..> n843876b1829a9 : include
+n928824df8c849 ..> n3fc0d2a8287e0 : include
+na1ad097dcf686 ..> n8067168a5a79a : include
+nc1db32943ef8c ..> n12337a058c3df : include
+ne62316977cf8d ..> n57d5a938d3c84 : include
+ne62316977cf8d ..> n928824df8c849 : include
+nff57b0437f51d ..> n5e75760c879b5 : include
+@enduml

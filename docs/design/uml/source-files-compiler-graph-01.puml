@@ -1,0 +1,28 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title compiler/graph / source paths 1-3
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "compiler/graph/builder.cpp\nproject" as n84ea9e2fdd646 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/compiler/graph/builder.cpp]]
+component "compiler/graph/builder.hpp\nproject" as n36d2eb0912876 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/compiler/graph/builder.hpp]]
+component "compiler/graph/graph.h\nproject" as n91a2b28b5b54b [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/compiler/graph/graph.h]]
+package "core/crypto / other files" as n7bdbec3df43cd #F1F3F7
+package "compiler/planner / other files" as nbf74a9db93b50 #F1F3F7
+package "core/errors / other files" as n843876b1829a9 #F1F3F7
+package "core/opcode / other files" as nda07fcf3558b0 #F1F3F7
+n36d2eb0912876 ..> n843876b1829a9 : include
+n36d2eb0912876 ..> n91a2b28b5b54b : include
+n36d2eb0912876 ..> nbf74a9db93b50 : include
+n84ea9e2fdd646 ..> n36d2eb0912876 : include
+n84ea9e2fdd646 ..> n7bdbec3df43cd : include
+n91a2b28b5b54b ..> nda07fcf3558b0 : include
+@enduml

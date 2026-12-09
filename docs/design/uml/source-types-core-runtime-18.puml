@@ -1,0 +1,82 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/runtime / C++ type declarations 103-108
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::runtime::ContextValue\ncore/runtime/runtime_types.hpp:138" as c425bed9ca1d544c9 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_types.hpp#L138]] {
+  + using Value = std::variant<std::monostate, bool, int64_t, double, std::string, Bytes, std::unordered_map<std::string, std::string>, std::vector<std::string>>;
+  + ContextValue() = default;
+  + ContextValue(const ContextValue&) = default;
+  + ContextValue(ContextValue&&) = default;
+  + ContextValue& operator=(const ContextValue&) = default;
+  + ContextValue& operator=(ContextValue&&) = default;
+  + ContextValue(bool v) : value_(v)
+  + ContextValue(int64_t v) : value_(v)
+  + ContextValue(double v) : value_(v)
+  + ContextValue(const std::string& v) : value_(v)
+  + ContextValue(const char* v) : value_(std::string(v))
+  + ContextValue(Bytes v) : value_(std::move(v))
+  + ContextValue(const std::unordered_map<std::string, std::string>& v) : value_(v)
+  + ContextValue(const std::vector<std::string>& v) : value_(v)
+  + bool is_null() const
+  + bool is_bool() const
+  + bool is_int64() const
+  + bool is_double() const
+  + bool is_string() const
+  + bool is_bytes() const
+  + bool is_map() const
+  + bool is_array() const
+  + template <typename T> Result<T> get() const
+  + std::string to_string() const
+  + Result<ContextValue> operator[](const std::string& key) const
+  - Value value_;
+}
+class "smo::runtime::ContractInput\ncore/runtime/runtime_types.hpp:243" as cc7492be4a2d7b936 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_types.hpp#L243]] {
+  + std::string method;
+  + ContextValue arguments;
+  + static ContractInput method_only(const std::string& method)
+  + static ContractInput with_map(const std::string& method, const std::unordered_map<std::string, std::string>& map)
+  + static ContractInput with_string(const std::string& method, const std::string& data)
+}
+class "smo::runtime::ContractConfig\ncore/runtime/runtime_types.hpp:263" as cb588df597290b858 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_types.hpp#L263]] {
+  + std::unordered_map<std::string, std::string> settings;
+  + ContractCapabilities granted_capabilities;
+  + std::string data_dir;
+  + uint64_t max_execution_time_ns = 30'000'000'000;
+}
+class "smo::runtime::ExecutionInfo\ncore/runtime/runtime_types.hpp:274" as c597a40ebee8530fd <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_types.hpp#L274]] {
+  + uint64_t execution_id = 0;
+  + uint64_t parent_execution_id = 0;
+  + std::string correlation_id;
+  + std::string requester;
+  + std::string contract_id;
+  + std::string node_id;
+  + std::string mesh_id;
+  + uint64_t epoch = 0;
+  + uint64_t deadline_ns = 0;
+  + uint64_t started_at_ns = 0;
+  + uint64_t budget_ns = 30'000'000'000;
+  + bool is_expired() const
+}
+class "smo::runtime::Variables\ncore/runtime/runtime_types.hpp:302" as c2d1937c550d25f43 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_types.hpp#L302]] {
+  + mutable std::unordered_map<std::string, ContextValue> store;
+  + void set(const std::string& key, ContextValue value) const
+  + Result<ContextValue> get(const std::string& key) const
+  + template <typename T> Result<T> get(const std::string& key) const
+  + bool has(const std::string& key) const
+  + void erase(const std::string& key) const
+}
+class "smo::runtime::ActionDispatchContract\ncore/runtime/runtime_types.hpp:331" as c37dba832537460bc <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_types.hpp#L331]] {
+  + std::string contract_id;
+  + ContractInput input;
+}
+@enduml

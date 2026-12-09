@@ -1,0 +1,61 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/authority / C++ type declarations 19-20
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::authority::EnrollResult\ncore/authority/registry.hpp:138" as cb0d866e31f573fa1 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/authority/registry.hpp#L138]] {
+  + NodeRecord node;
+  + CertificateRecord certificate;
+  + std::string cert_fingerprint;
+}
+class "smo::authority::NodeRegistry\ncore/authority/registry.hpp:157" as ce280bbdc225a20f9 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/authority/registry.hpp#L157]] {
+  + NodeRegistry() = default;
+  + ~NodeRegistry();
+  + NodeRegistry(NodeRegistry&&) = default;
+  + NodeRegistry& operator=(NodeRegistry&&) = default;
+  + NodeRegistry(const NodeRegistry&) = delete;
+  + NodeRegistry& operator=(const NodeRegistry&) = delete;
+  + Result<void> open(const std::string& db_path);
+  + void close();
+  + Result<void> begin_transaction();
+  + Result<void> commit();
+  + Result<void> rollback();
+  + Result<EnrollResult> enroll_node(const std::string& node_id_hex, const std::string& display_name, // will be normalized internally const std::string& mesh_id, const std::string& role, const std::string& cert_fingerprint, const std::string& cert_issuer_pubkey_hex, const std::string& cert_subject_pubkey_hex, uint64_t epoch, int64_t cert_issued_at, int64_t cert_expires_at);
+  + Result<void> register_node(const NodeRecord& node);
+  + Result<std::optional<NodeRecord>> get_node(const std::string& node_id_hex) const;
+  + Result<std::vector<NodeRecord>> list_nodes(const std::string& mesh_id = "") const;
+  + Result<void> update_node_status(const std::string& node_id_hex, const std::string& status);
+  + Result<void> update_last_seen(const std::string& node_id_hex, int64_t timestamp);
+  + Result<bool> node_exists(const std::string& node_id_hex) const;
+  + Result<void> register_alias(const std::string& alias, const std::string& node_id_hex);
+  + Result<void> release_alias(const std::string& alias);
+  + Result<std::optional<AliasRecord>> get_alias(const std::string& alias) const;
+  + Result<std::vector<AliasRecord>> list_aliases_for_node(const std::string& node_id_hex) const;
+  + Result<void> register_certificate(const CertificateRecord& cert);
+  + Result<std::optional<CertificateRecord>> get_certificate(const std::string& cert_fingerprint) const;
+  + Result<std::vector<CertificateRecord>> list_certificates(const std::string& node_id_hex = "") const;
+  + Result<void> revoke_certificate(const std::string& cert_fingerprint, const std::string& reason);
+  + Result<std::vector<CertificateRecord>> find_certificates_by_node(const std::string& node_id_hex) const;
+  + Result<void> register_intermediate_ca(const IntermediateCARecord& ca);
+  + Result<std::optional<IntermediateCARecord>> get_intermediate_ca(const std::string& ca_id) const;
+  + Result<std::vector<IntermediateCARecord>> list_intermediate_cas(const std::string& status = "") const;
+  + Result<void> revoke_intermediate_ca(const std::string& ca_id, const std::string& reason);
+  + Result<void> submit_enrollment(const EnrollmentRecord& enrollment);
+  + Result<std::vector<EnrollmentRecord>> list_pending_enrollments() const;
+  + Result<void> update_enrollment_status(int64_t enrollment_id, const std::string& status);
+  + Result<std::vector<RevocationRecord>> get_revocation_list(uint64_t since_epoch = 0) const;
+  + Result<void> add_revocation(const RevocationRecord& rec);
+  - sqlite3* db_ = nullptr;
+  - Result<void> ensure_schema();
+  - Result<void> ensure_intermediate_ca_schema();
+}
+@enduml

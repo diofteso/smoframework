@@ -1,0 +1,35 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title third_party/blake3 / source paths 1-10
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "third_party/blake3/blake3.c\nthird-party-boundary" as ne647829acbff7 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/third_party/blake3/blake3.c]]
+component "third_party/blake3/blake3.h\nthird-party-boundary" as n53b250a89190a [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/third_party/blake3/blake3.h]]
+component "third_party/blake3/blake3_avx2.c\nthird-party-boundary" as nf907c376a97a8 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/third_party/blake3/blake3_avx2.c]]
+component "third_party/blake3/blake3_avx512.c\nthird-party-boundary" as nf278b1cadcfa7 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/third_party/blake3/blake3_avx512.c]]
+component "third_party/blake3/blake3_dispatch.c\nthird-party-boundary" as na237bd5823804 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/third_party/blake3/blake3_dispatch.c]]
+component "third_party/blake3/blake3_impl.h\nthird-party-boundary" as nb7760bfd3c30e [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/third_party/blake3/blake3_impl.h]]
+component "third_party/blake3/blake3_neon.c\nthird-party-boundary" as nca65d03f97526 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/third_party/blake3/blake3_neon.c]]
+component "third_party/blake3/blake3_portable.c\nthird-party-boundary" as na5e09d0a4f5d9 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/third_party/blake3/blake3_portable.c]]
+component "third_party/blake3/blake3_sse2.c\nthird-party-boundary" as n0756360fec0bb [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/third_party/blake3/blake3_sse2.c]]
+component "third_party/blake3/blake3_sse41.c\nthird-party-boundary" as n9e4b190dce1ce [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/third_party/blake3/blake3_sse41.c]]
+n0756360fec0bb ..> nb7760bfd3c30e : include
+n9e4b190dce1ce ..> nb7760bfd3c30e : include
+na237bd5823804 ..> nb7760bfd3c30e : include
+na5e09d0a4f5d9 ..> nb7760bfd3c30e : include
+nb7760bfd3c30e ..> n53b250a89190a : include
+nca65d03f97526 ..> nb7760bfd3c30e : include
+ne647829acbff7 ..> n53b250a89190a : include
+ne647829acbff7 ..> nb7760bfd3c30e : include
+nf278b1cadcfa7 ..> nb7760bfd3c30e : include
+nf907c376a97a8 ..> nb7760bfd3c30e : include
+@enduml

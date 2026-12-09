@@ -1,0 +1,103 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/opcode / C++ type declarations 1-5
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::Opcode\ncore/opcode/opcode.h:8" as cd1d0bc824f072585 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/opcode/opcode.h#L8]] {
+  + LS = 0x01
+  + PUT = 0x02
+  + GET = 0x03
+  + EXEC = 0x04
+  + QUARANTINE = 0x05
+  + MKDIR = 0x10
+  + RM = 0x11
+  + CP = 0x12
+  + REVOKE_CERT = 0x20
+  + EPOCH_INCREMENT = 0x21
+  + RECOVERY_SESSION = 0x22
+  + CRL_SYNC = 0x23
+  + GOV_PROPOSE = 0x24
+  + GOV_VOTE = 0x25
+  + GOV_COMMIT = 0x26
+  + ECHO = 0x06
+  + SESSION_OPEN = 0x40
+  + SESSION_CLOSE = 0x41
+  + SESSION_RENEW = 0x42
+  + BOOTSTRAP_SNAPSHOT = 0x30
+  + BOOTSTRAP_INFO = 0x31
+  + JOIN = 0x33
+  + LEAVE = 0x34
+  + JOIN_INFO = 0x35
+  + GOV_LIST = 0x27
+  + GOV_STATUS = 0x28
+  + GOV_INFO = 0x29
+  + RECOVERY = 0x2A
+  + FILE_OP = 0x2B
+  + PROCESS = 0x2C
+  + CONTRACT_MGMT = 0x2D
+  + WITNESS = 0x2E
+  + CHANNEL_OPEN = 0x60
+  + CHANNEL_CHUNK = 0x61
+  + CHANNEL_ACK = 0x62
+  + CHANNEL_NACK = 0x63
+  + CHANNEL_FIN = 0x64
+  + CHANNEL_CANCEL = 0x65
+  + CHANNEL_WINDOW_UPDATE = 0x66
+  + CUSTOM = 0xFF
+}
+class "smo::OpcodeInfo\ncore/opcode/opcode.h:83" as cc849713cb943d769 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/opcode/opcode.h#L83]] {
+  + Opcode code;
+  + std::string_view name;
+  + bool idempotent;
+  + uint32_t required_capability_mask;
+}
+class "smo::OpcodeEntry\ncore/opcode/opcode_registry.hpp:22" as cdb16bbf166f65dbb <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/opcode/opcode_registry.hpp#L22]] {
+  + Opcode id;
+  + std::string name;
+  + std::string semver;
+  + uint32_t capability_mask
+  + bool idempotent
+  + std::string contract_id;
+  + std::string plugin_id;
+  + std::vector<std::string> supported_arches;
+  + uint8_t ns
+  + uint16_t message_id
+  + std::string functional_group;
+}
+class "smo::WireOpcodeEntry\ncore/opcode/opcode_registry.hpp:41" as cbc4cc045edd60b34 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/opcode/opcode_registry.hpp#L41]] {
+  + Opcode code;
+  + uint8_t ns;
+  + uint16_t message_id;
+  + const char* name;
+  + const char* functional_group;
+  + uint32_t capability_mask;
+  + bool idempotent;
+}
+class "smo::OpcodeRegistry\ncore/opcode/opcode_registry.hpp:52" as c772f62ff5bf4286d <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/opcode/opcode_registry.hpp#L52]] {
+  + OpcodeRegistry();
+  + void register_builtin(Opcode code, std::string_view name, uint32_t capability_mask, bool idempotent);
+  + Result<void> register_plugin_opcode(const OpcodeEntry& entry);
+  + Result<OpcodeEntry> resolve(Opcode code) const;
+  + Result<OpcodeEntry> resolve_by_name(std::string_view name) const;
+  + Result<OpcodeEntry> resolve_by_wire(uint8_t ns, uint16_t message_id) const;
+  + Result<void> validate_packet_opcode(uint8_t ns, uint16_t message_id) const;
+  + uint16_t next_message_id(std::string_view functional_group) const;
+  + std::vector<OpcodeEntry> all() const;
+  + static constexpr const WireOpcodeEntry* wire_table() noexcept;
+  + static constexpr size_t wire_table_size() noexcept;
+  + static OpcodeRegistry& instance();
+  - std::unordered_map<Opcode, OpcodeEntry> by_code_;
+  - std::unordered_map<std::string, Opcode> by_name_;
+  - std::unordered_map<uint32_t, OpcodeEntry> by_wire_;
+  - mutable std::unordered_map<std::string, uint16_t> next_msg_id_;
+}
+@enduml

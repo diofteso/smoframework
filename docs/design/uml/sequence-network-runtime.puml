@@ -1,0 +1,97 @@
+@startuml sequence-network-runtime
+title SMO incoming packet -> middleware -> bridge -> response/actions (667c5c0)
+autonumber
+hide footbox
+actor "remote CLI / peer" as Peer
+participant "NodeRuntime secure hook" as Node
+participant "SecureSession / PacketDispatcher" as Packet
+participant "ContractRegistryService\nmake_runtime_handler lambda" as Handler
+participant "SessionManager" as Sessions
+participant "MiddlewarePipeline" as Middleware
+participant "RuntimeBridge" as Bridge
+participant "RuntimeKernel" as Kernel
+participant "ActionExecutor" as Actions
+participant "hl::Transport adapter" as Transport
+Peer -> Node : connection / framed request
+Node -> Packet : dispatch_packet_session(sec, session_mgr_, remote_ep)
+note over Node,Packet
+Node hook follows handshake; packet-session routine performs its own
+packet/session processing before invoking a registered handler.
+Source: node_runtime.cpp:1537-1575; packet_dispatcher.cpp:290-372.
+Detailed crypto/replay correctness is outside this source sequence.
+end note
+Packet -> Handler : registered RuntimeHandler(Packet, remote, transport)
+alt SESSION_OPEN / CLOSE / RENEW
+  Handler -> Handler : handle_session_open / close / renew(...)
+  Handler --> Packet : Result<void> (separate domain handlers)
+else CHANNEL_OPEN / CHUNK / ACK / NACK / FIN / CANCEL / WINDOW_UPDATE
+  Handler -> Handler : handle_channel_opcode(...)
+  Handler --> Packet : Result<void> (separate channel path)
+else ordinary routed runtime opcode
+  opt session_id has at least 16 bytes and parses
+    Handler -> Sessions : lookup(sid)
+    Sessions --> Handler : Session* or nullptr
+  end
+  Handler -> Bridge : resolve(pkt.opcode_id)
+  Bridge --> Handler : OpcodeRoute* or nullptr
+  Handler -> Handler : build PacketContext(session, route, payload, opcode_hex)
+  Handler -> Middleware : process(mw_ctx)
+  alt process error or mw_ctx.denied
+    Middleware --> Handler : Error / denied + reason
+    Handler --> Packet : Error; no RuntimeBridge call
+  else permitted to continue
+    Handler -> Bridge : bridge(move(pkt))
+    Bridge -> Bridge : resolve(opcode); parse_payload(payload)
+    alt no route / parse error
+      Bridge --> Handler : Error
+      Handler -> Transport : send_error_packet("error: ...", original header)
+      Handler --> Packet : same Error
+    else parsed route + method + string-argument map
+      Bridge -> Bridge : create RuntimeRequest(contract_id, input.method, input.arguments)
+      note right of Bridge
+      Current bridge assignments do not establish complete
+      request/intent/session/mesh-qualified initiator lineage.
+      runtime_bridge.cpp:106-130.
+      end note
+      Bridge -> Kernel : execute(req)
+      ref over Kernel : synchronous kernel / plan sequence
+      Kernel --> Bridge : Result<RuntimeResult>
+      Bridge --> Handler : Result<RuntimeResult>
+      alt Result error
+        Handler -> Transport : send_error_packet(...)
+        Handler --> Packet : Error
+      else next_actions empty
+        alt output exists
+          Handler -> Transport : send(response with original header/session/intent;\noutput.binary or output.data)
+          alt send error
+            Handler --> Packet : transport Error
+          else sent
+            Handler --> Packet : success
+          end
+        else no output
+          Handler -> Handler : log runtime status; return success
+          note right of Handler : No response payload is invented in this branch.
+        end
+      else returned NextActions exist
+        loop each returned action
+          Handler -> Actions : construct with canonical runtime kernel/bridge,\ntransport, remote, stores and observers
+          Handler -> Actions : execute(action, original_pkt)
+          alt action error
+            Actions --> Handler : Error; handler logs and continues
+          else action accepted
+            Actions --> Handler : success
+          end
+        end
+        Handler --> Packet : success
+      end
+    end
+  end
+end
+note over Handler,Actions
+Source: core/runtime/contract_registry_service.cpp:185-365.
+ActionDispatchMessage sends response to original remote, not generic arbitrary
+target routing (action_executor.cpp:55-68). Inner plan actions can already have
+effects: returning them is not proof they are deferred or executed exactly once.
+Raw ordinary output is not a full per-node/per-step distributed result envelope.
+end note
+@enduml

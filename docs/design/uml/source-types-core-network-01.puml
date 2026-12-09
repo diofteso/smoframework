@@ -1,0 +1,72 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/network / C++ type declarations 1-6
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::network::bootstrap::CachedPeer\ncore/network/bootstrap/peer_cache.hpp:13" as cbcf800837998a650 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/bootstrap/peer_cache.hpp#L13]] {
+  + std::string node_id;
+  + std::string host;
+  + uint16_t port = 7777;
+  + int64_t last_seen = 0;
+}
+class "smo::network::bootstrap::SeedEndpoint\ncore/network/bootstrap/seed_resolver.hpp:12" as cb892cf5ffb1b8a8d <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/bootstrap/seed_resolver.hpp#L12]] {
+  + std::string host;
+  + uint16_t port = 7777;
+  + bool tls = false;
+}
+class "smo::network::ConnectionManager\ncore/network/connection_manager.hpp:26" as c1e319a172f4430c9 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/connection_manager.hpp#L26]] {
+  + struct Config
+  + using AcceptFn = std::function<smo::Result<smo::SessionPtr>()>;
+  + using Hook = std::function<smo::Result<void>(smo::SessionPtr&, const smo::Endpoint&)>;
+  + ConnectionManager(Config config, AcceptFn accept, Hook on_secure);
+  + ~ConnectionManager();
+  + ConnectionManager(const ConnectionManager&) = delete;
+  + ConnectionManager& operator=(const ConnectionManager&) = delete;
+  + ConnectionManager(ConnectionManager&&) noexcept;
+  + ConnectionManager& operator=(ConnectionManager&&) noexcept;
+  + bool accept_once();
+  + void request_stop();
+  + bool stop_requested() const;
+  - Config config_;
+  - AcceptFn accept_;
+  - Hook on_plain_;
+  - Hook on_secure_;
+  - std::atomic<bool> stop_requested_
+}
+class "smo::network::ConnectionManager::Config\ncore/network/connection_manager.hpp:29" as c5593ded5fcf818c9 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/connection_manager.hpp#L29]] {
+  + uint16_t default_port = 7777;
+  + smo::Bytes server_cert_blob;
+  + smo::Bytes server_signing_key;
+  + smo::Bytes root_public_key;
+  + std::string mesh_id;
+  + uint64_t current_epoch = 1;
+}
+class "smo::network::ice::CandidateType\ncore/network/ice/ice_candidate.hpp:16" as c5e0d0b722d4e4623 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/ice/ice_candidate.hpp#L16]] {
+  + Host = 0
+  + ServerReflexive = 1
+  + Relayed = 2
+}
+class "smo::network::ice::Candidate\ncore/network/ice/ice_candidate.hpp:39" as cd6e88bbb429deb6d <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/ice/ice_candidate.hpp#L39]] {
+  + CandidateType type = CandidateType::Host;
+  + std::string foundation;
+  + std::string ip;
+  + uint16_t port = 0;
+  + bool is_ipv6 = false;
+  + uint32_t priority = 0;
+  + std::string related_addr;
+  + uint16_t related_port = 0;
+  + int64_t discovered_at = 0;
+  + bool empty() const noexcept
+  + std::string to_string() const
+  + bool operator==(const Candidate& other) const noexcept
+}
+@enduml

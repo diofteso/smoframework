@@ -1,0 +1,52 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/runtime / C++ type declarations 151-156
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::runtime::AuditService\ncore/runtime/services/audit_service.hpp:24" as c2948d0a8b6a36375 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/services/audit_service.hpp#L24]] {
+  + virtual ~AuditService() = default;
+  + virtual void emit(const AuditEvent& event) = 0;
+}
+class "smo::runtime::ClockService\ncore/runtime/services/clock_service.hpp:8" as c0e479284a2e521ed <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/services/clock_service.hpp#L8]] {
+  + virtual ~ClockService() = default;
+  + virtual uint64_t now_ns() = 0;
+  + virtual uint64_t wall_clock_ns() = 0;
+  + virtual void advance(uint64_t delta_ns) = 0;
+}
+class "smo::runtime::KeyType\ncore/runtime/services/crypto_service.hpp:16" as c3568ba3a121d4ddb <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/services/crypto_service.hpp#L16]] {
+  + Ed25519
+  + Secp256k1
+  + RSA4096
+  + AES256
+}
+class "smo::runtime::CryptoService\ncore/runtime/services/crypto_service.hpp:25" as cad9f0a4cd34fbd56 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/services/crypto_service.hpp#L25]] {
+  + virtual ~CryptoService() = default;
+  + virtual Result<Signature> sign(const std::vector<uint8_t>& data, const KeyID& key) = 0;
+  + virtual Result<bool> verify(const std::vector<uint8_t>& data, const Signature& sig, const PublicKey& pk) = 0;
+  + virtual Result<std::vector<uint8_t>> encrypt(const std::vector<uint8_t>& plaintext, const PublicKey& pk) = 0;
+  + virtual Result<std::vector<uint8_t>> decrypt(const std::vector<uint8_t>& ciphertext, const KeyID& key) = 0;
+  + virtual Result<KeyID> generate_key(KeyType type) = 0;
+}
+class "smo::runtime::FileService\ncore/runtime/services/file_service.hpp:11" as cedec953342d9e5b7 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/services/file_service.hpp#L11]] {
+  + virtual ~FileService() = default;
+  + virtual Result<std::string> read_text(const std::string& path) = 0;
+  + virtual Result<Bytes> read_binary(const std::string& path) = 0;
+  + virtual Result<void> write_text(const std::string& path, const std::string& content) = 0;
+  + virtual Result<void> write_binary(const std::string& path, const Bytes& data) = 0;
+  + virtual Result<bool> exists(const std::string& path) = 0;
+}
+class "smo::runtime::HistoryService\ncore/runtime/services/history_service.hpp:12" as cb0cc80e9e15eaa00 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/services/history_service.hpp#L12]] {
+  + virtual ~HistoryService() = default;
+  + virtual Result<void> record_execution(const std::string& execution_id, const std::string& contract_id, bool success, const std::string& details) = 0;
+  + virtual Result<std::vector<std::string>> get_history(const std::string& contract_id, size_t limit = 100) = 0;
+}
+@enduml

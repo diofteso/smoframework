@@ -1,0 +1,51 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title tests / C++ type declarations 37-42
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "Test\ntests/unit/core/runtime/test_telemetry_health.cpp:144" as cb35ccb98b438bde8 <<struct / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/runtime/test_telemetry_health.cpp#L144]] {
+  + const char* name;
+  + bool (*run)();
+}
+class "TempDir\ntests/unit/core/storage/test_storage.cpp:62" as c408571f50eeb8902 <<struct / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/storage/test_storage.cpp#L62]] {
+  + std::string path;
+  + TempDir()
+  + ~TempDir()
+  + std::string file(const char* name) const
+}
+class "KeyPair\ntests/unit/core/transport/test_p0_s6_e2e.cpp:74" as c569c93cea5a169e9 <<struct / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/transport/test_p0_s6_e2e.cpp#L74]] {
+  + Bytes pk;
+  + Bytes sk;
+}
+class "SessionPair\ntests/unit/core/transport/test_p0_s6_e2e.cpp:121" as ce18c65ddb4de509e <<struct / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/transport/test_p0_s6_e2e.cpp#L121]] {
+  + int fds[2] =
+  + std::unique_ptr<SecureSession> client;
+  + std::unique_ptr<SecureSession> server;
+  + bool client_ok = false;
+  + bool server_ok = false;
+  + ~SessionPair()
+  + bool establish(uint64_t current_epoch = 1)
+}
+class "KeyPair\ntests/unit/core/transport/test_secure_session.cpp:65" as c7649f6fcdde0c60f <<struct / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/transport/test_secure_session.cpp#L65]] {
+  + Bytes pk;
+  + Bytes sk;
+}
+class "SessionPair\ntests/unit/core/transport/test_secure_session.cpp:113" as cf39c9bfeeab4eaeb <<struct / tests>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/transport/test_secure_session.cpp#L113]] {
+  + int fds[2] =
+  + std::unique_ptr<SecureSession> client;
+  + std::unique_ptr<SecureSession> server;
+  + bool client_ok = false;
+  + bool server_ok = false;
+  + ~SessionPair()
+  + bool establish()
+}
+@enduml

@@ -1,0 +1,52 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/runtime / C++ type declarations 157-162
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::runtime::IdentityService\ncore/runtime/services/identity_service.hpp:14" as cc561a2e44b175303 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/services/identity_service.hpp#L14]] {
+  + virtual ~IdentityService() = default;
+  + virtual Result<std::string> node_id() const = 0;
+  + virtual Result<std::string> mesh_id() const = 0;
+  + virtual Result<PublicKey> public_key() const = 0;
+  + virtual Result<std::string> fingerprint() const = 0;
+}
+class "smo::runtime::LoggerService\ncore/runtime/services/logger_service.hpp:11" as c7c580c78f795c962 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/services/logger_service.hpp#L11]] {
+  + virtual ~LoggerService() = default;
+  + virtual void debug(const std::string& msg) = 0;
+  + virtual void info(const std::string& msg) = 0;
+  + virtual void warn(const std::string& msg) = 0;
+  + virtual void error(const std::string& msg) = 0;
+}
+class "smo::runtime::MetricsService\ncore/runtime/services/metrics_service.hpp:12" as c7ad04d85f169d113 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/services/metrics_service.hpp#L12]] {
+  + virtual ~MetricsService() = default;
+  + virtual void increment(const std::string& metric, int64_t delta = 1) = 0;
+  + virtual void gauge(const std::string& metric, double value) = 0;
+  + virtual void histogram(const std::string& metric, double value) = 0;
+  + virtual void timing(const std::string& metric, uint64_t duration_ns) = 0;
+}
+class "smo::runtime::NetworkService\ncore/runtime/services/network_service.hpp:14" as cca42bb0024690904 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/services/network_service.hpp#L14]] {
+  + virtual ~NetworkService() = default;
+  + virtual Result<void> send(const std::string& target, const std::vector<uint8_t>& data) = 0;
+  + virtual Result<std::vector<uint8_t>> request(const std::string& target, const std::vector<uint8_t>& data, uint64_t timeout_ns) = 0;
+}
+class "smo::runtime::RandomService\ncore/runtime/services/random_service.hpp:10" as cf8e3100c3d584131 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/services/random_service.hpp#L10]] {
+  + virtual ~RandomService() = default;
+  + virtual Bytes random_bytes(size_t count) = 0;
+  + virtual uint64_t random_u64() = 0;
+  + virtual void seed(const Bytes& entropy) = 0;
+}
+class "smo::runtime::SchedulerService\ncore/runtime/services/scheduler_service.hpp:12" as c104b88300bee3f75 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/services/scheduler_service.hpp#L12]] {
+  + virtual ~SchedulerService() = default;
+  + virtual Result<void> schedule_retry(const std::string& execution_id, const std::string& step_id, uint64_t delay_ns) = 0;
+  + virtual Result<void> cancel_scheduled(const std::string& execution_id) = 0;
+}
+@enduml

@@ -1,0 +1,53 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/recovery / C++ type declarations 1-4
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::recovery::CRLEntry\ncore/recovery/crl.hpp:13" as cc6a4daac746a3c65 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/recovery/crl.hpp#L13]] {
+  + std::string cert_fingerprint;
+  + std::string node_id_hex;
+  + std::string reason;
+  + uint64_t epoch = 0;
+  + int64_t revoked_at = 0;
+  + Bytes serialize() const;
+  + static Result<CRLEntry> deserialize(BytesView data);
+}
+class "smo::recovery::CRL\ncore/recovery/crl.hpp:25" as c8d4065b1a4e13c9e <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/recovery/crl.hpp#L25]] {
+  + CRL() = default;
+  + Result<void> revoke(const std::string& cert_fingerprint, const std::string& node_id_hex, const std::string& reason, uint64_t epoch, int64_t now);
+  + void on_recovery_approved(const runtime::Event& ev);
+  + Result<bool> is_revoked(const std::string& cert_fingerprint) const;
+  + bool is_epoch_invalid(uint64_t cert_epoch, uint64_t current_epoch) const
+  + std::vector<CRLEntry> entries_since(uint64_t epoch) const;
+  + Bytes serialize() const;
+  + static Result<CRL> deserialize(BytesView data);
+  + size_t count() const noexcept
+  + void clear()
+  - std::vector<CRLEntry> entries_;
+}
+class "smo::recovery::RevokeCertMsg\ncore/recovery/crl.hpp:61" as cf9acabe29d4a1c23 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/recovery/crl.hpp#L61]] {
+  + std::string cert_fingerprint;
+  + std::string node_id_hex;
+  + std::string reason;
+  + uint64_t epoch = 0;
+  + Bytes signature;
+  + Bytes serialize() const;
+  + static Result<RevokeCertMsg> deserialize(BytesView data);
+}
+class "smo::recovery::RevokeAckMsg\ncore/recovery/crl.hpp:73" as ceadc16a7013bb144 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/recovery/crl.hpp#L73]] {
+  + std::string cert_fingerprint;
+  + bool accepted = false;
+  + std::string error_message;
+  + Bytes serialize() const;
+  + static Result<RevokeAckMsg> deserialize(BytesView data);
+}
+@enduml

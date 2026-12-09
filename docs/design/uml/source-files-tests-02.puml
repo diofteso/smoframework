@@ -1,0 +1,60 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title tests / source paths 19-36
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "tests/unit/core/runtime/test_event_store.cpp\ntests" as n4f00e6b5e3046 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/runtime/test_event_store.cpp]]
+component "tests/unit/core/runtime/test_execution_engine.cpp\ntests" as n72801c900513d [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/runtime/test_execution_engine.cpp]]
+component "tests/unit/core/runtime/test_history.cpp\ntests" as nee681b655c640 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/runtime/test_history.cpp]]
+component "tests/unit/core/runtime/test_next_actions.cpp\ntests" as n211626d11ab68 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/runtime/test_next_actions.cpp]]
+component "tests/unit/core/runtime/test_node_runtime_lifecycle.cpp\ntests" as nfb45f159c2655 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/runtime/test_node_runtime_lifecycle.cpp]]
+component "tests/unit/core/runtime/test_runtime_context.cpp\ntests" as nacd5cf0390d88 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/runtime/test_runtime_context.cpp]]
+component "tests/unit/core/runtime/test_runtime_kernel_service.cpp\ntests" as n44a1e4d072e2e [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/runtime/test_runtime_kernel_service.cpp]]
+component "tests/unit/core/runtime/test_scheduler.cpp\ntests" as nb2b189a6f04eb [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/runtime/test_scheduler.cpp]]
+component "tests/unit/core/runtime/test_telemetry_health.cpp\ntests" as nad3a642a833cb [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/runtime/test_telemetry_health.cpp]]
+component "tests/unit/core/session/test_session.cpp\ntests" as nb9ff38c5da97b [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/session/test_session.cpp]]
+component "tests/unit/core/session/test_session_security.cpp\ntests" as n1f9a6c7120d67 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/session/test_session_security.cpp]]
+component "tests/unit/core/storage/test_storage.cpp\ntests" as n4428613cf9b6f [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/storage/test_storage.cpp]]
+component "tests/unit/core/transport/test_p0_s6_e2e.cpp\ntests" as n383949117c285 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/transport/test_p0_s6_e2e.cpp]]
+component "tests/unit/core/transport/test_secure_session.cpp\ntests" as n9fb85d8d76c86 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/transport/test_secure_session.cpp]]
+component "tests/unit/core/transport/test_tcp_portability.cpp\ntests" as n7407f4f88def8 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/transport/test_tcp_portability.cpp]]
+component "tests/unit/core/transport/test_transport.cpp\ntests" as n1bd62fb772e4b [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/transport/test_transport.cpp]]
+component "tests/unit/core/trust/test_trust.cpp\ntests" as n6250ba5f2e1d3 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/core/trust/test_trust.cpp]]
+component "tests/unit/protocol/test_negative.cpp\ntests" as nf7a320d88fab3 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/tests/unit/protocol/test_negative.cpp]]
+package "core/runtime / other files" as n21736609ff6de #F1F3F7
+package "protocol/packet / other files" as n2628e8ea859d6 #F1F3F7
+package "core/crypto / other files" as n7bdbec3df43cd #F1F3F7
+package "providers/suite1_classical / other files" as n3f3cf3fb78eb8 #F1F3F7
+package "providers/blake3_provider / other files" as nda678e75b16c4 #F1F3F7
+package "core/transport / other files" as nd335feea04fbe #F1F3F7
+package "providers/suite3_purepqc / other files" as n0d91fc717b126 #F1F3F7
+package "core/session / other files" as ne5a02060d2423 #F1F3F7
+package "core/errors / other files" as n843876b1829a9 #F1F3F7
+package "core / other files" as n829a60803dc88 #F1F3F7
+n211626d11ab68 ..> n21736609ff6de : include
+n211626d11ab68 ..> n2628e8ea859d6 : include
+n383949117c285 ..> n3f3cf3fb78eb8 : include
+n383949117c285 ..> nda678e75b16c4 : include
+n44a1e4d072e2e ..> n21736609ff6de : include
+n6250ba5f2e1d3 ..> n0d91fc717b126 : include
+n6250ba5f2e1d3 ..> n3f3cf3fb78eb8 : include
+n7407f4f88def8 ..> nd335feea04fbe : include
+n9fb85d8d76c86 ..> n3f3cf3fb78eb8 : include
+nad3a642a833cb ..> n21736609ff6de : include
+nf7a320d88fab3 ..> n3f3cf3fb78eb8 : include
+nf7a320d88fab3 ..> n7bdbec3df43cd : include
+nf7a320d88fab3 ..> n829a60803dc88 : include
+nf7a320d88fab3 ..> n843876b1829a9 : include
+nf7a320d88fab3 ..> ne5a02060d2423 : include
+nfb45f159c2655 ..> n21736609ff6de : include
+nfb45f159c2655 ..> n7bdbec3df43cd : include
+@enduml

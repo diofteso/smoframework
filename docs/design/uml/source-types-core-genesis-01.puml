@@ -1,0 +1,66 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/genesis / C++ type declarations 1-6
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::genesis::SlotStatus\ncore/genesis/bootstrap_slot.hpp:13" as c7d14fb7c8951e498 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/genesis/bootstrap_slot.hpp#L13]] {
+  + Vacant = 0
+  + Claimed = 1
+  + Fulfilled = 2
+  + Expired = 3
+  + Revoked = 4
+}
+class "smo::genesis::BootstrapSlot\ncore/genesis/bootstrap_slot.hpp:22" as c64c54f80e9d6e301 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/genesis/bootstrap_slot.hpp#L22]] {
+  + uint32_t index = 0;
+  + SlotStatus status = SlotStatus::Vacant;
+  + std::string role;
+  + std::string node_public_key;
+  + std::string join_token_id;
+  + uint64_t claimed_at = 0;
+  + uint64_t expires_at = 0;
+  + std::string signed_csr;
+  + uint64_t fulfilled_at = 0;
+  + bool is_expired(uint64_t now_ns) const
+  + Result<Bytes> serialize() const;
+  + static Result<BootstrapSlot> deserialize(BytesView data);
+}
+class "smo::genesis::BootstrapSlotConfig\ncore/genesis/bootstrap_slot.hpp:40" as c95e8dc4e8984a00a <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/genesis/bootstrap_slot.hpp#L40]] {
+  + uint32_t count = 5;
+  + uint64_t ttl_ns = std::chrono::hours(72).count() * 1'000'000'000ULL;
+}
+class "smo::genesis::SlotRing\ncore/genesis/bootstrap_slot.hpp:46" as c4db07b7f0d51e19e <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/genesis/bootstrap_slot.hpp#L46]] {
+  + std::vector<BootstrapSlot> slots;
+  + BootstrapSlotConfig config;
+  + Result<uint32_t> claim_slot(const std::string& role, const std::string& node_public_key, const std::string& join_token_id, uint64_t now_ns);
+  + Result<void> fulfill_slot(uint32_t index, const std::string& signed_csr, uint64_t now_ns);
+  + Result<void> expire_slot(uint32_t index);
+  + Result<void> revoke_slot(uint32_t index);
+  + uint32_t available_count(uint64_t now_ns) const;
+  + uint32_t claimed_count() const;
+  + uint32_t fulfilled_count() const;
+}
+class "smo::genesis::GenesisStage\ncore/genesis/genesis.hpp:19" as cb5fae81644147162 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/genesis/genesis.hpp#L19]] {
+  + NotStarted = 0
+  + Stage0 = 1
+  + Stage1 = 2
+  + Complete = 3
+  + Failed = 4
+}
+class "smo::genesis::GenesisResult\ncore/genesis/genesis.hpp:28" as cc025a26b3cc20030 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/genesis/genesis.hpp#L28]] {
+  + GenesisManifest manifest;
+  + RecoveryPackage recovery_pkg;
+  + SlotRing slot_ring;
+  + RootSession root_session;
+  + std::string mesh_json_path;
+  + std::string recovery_pkg_path;
+}
+@enduml

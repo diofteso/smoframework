@@ -1,0 +1,45 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/network / C++ type declarations 61-63
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::network::udp::UdpTransport\ncore/network/udp/udp_transport.hpp:59" as cefa483d6631f48f1 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/udp/udp_transport.hpp#L59]] {
+  + UdpTransport() = default;
+  + std::string_view name() const override
+  + Result<ListenerPtr> listen(const Endpoint& ep) override;
+  + Result<SessionPtr> connect(const Endpoint& ep) override;
+}
+class "base: Transport" as cefa483d6631f48f1b0 <<unresolved expression>> #F1F3F7
+cefa483d6631f48f1 --|> cefa483d6631f48f1b0
+class "smo::network::UdpServer\ncore/network/udp_server.hpp:23" as c51ca515407f2b30d <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/udp_server.hpp#L23]] {
+  + struct Config
+  + using RecvFn = std::function<smo::Result<smo::SessionPtr>()>;
+  + using Hook = std::function<smo::Result<void>(smo::SessionPtr&, const smo::Endpoint&)>;
+  + UdpServer(Config config, RecvFn recv_fn, Hook on_datagram);
+  + ~UdpServer();
+  + UdpServer(const UdpServer&) = delete;
+  + UdpServer& operator=(const UdpServer&) = delete;
+  + UdpServer(UdpServer&&) noexcept;
+  + UdpServer& operator=(UdpServer&&) noexcept;
+  + bool recv_once();
+  + void request_stop();
+  + bool stop_requested() const;
+  - Config config_;
+  - RecvFn recv_fn_;
+  - Hook on_datagram_;
+  - std::atomic<bool> stop_requested_
+}
+class "smo::network::UdpServer::Config\ncore/network/udp_server.hpp:26" as c8d40358d109926a5 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/network/udp_server.hpp#L26]] {
+  + uint16_t default_port = 7777;
+  + size_t max_datagram_size = 8192;
+}
+@enduml

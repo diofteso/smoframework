@@ -1,0 +1,53 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/authority / source paths 1-8
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "core/authority/authority.cpp\nproject" as nddc293633573a [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/authority/authority.cpp]]
+component "core/authority/authority.hpp\nproject" as n0c4fcd0ce911d [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/authority/authority.hpp]]
+component "core/authority/authority_store.cpp\nproject" as na40ccd2eb1b2a [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/authority/authority_store.cpp]]
+component "core/authority/authority_store.hpp\nproject" as n33eb1bcfd7ded [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/authority/authority_store.hpp]]
+component "core/authority/enroll_server.cpp\nproject" as n8a16560c31130 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/authority/enroll_server.cpp]]
+component "core/authority/enroll_server.hpp\nproject" as n7a1a61c09233c [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/authority/enroll_server.hpp]]
+component "core/authority/registry.cpp\nproject" as n56833c1dc0360 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/authority/registry.cpp]]
+component "core/authority/registry.hpp\nproject" as n840b6b93624be [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/authority/registry.hpp]]
+package "core/crypto / other files" as n7bdbec3df43cd #F1F3F7
+package "core/certificate / other files" as n566fb779d3c5f #F1F3F7
+package "core/errors / other files" as n843876b1829a9 #F1F3F7
+package "core/identity / other files" as nfeadd9843227d #F1F3F7
+package "core / other files" as n829a60803dc88 #F1F3F7
+package "core/enroll / other files" as n8dbee5c6f8f68 #F1F3F7
+package "core/mesh / other files" as n1d89559a41247 #F1F3F7
+n0c4fcd0ce911d ..> n566fb779d3c5f : include
+n0c4fcd0ce911d ..> n7bdbec3df43cd : include
+n0c4fcd0ce911d ..> n840b6b93624be : include
+n0c4fcd0ce911d ..> nfeadd9843227d : include
+n33eb1bcfd7ded ..> n829a60803dc88 : include
+n33eb1bcfd7ded ..> n840b6b93624be : include
+n33eb1bcfd7ded ..> n843876b1829a9 : include
+n56833c1dc0360 ..> n840b6b93624be : include
+n7a1a61c09233c ..> n0c4fcd0ce911d : include
+n840b6b93624be ..> n566fb779d3c5f : include
+n840b6b93624be ..> n829a60803dc88 : include
+n840b6b93624be ..> n843876b1829a9 : include
+n840b6b93624be ..> nfeadd9843227d : include
+n8a16560c31130 ..> n1d89559a41247 : include
+n8a16560c31130 ..> n7a1a61c09233c : include
+n8a16560c31130 ..> n843876b1829a9 : include
+n8a16560c31130 ..> n8dbee5c6f8f68 : include
+na40ccd2eb1b2a ..> n33eb1bcfd7ded : include
+nddc293633573a ..> n0c4fcd0ce911d : include
+nddc293633573a ..> n566fb779d3c5f : include
+nddc293633573a ..> n7bdbec3df43cd : include
+nddc293633573a ..> n843876b1829a9 : include
+nddc293633573a ..> nfeadd9843227d : include
+@enduml

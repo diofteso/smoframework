@@ -1,0 +1,28 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/federation / C++ type declarations 25-26
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::federation::PolicyFederation::Config\ncore/federation/policy_federation.hpp:46" as c4fad3352344227d5 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/federation/policy_federation.hpp#L46]] {
+  + std::string local_mesh_id;
+  + std::string data_dir;
+  + int64_t sync_interval_ns = 60'000'000'000LL;
+  + int64_t delta_retention_ns = 3600'000'000'000LL;
+}
+class "smo::federation::PolicyFederation::RemoteMeshState\ncore/federation/policy_federation.hpp:84" as cdcc698734358d06e <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/federation/policy_federation.hpp#L84]] {
+  + std::string mesh_id;
+  + SendDeltaFn send_fn;
+  + uint64_t last_policy_version = 0;
+  + uint64_t last_trust_anchor_version = 0;
+  + int64_t last_sync = 0;
+}
+@enduml

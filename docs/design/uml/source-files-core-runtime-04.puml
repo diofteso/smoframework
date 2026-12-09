@@ -1,0 +1,83 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/runtime / source paths 55-72
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "core/runtime/recovery_trust_service.cpp\nproject" as n59f499dbfde20 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/recovery_trust_service.cpp]]
+component "core/runtime/recovery_trust_service.hpp\nproject" as nf37a1200f0f53 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/recovery_trust_service.hpp]]
+component "core/runtime/runtime_bridge.cpp\nproject" as na460849d19979 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_bridge.cpp]]
+component "core/runtime/runtime_bridge.hpp\nproject" as n302a8feceb935 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_bridge.hpp]]
+component "core/runtime/runtime_context.cpp\nproject" as ncac9e30b60713 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_context.cpp]]
+component "core/runtime/runtime_context.hpp\nproject" as n590c3b021fd14 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_context.hpp]]
+component "core/runtime/runtime_kernel.cpp\nproject" as nb9e1605fb87dc [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_kernel.cpp]]
+component "core/runtime/runtime_kernel.hpp\nproject" as ne1383d81cec39 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_kernel.hpp]]
+component "core/runtime/runtime_kernel_service.cpp\nproject" as nc66f88d61b562 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_kernel_service.cpp]]
+component "core/runtime/runtime_kernel_service.hpp\nproject" as nd7efc1b88594a [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_kernel_service.hpp]]
+component "core/runtime/runtime_request.hpp\nproject" as nd630c81c88f46 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_request.hpp]]
+component "core/runtime/runtime_types.hpp\nproject" as n8ab02befe7752 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_types.hpp]]
+component "core/runtime/scheduler.cpp\nproject" as na84c197993995 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/scheduler.cpp]]
+component "core/runtime/scheduler.hpp\nproject" as n6e688875fbc18 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/scheduler.hpp]]
+component "core/runtime/service_registry.hpp\nproject" as n2d73f6dc8886a [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/service_registry.hpp]]
+component "core/runtime/services/audit_service.hpp\nproject" as n80a6d683c45fd [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/services/audit_service.hpp]]
+component "core/runtime/services/clock_service.hpp\nproject" as n3d5d9df18e326 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/services/clock_service.hpp]]
+component "core/runtime/services/crypto_service.hpp\nproject" as n4d23f37061e81 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/services/crypto_service.hpp]]
+package "core/genesis / other files" as n4ed79a634258e #F1F3F7
+package "core/trust / other files" as nba77a0d5a8c56 #F1F3F7
+package "core/errors / other files" as n843876b1829a9 #F1F3F7
+package "core/runtime / other files" as n21736609ff6de #F1F3F7
+package "protocol/packet / other files" as n2628e8ea859d6 #F1F3F7
+package "runtime/workerpool / other files" as nc44e4ce94afdb #F1F3F7
+package "core / other files" as n829a60803dc88 #F1F3F7
+package "core/crypto / other files" as n7bdbec3df43cd #F1F3F7
+package "core/contract / other files" as nad8a249d2827f #F1F3F7
+n2d73f6dc8886a ..> n829a60803dc88 : include
+n2d73f6dc8886a ..> n843876b1829a9 : include
+n302a8feceb935 ..> n21736609ff6de : include
+n302a8feceb935 ..> n2628e8ea859d6 : include
+n302a8feceb935 ..> n8ab02befe7752 : include
+n302a8feceb935 ..> ne1383d81cec39 : include
+n4d23f37061e81 ..> n829a60803dc88 : include
+n4d23f37061e81 ..> n843876b1829a9 : include
+n590c3b021fd14 ..> n8ab02befe7752 : include
+n59f499dbfde20 ..> nf37a1200f0f53 : include
+n6e688875fbc18 ..> n829a60803dc88 : include
+n6e688875fbc18 ..> n843876b1829a9 : include
+n6e688875fbc18 ..> nad8a249d2827f : include
+n80a6d683c45fd ..> n829a60803dc88 : include
+n80a6d683c45fd ..> n843876b1829a9 : include
+n8ab02befe7752 ..> n21736609ff6de : include
+n8ab02befe7752 ..> n7bdbec3df43cd : include
+n8ab02befe7752 ..> n829a60803dc88 : include
+n8ab02befe7752 ..> n843876b1829a9 : include
+na460849d19979 ..> n302a8feceb935 : include
+na84c197993995 ..> n6e688875fbc18 : include
+nb9e1605fb87dc ..> n21736609ff6de : include
+nb9e1605fb87dc ..> n590c3b021fd14 : include
+nb9e1605fb87dc ..> nc44e4ce94afdb : include
+nb9e1605fb87dc ..> ne1383d81cec39 : include
+nc66f88d61b562 ..> nd7efc1b88594a : include
+ncac9e30b60713 ..> n590c3b021fd14 : include
+nd630c81c88f46 ..> n21736609ff6de : include
+nd630c81c88f46 ..> n7bdbec3df43cd : include
+nd630c81c88f46 ..> n829a60803dc88 : include
+nd630c81c88f46 ..> n843876b1829a9 : include
+nd630c81c88f46 ..> n8ab02befe7752 : include
+nd7efc1b88594a ..> n21736609ff6de : include
+nd7efc1b88594a ..> n302a8feceb935 : include
+nd7efc1b88594a ..> n843876b1829a9 : include
+nd7efc1b88594a ..> ne1383d81cec39 : include
+ne1383d81cec39 ..> n21736609ff6de : include
+ne1383d81cec39 ..> n8ab02befe7752 : include
+nf37a1200f0f53 ..> n4ed79a634258e : include
+nf37a1200f0f53 ..> n843876b1829a9 : include
+nf37a1200f0f53 ..> nba77a0d5a8c56 : include
+@enduml

@@ -1,0 +1,63 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/runtime / C++ type declarations 85-90
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::runtime::ProtocolService::Config\ncore/runtime/protocol_service.hpp:52" as c0b1626f65a7003da <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/protocol_service.hpp#L52]] {
+}
+class "smo::runtime::RecoveryTrustService\ncore/runtime/recovery_trust_service.hpp:9" as c5368010d6a2d7e22 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/recovery_trust_service.hpp#L9]] {
+  + RecoveryTrustService(TrustManager& trust_mgr, recovery::RecoveryEngine& recovery_engine);
+  + Result<void> initialize();
+  + void tick(int64_t now_ns);
+  + void shutdown();
+  - TrustManager& trust_mgr_;
+  - recovery::RecoveryEngine& recovery_engine_;
+}
+class "smo::runtime::OpcodeRoute\ncore/runtime/runtime_bridge.hpp:17" as c856b3771c3dff8b5 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_bridge.hpp#L17]] {
+  + std::string contract_id;
+  + std::string method;
+}
+class "smo::runtime::RuntimeBridge\ncore/runtime/runtime_bridge.hpp:32" as cc1c9471ca2430809 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_bridge.hpp#L32]] {
+  + RuntimeBridge(RuntimeKernel& kernel, Dispatcher& dispatcher) : kernel_(kernel), dispatcher_(dispatcher)
+  + void register_route(uint32_t opcode_id, std::string contract_id, std::string method);
+  + const OpcodeRoute* resolve(uint32_t opcode_id) const;
+  + Result<RuntimeResult> bridge(Packet&& pkt);
+  - RuntimeKernel& kernel_;
+  - Dispatcher& dispatcher_;
+  - std::unordered_map<uint32_t, OpcodeRoute> routes_;
+}
+class "smo::runtime::RuntimeServices\ncore/runtime/runtime_context.hpp:15" as c741563154f8c8cb0 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_context.hpp#L15]] {
+  + class CryptoService* crypto = nullptr;
+  + class IdentityService* identity = nullptr;
+  + class VaultService* vault = nullptr;
+  + class StorageService* storage = nullptr;
+  + class FileService* fs = nullptr;
+  + class NetworkService* network = nullptr;
+  + class TransportService* transport = nullptr;
+  + class SchedulerService* scheduler = nullptr;
+  + class acl::PolicyEngine* policy = nullptr;
+  + class AuditService* audit = nullptr;
+  + class HistoryService* history = nullptr;
+  + class MetricsService* metrics = nullptr;
+  + class LoggerService* logger = nullptr;
+  + class ClockService* clock = nullptr;
+  + class RandomService* random = nullptr;
+  + ContractCapabilities granted_caps;
+  + bool has_capability(ContractCapability cap) const
+}
+class "smo::runtime::RuntimeContext\ncore/runtime/runtime_context.hpp:41" as c85d96a4d0f4ce049 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_context.hpp#L41]] {
+  + ExecutionInfo info;
+  + Variables vars;
+  + RuntimeServices services;
+  + EventBus* event_bus = nullptr;
+}
+@enduml

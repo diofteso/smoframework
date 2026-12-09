@@ -1,0 +1,55 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/contract / C++ type declarations 25-30
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::contract::native::FSCopyResponse\ncore/contract/native/fs_contracts.hpp:98" as cd4f0829dae17adfa <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/fs_contracts.hpp#L98]] {
+  + std::string src;
+  + std::string dst;
+  + bool copied = false;
+  + size_t bytes_copied = 0;
+}
+class "smo::contract::native::FSMoveRequest\ncore/contract/native/fs_contracts.hpp:106" as c5506def2b9f2f88f <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/fs_contracts.hpp#L106]] {
+  + std::string src;
+  + std::string dst;
+  + bool overwrite = false;
+}
+class "smo::contract::native::FSMoveResponse\ncore/contract/native/fs_contracts.hpp:113" as c71f98a392ff3cc83 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/fs_contracts.hpp#L113]] {
+  + std::string src;
+  + std::string dst;
+  + bool moved = false;
+}
+class "smo::contract::native::FSStatRequest\ncore/contract/native/fs_contracts.hpp:120" as cbecda1cae523a869 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/fs_contracts.hpp#L120]] {
+  + std::string path;
+  + bool follow_symlinks = true;
+}
+class "smo::contract::native::FSStatResponse\ncore/contract/native/fs_contracts.hpp:126" as cf1d5d59c9ac5198c <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/fs_contracts.hpp#L126]] {
+  + std::string path;
+  + bool exists = false;
+  + bool is_directory = false;
+  + bool is_symlink = false;
+  + bool is_file = false;
+  + uint64_t size = 0;
+  + uint64_t modified_ns = 0;
+  + uint64_t accessed_ns = 0;
+  + uint64_t created_ns = 0;
+  + std::string permissions;
+  + std::string owner;
+  + std::string group;
+  + std::string symlink_target;
+}
+class "smo::contract::native::FSReadRequest\ncore/contract/native/fs_contracts.hpp:143" as ccf3c28ea91327f24 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/contract/native/fs_contracts.hpp#L143]] {
+  + std::string path;
+  + int64_t offset = 0;
+  + int64_t length = -1;
+}
+@enduml

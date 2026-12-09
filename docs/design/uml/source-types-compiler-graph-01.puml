@@ -1,0 +1,30 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title compiler/graph / C++ type declarations 1-3
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::GraphBuilder\ncompiler/graph/builder.hpp:9" as c8b7f4504aea00314 <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/compiler/graph/builder.hpp#L9]] {
+  + Result<ExecutionGraph> build(const ExecutionPlan& plan);
+}
+class "smo::TaskNode\ncompiler/graph/graph.h:15" as cf818150c03da201b <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/compiler/graph/graph.h#L15]] {
+  + std::string task_id;
+  + Opcode opcode;
+  + std::vector<std::string> depends_on;
+  + std::string parameters_json;
+}
+class "smo::ExecutionGraph\ncompiler/graph/graph.h:22" as cbcda460c932b8439 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/compiler/graph/graph.h#L22]] {
+  + std::string graph_id;
+  + std::string intent_id;
+  + std::vector<TaskNode> nodes;
+  + int64_t compiled_at
+}
+@enduml

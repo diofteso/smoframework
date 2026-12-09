@@ -1,0 +1,28 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title bench/tcp_sessions / source paths 1-1
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+component "bench/tcp_sessions/tcp_sessions.cpp\nbenchmarks" as n061c9414c9432 [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/bench/tcp_sessions/tcp_sessions.cpp]]
+package "core / other files" as n829a60803dc88 #F1F3F7
+package "core/transport / other files" as nd335feea04fbe #F1F3F7
+package "core/session / other files" as ne5a02060d2423 #F1F3F7
+package "core/identity / other files" as nfeadd9843227d #F1F3F7
+package "core/crypto / other files" as n7bdbec3df43cd #F1F3F7
+package "core/errors / other files" as n843876b1829a9 #F1F3F7
+n061c9414c9432 ..> n7bdbec3df43cd : include
+n061c9414c9432 ..> n829a60803dc88 : include
+n061c9414c9432 ..> n843876b1829a9 : include
+n061c9414c9432 ..> nd335feea04fbe : include
+n061c9414c9432 ..> ne5a02060d2423 : include
+n061c9414c9432 ..> nfeadd9843227d : include
+@enduml

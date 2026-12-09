@@ -1,0 +1,67 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/runtime / C++ type declarations 115-120
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::runtime::ActionCompensate\ncore/runtime/runtime_types.hpp:379" as c3e328f557e280b68 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_types.hpp#L379]] {
+  + std::string compensation_plan_id;
+  + std::string reason;
+}
+class "smo::runtime::ActionAbort\ncore/runtime/runtime_types.hpp:385" as c0ad02fb2c84eaa9e <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_types.hpp#L385]] {
+  + std::string reason;
+  + bool trigger_compensation = true;
+}
+class "smo::runtime::ContractResult\ncore/runtime/runtime_types.hpp:397" as c03def2dbaf34b5e8 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_types.hpp#L397]] {
+  + enum class Status
+  + Status status = Status::Error;
+  + std::string data;
+  + std::vector<uint8_t> binary;
+  + std::vector<NextAction> next_actions;
+  + std::unordered_map<std::string, ContextValue> metrics;
+  + static ContractResult ok(std::string data = "")
+  + static ContractResult denied(std::string reason = "")
+  + static ContractResult pending(std::string execution_id = "")
+  + static ContractResult retry_later(NextAction retry_action);
+  + static ContractResult with_next(NextAction action, std::string data = "")
+}
+class "smo::runtime::ContractResult::Status\ncore/runtime/runtime_types.hpp:399" as c7f4f1567998fa919 <<enum / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_types.hpp#L399]] {
+  + Success
+  + Denied
+  + Pending
+  + Retry
+  + Compensated
+  + Error
+}
+class "smo::runtime::Step\ncore/runtime/runtime_types.hpp:434" as ccde6989a911d459b <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_types.hpp#L434]] {
+  + std::string step_id;
+  + std::string contract_id;
+  + std::vector<std::string> depends_on;
+  + std::string input_template;
+  + std::string output_binding;
+  + std::string compensation_id;
+  + bool optional = false;
+  + uint64_t timeout_ns = 0;
+  + int max_retries = 0;
+  + uint64_t retry_delay_ns = 1'000'000'000;
+}
+class "smo::runtime::ExecutionPlan\ncore/runtime/runtime_types.hpp:448" as cf50d7f5e5579c7d9 <<struct / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/runtime/runtime_types.hpp#L448]] {
+  + std::string plan_id;
+  + std::string plan_type;
+  + std::vector<Step> steps;
+  + ExecutionMode mode = ExecutionMode::Sequential;
+  + std::unordered_map<std::string, std::string> context;
+  + std::string rollback_policy = "AllOrNothing";
+  + uint64_t total_timeout_ns = 300'000'000'000;
+  + Result<void> validate() const
+  + std::vector<std::string> topological_order() const
+}
+@enduml

@@ -1,0 +1,22 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title contract/factory / C++ type declarations 1-1
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::ContractFactory\ncontract/factory/contract_factory.hpp:13" as cce3d1bcffd819a8e <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/contract/factory/contract_factory.hpp#L13]] {
+  + ContractFactory(ContractRegistry& registry, OpcodeRegistry& opcodes);
+  + Result<ContractDefinition> resolve(const Intent& intent);
+  + Result<ContractDefinition> resolve_by_id(const ContractID& id);
+  - ContractRegistry& registry_;
+  - OpcodeRegistry& opcodes_;
+}
+@enduml

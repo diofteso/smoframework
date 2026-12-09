@@ -1,0 +1,28 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #76839A
+skinparam ClassBorderColor #8272D3
+skinparam ClassBackgroundColor #F4F1FF
+skinparam ComponentBackgroundColor #F0F5FF
+skinparam ComponentBorderColor #99B8DE
+title core/consensus / C++ type declarations 7-7
+caption Source 667c5c0 | static syntax/path map, not runtime correctness
+class "smo::consensus::InMemoryRaftLog\ncore/consensus/raft_log.hpp:79" as ce2ece09ddbd2c45a <<class / project>> [[https://github.com/diofteso/smoframework/blob/667c5c0d98ad5788d226b951abf61a0b30102562/core/consensus/raft_log.hpp#L79]] {
+  + Result<uint64_t> append(const RaftLogEntry& entry) override;
+  + Result<RaftLogEntry> get(uint64_t index) const override;
+  + Result<void> truncate(uint64_t from_index) override;
+  + Result<std::vector<RaftLogEntry>> range(uint64_t start, uint64_t end) const override;
+  + uint64_t last_index() const noexcept override
+  + uint64_t last_term() const noexcept override
+  + uint64_t size() const noexcept override
+  - std::vector<RaftLogEntry> entries_;
+  - mutable std::mutex mutex_;
+}
+class "base: RaftLog" as ce2ece09ddbd2c45ab0 <<unresolved expression>> #F1F3F7
+ce2ece09ddbd2c45a --|> ce2ece09ddbd2c45ab0
+@enduml
