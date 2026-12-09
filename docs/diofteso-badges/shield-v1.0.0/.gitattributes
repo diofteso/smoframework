@@ -1,4 +1,0 @@
-# Keep helpers as LF text and approved artwork byte-for-byte.
-* text eol=lf
-*.svg -text
-*.png -text
